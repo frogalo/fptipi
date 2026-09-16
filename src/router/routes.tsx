@@ -18,6 +18,7 @@ const Zadania1 = lazy(() => import('@/pages/zadania/Zadania1'));
 const Zadania2 = lazy(() => import('@/pages/zadania/Zadania2'));
 const Zadania3 = lazy(() => import('@/pages/zadania/Zadania3'));
 const Nauka = lazy(() => import('@/pages/Nauka'));
+const Forum = lazy(() => import('@/pages/Forum'));
 
 export default function AppRoutes() {
   const location = useLocation();
@@ -26,6 +27,7 @@ export default function AppRoutes() {
     <Suspense fallback={<PageLoader />}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
+        <Route path="/forum" element={<Forum />} />
         <Route path="/nauka" element={<Nauka />} />
         <Route path="/teoria/fala-propagacja" element={<TeoriaFalaPropagacja />} />
         <Route path="/teoria/modulacja" element={<TeoriaModulacja />} />
@@ -45,5 +47,3 @@ export default function AppRoutes() {
     </Suspense>
   );
 }
-
-

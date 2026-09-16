@@ -25,7 +25,7 @@ export function typesetMathJax(element?: HTMLElement | null): Promise<void> {
 
       // 2. Chain typesetPromise onto startup.promise to prevent concurrency conflicts
       w.MathJax.startup = w.MathJax.startup || {};
-      const prevPromise = w.MathJax.startup.promise || Promise.resolve();
+      const prevPromise = (w.MathJax.startup.promise || Promise.resolve()).catch(() => {});
 
       w.MathJax.startup.promise = prevPromise
         .then(() => {

@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
 export default defineConfig(({ mode }) => ({
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   base: mode === 'production' ? '/fptipi/' : '/',
   plugins: [
     react({
@@ -28,6 +29,3 @@ export default defineConfig(({ mode }) => ({
     emptyOutDir: true,
   }
 }))
-
-
-

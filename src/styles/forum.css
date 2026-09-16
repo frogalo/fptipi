@@ -1,0 +1,117 @@
+/* ============================================================
+   FORUM & TIPS MARKDOWN STYLES
+   ============================================================ */
+
+.prose-forum h1,
+.prose-forum h2,
+.prose-forum h3,
+.prose-forum h4 {
+  color: #ffffff;
+  font-weight: 700;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.prose-forum h1 {
+  font-size: 1.25rem;
+  color: var(--color-amber-soft);
+}
+
+.prose-forum h2 {
+  font-size: 1.1rem;
+  color: var(--color-amber-soft);
+}
+
+.prose-forum h3 {
+  font-size: 1rem;
+  color: var(--color-txt);
+}
+
+.prose-forum p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+  color: var(--color-txt);
+}
+
+.prose-forum strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.prose-forum em {
+  font-style: italic;
+  color: var(--color-amber-soft);
+}
+
+.prose-forum ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-forum ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-forum li {
+  margin-bottom: 0.3rem;
+  color: var(--color-txt);
+}
+
+.prose-forum blockquote {
+  border-left: 3px solid var(--color-amber);
+  background: rgba(244, 165, 42, 0.08);
+  padding: 0.6rem 0.95rem;
+  border-radius: 0 0.6rem 0.6rem 0;
+  margin: 0.75rem 0;
+  font-style: normal;
+  color: var(--color-txt);
+}
+
+.prose-forum code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(11, 13, 18, 0.85);
+  color: var(--color-amber-soft);
+  border: 1px solid var(--color-line);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+}
+
+.prose-forum pre {
+  background: #090b0f;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+
+.prose-forum pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--color-amber-soft);
+  font-size: 0.85em;
+}
+
+.prose-forum a {
+  color: var(--color-amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s;
+}
+
+.prose-forum a:hover {
+  opacity: 0.85;
+}
+
+.prose-forum hr {
+  border-color: var(--color-line);
+  margin: 1rem 0;
+}

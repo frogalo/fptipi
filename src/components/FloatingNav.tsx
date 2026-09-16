@@ -193,6 +193,11 @@ export default function FloatingNav() {
             Modele i aplety numeryczne
           </Link>
 
+          <Link to="/forum" className="floating-nav-link" onClick={() => setIsOpen(false)}>
+            <span className="font-mono text-[10px] bg-amber/20 text-amber border border-amber/30 px-1 rounded mr-1">TIPS</span>
+            Forum i wskazówki
+          </Link>
+
           <div className="h-px bg-line my-1"></div>
 
           <button

@@ -76,6 +76,13 @@ export default function Footer({ children }: FooterProps) {
             >
               Wizualizacje
             </Link>
+            <span className="text-line opacity-50">·</span>
+            <Link
+              to="/forum"
+              className="text-amber-soft hover:text-amber transition-colors no-underline"
+            >
+              Forum & Wskazówki
+            </Link>
           </nav>
         </div>
 

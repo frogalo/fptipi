@@ -207,40 +207,6 @@ const COMPUTATIONAL_TASKS = [
   }
 ];
 
-const SIMULATIONS = [
-  {
-    id: "sim1",
-    badge: "viz",
-    category: "Fale radiowe",
-    route: "/wizualizacje/fale_em",
-    title: "Równania Maxwella i propagacja troposferyczna",
-    desc: "Animacja przestrzenna fali TEM z wektorami E i H oraz kalkulator horyzontu radiowego i bezpośredniej widoczności anten (LOS)."
-  },
-  {
-    id: "sim2",
-    badge: "viz",
-    category: "Światłowody",
-    route: "/wizualizacje/technika_swiatlowodowa",
-    title: "Dyspersja modowa we włóknach światłowodowych",
-    desc: "Porównanie trajektorii promieni i rozmycia impulsów we włóknach o profilu skokowym (Step-Index) oraz gradientowym (Graded-Index)."
-  },
-  {
-    id: "sim3",
-    badge: "viz",
-    category: "Półprzewodniki",
-    route: "/wizualizacje/elementy_polprzewodnikowe",
-    title: "Fizyka półprzewodników — złącze p-n i MOSFET",
-    desc: "Diagramy pasm energetycznych (pasmo przewodnictwa, walencyjne, poziom Fermiego), zjawisko polaryzacji złącza oraz kanał przewodzący tranzystora MOS."
-  },
-  {
-    id: "sim4",
-    badge: "viz",
-    category: "Nośniki danych",
-    route: "/wizualizacje/nosniki_danych",
-    title: "Nośniki danych — pamięć optyczna i magnetyczna",
-    desc: "Model fizyczny zjawiska gigantycznego magnetooporu (GMR), zapis termomagnetyczny MO oraz zmiana fazy krystalicznej w nośnikach CD-RW."
-  }
-];
 
 export default function Home() {
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({
@@ -289,7 +255,7 @@ export default function Home() {
   React.useEffect(() => {
     const hash = window.location.hash.replace('#', '');
     if (hash) {
-      if (['baza-egzaminow', 'archiwum', 'sciaga', 'teoria', 'zadania', 'wizualizacje'].includes(hash)) {
+      if (['baza-egzaminow', 'archiwum', 'sciaga', 'teoria', 'zadania'].includes(hash)) {
         setHighlightedSection(hash === 'baza-egzaminow' ? 'archiwum' : hash);
         const timer = setTimeout(() => setHighlightedSection(null), 3000);
         return () => clearTimeout(timer);
@@ -311,7 +277,7 @@ export default function Home() {
           Spis treści — materiały do egzaminu
         </h1>
         <div className="text-muted text-base sm:text-[17px] leading-relaxed max-w-4xl">
-          Opracowanie według podręcznika A. Szymańskiej · 28 pytań teoretycznych, zbiór zadań obliczeniowych oraz interaktywne symulacje zjawisk fizycznych.
+          Opracowanie według podręcznika A. Szymańskiej · 28 pytań teoretycznych oraz zbiór zadań obliczeniowych.
         </div>
 
         {/* Pasek szybkiego przejścia do sekcji */}
@@ -342,6 +308,12 @@ export default function Home() {
           >
             Ściąga egzaminacyjna
           </button>
+          <Link
+            to="/forum"
+            className="font-mono text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer transition-all duration-300 text-amber-soft border border-line bg-panel hover:border-amber hover:text-amber flex items-center"
+          >
+            Forum & Wskazówki
+          </Link>
           <button
             onClick={handleNavClick('teoria', 'teoria')}
             className={`font-mono text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer transition-all duration-300 ${
@@ -362,16 +334,7 @@ export default function Home() {
           >
             Zadania obliczeniowe
           </button>
-          <button
-            onClick={handleNavClick('wizualizacje', 'wizualizacje')}
-            className={`font-mono text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer transition-all duration-300 ${
-              highlightedSection === 'wizualizacje'
-                ? 'bg-amber text-ink font-bold border-amber shadow-[0_0_18px_rgba(245,158,11,0.45)] scale-105'
-                : 'text-amber-soft border border-line bg-panel hover:border-amber hover:text-amber'
-            }`}
-          >
-            Wizualizacje
-          </button>
+
         </nav>
       </header>
 
@@ -380,12 +343,12 @@ export default function Home() {
           ============================================================ */}
       <section id="baza-egzaminow" className="mb-12 scroll-mt-6">
         <div className="font-mono text-sm sm:text-[15px] tracking-[0.14em] uppercase text-amber border-b border-line pb-2 mb-4 flex items-center justify-between">
-          <span className="font-bold">Przygotowanie do egzaminu — nauka, ściąga i archiwum</span>
+          <span className="font-bold">Przygotowanie do egzaminu — nauka, ściąga, archiwum i forum</span>
           <span className="text-xs sm:text-sm text-muted font-normal">Lata 2017 – 2026</span>
         </div>
 
-        {/* Trzy karty: Centrum Nauki, Ściąga oraz Wejście do Archiwum */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
+        {/* Cztery karty: Centrum Nauki, Ściąga, Archiwum oraz Forum */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
           
           {/* Karta Centrum Nauki */}
           <Link
@@ -467,6 +430,31 @@ export default function Home() {
               <span className="text-xs text-muted font-mono">Zimowa · Letnia · Wrzesień</span>
               <span className="font-mono text-xs sm:text-sm bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs">
                 Przejdź do archiwum
+                <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+              </span>
+            </div>
+          </Link>
+
+          {/* Karta Forum i Wskazówek */}
+          <Link
+            to="/forum"
+            className="group relative rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 border border-line/80 hover:border-amber/80 bg-linear-to-br from-panel via-panel to-ink2/70 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35),0_0_24px_rgba(245,158,11,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="font-mono font-bold text-ink bg-amber rounded-md px-2.5 py-1 text-xs uppercase tracking-wider">
+                  Forum & Tips
+                </span>
+                <span className="font-mono text-xs text-muted">Baza porad</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-4 leading-snug">
+                Wskazówki i porady egzaminacyjne
+              </h2>
+            </div>
+            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between">
+              <span className="text-xs text-muted font-mono">Wskazówki · Pułapki · Tips</span>
+              <span className="font-mono text-xs sm:text-sm bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs">
+                Przejdź do forum
                 <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
               </span>
             </div>
@@ -683,59 +671,10 @@ export default function Home() {
       </section>
 
       {/* ============================================================
-          5. SEKCJA: WIZUALIZACJE I SYMULACJE INTERAKTYWNE
-          ============================================================ */}
-      <section
-        id="wizualizacje"
-        className={`mb-12 scroll-mt-8 rounded-[20px] p-3 sm:p-4 -mx-3 sm:-mx-4 transition-all duration-500 ${
-          highlightedSection === 'wizualizacje'
-            ? 'border-2 border-amber ring-4 ring-amber/30 bg-amber/[0.03] shadow-[0_0_45px_rgba(245,158,11,0.22)]'
-            : 'border border-transparent'
-        }`}
-      >
-        <div className="font-mono text-sm sm:text-[15px] tracking-[0.14em] uppercase text-amber border-b border-line pb-2 mb-5 flex items-center justify-between">
-          <span className="font-bold">Wizualizacje i symulacje interaktywne</span>
-          <span className="text-xs sm:text-sm text-muted font-normal">4 aplety fizyczne</span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {SIMULATIONS.map((sim) => (
-            <Link
-              key={sim.id}
-              to={sim.route}
-              className="border border-line bg-panel rounded-[16px] p-5 sm:p-6 flex flex-col justify-between no-underline text-txt hover:border-amber hover:translate-x-0.5 transition-all group"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="font-mono font-bold text-ink bg-amber rounded-md px-2.5 py-0.5 text-xs sm:text-sm whitespace-nowrap uppercase">
-                    {sim.badge}
-                  </span>
-                  <span className="font-mono text-xs text-muted">
-                    {sim.category}
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber transition-colors mb-2 leading-snug">
-                  {sim.title}
-                </h3>
-                <p className="text-sm text-muted leading-relaxed mb-4">
-                  {sim.desc}
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-line/40 flex items-center justify-between font-mono text-xs sm:text-sm text-muted group-hover:text-amber transition-colors">
-                <span>Uruchom symulację</span>
-                <span>&rarr;</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ============================================================
           STOPKA
           ============================================================ */}
       <Footer>
-        Spis treści · Centrum przygotowań do egzaminu FPTiTI (28 pytań, zadania, aplety)
+        Spis treści · Centrum przygotowań do egzaminu FPTiTI (28 pytań, zadania)
       </Footer>
     </div>
   );
