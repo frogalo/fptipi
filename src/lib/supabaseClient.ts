@@ -374,7 +374,7 @@ export async function fetchCommentsCounts(): Promise<Record<string, number>> {
 export async function createExamComment(
   tipId: string,
   newComment: { author: string; content: string }
-): Promise<{ comment: ExamComment; isRemote: boolean; error?: string | null }> {
+): Promise<{ comment: ExamComment; isRemote: boolean; error?: string | null; needsSqlSetup?: boolean }> {
   const localComment: ExamComment = {
     id: 'local-c-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7),
     tip_id: tipId,
@@ -404,8 +404,10 @@ export async function createExamComment(
       .single();
 
     if (error) {
+      console.warn('Błąd zapisu komentarza w Supabase:', error);
       saveCachedComment(tipId, localComment);
-      return { comment: localComment, isRemote: false, error: error.message };
+      const needsSetup = error.code === '42P01' || error.code === 'PGRST205' || error.message?.includes('schema cache');
+      return { comment: localComment, isRemote: false, error: error.message, needsSqlSetup: needsSetup };
     }
 
     const created = data as ExamComment;
@@ -416,6 +418,33 @@ export async function createExamComment(
     return { comment: localComment, isRemote: false, error: err?.message };
   }
 }
+
+// Skrypt SQL dla samych komentarzy
+export const SUPABASE_COMMENTS_SQL = `-- Tworzenie tabeli komentarzy w Supabase SQL Editor
+create table if not exists public.exam_tip_comments (
+  id uuid default gen_random_uuid() primary key,
+  tip_id uuid references public.exam_tips(id) on delete cascade,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  author text not null default 'Anonimowy Student',
+  content text not null,
+  likes integer not null default 0
+);
+
+-- Włączenie Row Level Security (RLS)
+alter table public.exam_tip_comments enable row level security;
+
+-- Zezwolenie na odczyt komentarzy
+create policy "Anon select comments" on public.exam_tip_comments
+  for select using (true);
+
+-- Zezwolenie na dodawanie komentarzy
+create policy "Anon insert comments" on public.exam_tip_comments
+  for insert with check (true);
+
+-- Zezwolenie na polubienia komentarzy
+create policy "Anon update comment likes" on public.exam_tip_comments
+  for update using (true) with check (true);
+`;
 
 // Polubienie / odpolubienie komentarza
 export async function toggleCommentLike(

@@ -342,13 +342,13 @@ export default function Home() {
           2. SEKCJA: SZYBKA POWTÓRKA I BAZA EGZAMINÓW
           ============================================================ */}
       <section id="baza-egzaminow" className="mb-12 scroll-mt-6">
-        <div className="font-mono text-sm sm:text-[15px] tracking-[0.14em] uppercase text-amber border-b border-line pb-2 mb-4 flex items-center justify-between">
-          <span className="font-bold">Przygotowanie do egzaminu — nauka, ściąga, archiwum i forum</span>
-          <span className="text-xs sm:text-sm text-muted font-normal">Lata 2017 – 2026</span>
+        <div className="font-mono text-sm sm:text-[15px] tracking-[0.14em] uppercase text-amber border-b border-line pb-2.5 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-bold">Baza wiedzy i przygotowanie do egzaminu</span>
+          <span className="text-xs sm:text-sm text-muted font-normal">Fiszki · Ściąga · Arkusze · Forum</span>
         </div>
 
         {/* Cztery karty: Centrum Nauki, Ściąga, Archiwum oraz Forum */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-6">
           
           {/* Karta Centrum Nauki */}
           <Link
@@ -362,13 +362,16 @@ export default function Home() {
                 </span>
                 <span className="font-mono text-xs text-muted">Baza 60+ pytań</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-4 leading-snug">
+              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-2 leading-snug min-h-12 sm:min-h-14 flex items-center">
                 Fiszki i Test ABCD
               </h2>
+              <p className="text-xs text-muted font-mono mb-4">
+                Interaktywny moduł nauki i sprawdzania wiedzy
+              </p>
             </div>
-            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between">
-              <span className="text-xs text-muted font-mono">Karty 3D · Test ABCD</span>
-              <span className="font-mono text-xs sm:text-sm bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs">
+            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between gap-2">
+              <span className="text-xs text-muted font-mono truncate">Karty 3D · Test</span>
+              <span className="font-mono text-xs bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs whitespace-nowrap shrink-0">
                 Uruchom test
                 <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
               </span>
@@ -392,14 +395,17 @@ export default function Home() {
                 </span>
                 <span className="font-mono text-xs text-muted">28 zagadnień</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-4 leading-snug">
-                Ściąga egzaminacyjna — 28 pytań w pigułce
+              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-2 leading-snug min-h-12 sm:min-h-14 flex items-center">
+                Ściąga egzaminacyjna
               </h2>
+              <p className="text-xs text-muted font-mono mb-4">
+                Kompletne zestawienie 28 pytań w pigułce
+              </p>
             </div>
-            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between">
-              <span className="text-xs text-muted font-mono">Wzory · Prawa · Wykresy</span>
-              <span className="font-mono text-xs sm:text-sm bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs">
-                Otwórz całą ściągę
+            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between gap-2">
+              <span className="text-xs text-muted font-mono truncate">Wzory · Prawa</span>
+              <span className="font-mono text-xs bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs whitespace-nowrap shrink-0">
+                Otwórz ściągę
                 <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
               </span>
             </div>
@@ -422,14 +428,17 @@ export default function Home() {
                 </span>
                 <span className="font-mono text-xs text-muted">14 terminów</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-4 leading-snug">
-                Przeglądarka arkuszy egzaminacyjnych
+              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-2 leading-snug min-h-12 sm:min-h-14 flex items-center">
+                Arkusze egzaminacyjne
               </h2>
+              <p className="text-xs text-muted font-mono mb-4">
+                Pełne arkusze z lat 2017 – 2026 z rozwiązaniami
+              </p>
             </div>
-            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between">
-              <span className="text-xs text-muted font-mono">Zimowa · Letnia · Wrzesień</span>
-              <span className="font-mono text-xs sm:text-sm bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs">
-                Przejdź do archiwum
+            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between gap-2">
+              <span className="text-xs text-muted font-mono truncate">Zimowa · Letnia</span>
+              <span className="font-mono text-xs bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs whitespace-nowrap shrink-0">
+                Baza arkuszy
                 <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
               </span>
             </div>
@@ -447,14 +456,17 @@ export default function Home() {
                 </span>
                 <span className="font-mono text-xs text-muted">Baza porad</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-4 leading-snug">
-                Wskazówki i porady egzaminacyjne
+              <h2 className="text-lg sm:text-xl font-bold text-txt group-hover:text-amber transition-colors mb-2 leading-snug min-h-12 sm:min-h-14 flex items-center">
+                Wskazówki i porady
               </h2>
+              <p className="text-xs text-muted font-mono mb-4">
+                Sprawdzone taktyki, pułapki i dyskusja studentów
+              </p>
             </div>
-            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between">
-              <span className="text-xs text-muted font-mono">Wskazówki · Pułapki · Tips</span>
-              <span className="font-mono text-xs sm:text-sm bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs">
-                Przejdź do forum
+            <div className="pt-3.5 border-t border-line/50 flex items-center justify-between gap-2">
+              <span className="text-xs text-muted font-mono truncate">Wskazówki · Tips</span>
+              <span className="font-mono text-xs bg-amber/10 text-amber border border-amber/30 px-3 py-1.5 rounded-lg font-bold group-hover:bg-amber group-hover:text-ink flex items-center gap-1.5 transition-all shadow-xs whitespace-nowrap shrink-0">
+                Otwórz forum
                 <span className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
               </span>
             </div>
