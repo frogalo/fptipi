@@ -17,11 +17,11 @@ export default function BjtCharacteristicsVisualizer() {
         <div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber shadow-[0_0_8px_#f4a52a]" />
-            <h4 className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-wider text-amber">
+            <h4 className="font-mono text-[15px] sm:text-[16px] font-bold uppercase tracking-wider text-amber">
               Tranzystor Bipolarny (BJT): Rysunki 7.2 i 7.3 z podręcznika
             </h4>
           </div>
-          <p className="text-[13px] text-muted mt-0.5">
+          <p className="text-[15px] text-muted mt-0.5">
             Wierne odwzorowanie rysunków egzaminacyjnych: charakterystyka I-V oraz bariera potencjału („wanna”)
           </p>
         </div>
@@ -31,7 +31,7 @@ export default function BjtCharacteristicsVisualizer() {
           <button
             type="button"
             onClick={() => setActiveTab('iv')}
-            className={`font-mono text-[12px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'iv'
                 ? 'bg-amber text-ink font-bold shadow-sm'
                 : 'text-muted hover:text-txt'
@@ -42,7 +42,7 @@ export default function BjtCharacteristicsVisualizer() {
           <button
             type="button"
             onClick={() => setActiveTab('potential')}
-            className={`font-mono text-[12px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'potential'
                 ? 'bg-amber text-ink font-bold shadow-sm'
                 : 'text-muted hover:text-txt'
@@ -59,16 +59,16 @@ export default function BjtCharacteristicsVisualizer() {
       {activeTab === 'iv' && (
         <div>
           {/* Top Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-[12.5px] p-2.5 rounded-xl bg-ink2/60 border border-line/50">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-[14px] p-2.5 rounded-xl bg-ink2/60 border border-line/50">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-muted text-[12px]">Wybierz krzywą IB:</span>
+              <span className="font-mono text-muted text-[14px]">Wybierz krzywą IB:</span>
               <div className="flex gap-1.5">
                 {ibLabels.map((lbl, idx) => (
                   <button
                     key={lbl}
                     type="button"
                     onClick={() => setSelectedIbIndex(idx)}
-                    className={`font-mono text-[11px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
+                    className={`font-mono text-[13px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
                       selectedIbIndex === idx
                         ? 'bg-amber/20 border-amber text-amber font-bold'
                         : 'bg-ink border-line/60 text-muted hover:text-txt'
@@ -81,7 +81,7 @@ export default function BjtCharacteristicsVisualizer() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="font-mono text-muted text-[12px]">Napięcie UCE:</span>
+              <span className="font-mono text-muted text-[14px]">Napięcie UCE:</span>
               <input
                 type="range"
                 min="0"
@@ -91,7 +91,7 @@ export default function BjtCharacteristicsVisualizer() {
                 onChange={e => setSliderUce(parseFloat(e.target.value))}
                 className="w-28 accent-amber cursor-pointer"
               />
-              <span className="font-mono text-amber text-[12px] w-12 font-bold">
+              <span className="font-mono text-amber text-[14px] w-12 font-bold">
                 {sliderUce.toFixed(1)} V
               </span>
             </div>
@@ -306,8 +306,8 @@ export default function BjtCharacteristicsVisualizer() {
           </div>
 
           {/* Description of Rysunek 7.3 */}
-          <div className="mt-4 p-4 rounded-xl border border-line/60 bg-ink2/70 text-[13px] text-muted leading-relaxed">
-            <h5 className="font-mono text-txt font-bold text-[13.5px] mb-1">
+          <div className="mt-4 p-4 rounded-xl border border-line/60 bg-ink2/70 text-[15px] text-muted leading-relaxed">
+            <h5 className="font-mono text-txt font-bold text-[15px] mb-1">
               Interpretacja fizyczna wykresu Rysunek 7.3 (egzamin):
             </h5>
             <ul className="list-disc list-inside space-y-1.5 mt-2">
@@ -334,13 +334,13 @@ export default function BjtCharacteristicsVisualizer() {
       {activeTab === 'potential' && (
         <div>
           {/* Controls: Mode A, B, C */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-[12.5px] p-2.5 rounded-xl bg-ink2/60 border border-line/50">
-            <span className="font-mono text-muted text-[12px]">Stan polaryzacji złącza p-n-p:</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3 text-[14px] p-2.5 rounded-xl bg-ink2/60 border border-line/50">
+            <span className="font-mono text-muted text-[14px]">Stan polaryzacji złącza p-n-p:</span>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setPotentialState('a')}
-                className={`font-mono text-[11.5px] px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                className={`font-mono text-[13px] px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                   potentialState === 'a'
                     ? 'bg-amber/20 border-amber text-amber font-bold'
                     : 'bg-ink border-line/60 text-muted hover:text-txt'
@@ -351,7 +351,7 @@ export default function BjtCharacteristicsVisualizer() {
               <button
                 type="button"
                 onClick={() => setPotentialState('b')}
-                className={`font-mono text-[11.5px] px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                className={`font-mono text-[13px] px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                   potentialState === 'b'
                     ? 'bg-amber/20 border-amber text-amber font-bold'
                     : 'bg-ink border-line/60 text-muted hover:text-txt'
@@ -362,7 +362,7 @@ export default function BjtCharacteristicsVisualizer() {
               <button
                 type="button"
                 onClick={() => setPotentialState('c')}
-                className={`font-mono text-[11.5px] px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
+                className={`font-mono text-[13px] px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                   potentialState === 'c'
                     ? 'bg-amber/20 border-amber text-amber font-bold'
                     : 'bg-ink border-line/60 text-muted hover:text-txt'
@@ -555,28 +555,28 @@ export default function BjtCharacteristicsVisualizer() {
           </div>
 
           {/* Description of Rysunek 7.2 */}
-          <div className="mt-4 p-4 rounded-xl border border-line/60 bg-ink2/70 text-[13px] text-muted leading-relaxed">
-            <h5 className="font-mono text-txt font-bold text-[13.5px] mb-1">
+          <div className="mt-4 p-4 rounded-xl border border-line/60 bg-ink2/70 text-[15px] text-muted leading-relaxed">
+            <h5 className="font-mono text-txt font-bold text-[15px] mb-1">
               Opis trzech stanów z Rysunku 7.2 (tranzystor p–n–p):
             </h5>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
               <div className={`p-3 rounded-lg border transition-all ${potentialState === 'a' ? 'bg-amber/10 border-amber' : 'bg-ink border-line/40'}`}>
                 <div className="font-bold text-txt mb-1">a) Stan równowagi (bez polaryzacji)</div>
-                <div className="text-[12px]">
+                <div className="text-[14px]">
                   Bariera dyfuzyjna w bazie n ma pełną wysokość z obu stron. Dziury z emitera i kolektora nie mają energii by ją przekroczyć; prąd nie płynie.
                 </div>
               </div>
 
               <div className={`p-3 rounded-lg border transition-all ${potentialState === 'b' ? 'bg-amber/10 border-amber' : 'bg-ink border-line/40'}`}>
                 <div className="font-bold text-txt mb-1">b) Przyłożenie UCE</div>
-                <div className="text-[12px]">
+                <div className="text-[14px]">
                   Złącze baza-kolektor polaryzuje się silnie zaporowo (potencjał kolektora wzrasta do Φ + UCE). Złącze emiter-baza nadal nie przewodzi, więc prąd nadal nie płynie.
                 </div>
               </div>
 
               <div className={`p-3 rounded-lg border transition-all ${potentialState === 'c' ? 'bg-amber/10 border-amber' : 'bg-ink border-line/40'}`}>
                 <div className="font-bold text-txt mb-1">c) Polaryzacja przewodzenia UBE</div>
-                <div className="text-[12px]">
+                <div className="text-[14px]">
                   Napięcie UBE obniża barierę emiter–baza do poziomu (Φ - UBE). Dziury z emitera łatwo dyfundują do cienkiej bazy i zostają natychmiast przechwycone przez pole kolektora, tworząc prąd kolektora IC.
                 </div>
               </div>

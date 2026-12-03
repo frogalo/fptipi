@@ -5,7 +5,7 @@ Materiały egzaminacyjne i wizualizacje fizyczne na podstawie podręcznika A. Sz
 ## Instalacja i uruchomienie
 
 Wymagania:
-- Node.js (w wersji v16 lub nowszej)
+- Node.js 20.19+ (zalecany 22 — tak jak w CI)
 - npm (menedżer pakietów)
 
 ### Krok 1: Klonowanie repozytorium
@@ -31,11 +31,37 @@ npm run build
 ```
 Zbudowane pliki trafią do katalogu `dist/` w głównym folderze projektu.
 
+### Testy i kontrola typów
+```bash
+npm run typecheck   # TypeScript (tsc --noEmit)
+npm test            # testy jednostkowe i komponentów (Vitest + Testing Library)
+npm run check       # typecheck + testy + build — to samo, co uruchamia CI
+```
+
+---
+
+## Forum (Supabase)
+
+Forum porad działa również **bez bazy danych** — wpisy zapisują się wtedy tylko w `localStorage` przeglądarki.
+Aby włączyć wspólne forum:
+
+1. Utwórz projekt w [Supabase](https://supabase.com) i skopiuj `.env.example` do `.env.local`, uzupełniając
+   `VITE_SUPABASE_URL` oraz `VITE_SUPABASE_PUBLISHABLE_KEY` (klucz publiczny / anon).
+2. W **Supabase → SQL Editor** uruchom kolejno pliki z katalogu [`supabase/migrations`](supabase/migrations):
+   - `001_forum_schema.sql` — tabele `exam_tips` i `exam_tip_comments`,
+   - `002_forum_security.sql` — polityki RLS, limity długości, funkcje `adjust_*_likes` i widok z liczbą komentarzy.
+3. W ustawieniach repozytorium GitHub (Settings → Secrets → Actions) dodaj te same dwie zmienne jako sekrety
+   `VITE_SUPABASE_URL` i `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
+Bezpieczeństwo: klucz publiczny trafia do przeglądarki, więc ochrona opiera się wyłącznie na RLS.
+Anonimowy użytkownik może tylko czytać i dodawać wpisy; polubienia zmieniają się wyłącznie o ±1 przez RPC,
+a treść Markdown jest sanityzowana (DOMPurify) przed wyświetleniem.
+
 ---
 
 ## Struktura projektu
 
-Projekt został zbudowany przy użyciu **React**, **Vite**, **TypeScript** oraz **TailwindCSS**. Poniżej opisano strukturę katalogów i przeznaczenie najważniejszych plików:
+Projekt został zbudowany przy użyciu **React 19**, **Vite 8**, **TypeScript 7** oraz **Tailwind CSS 4**; testy: **Vitest** + **Testing Library**. Poniżej opisano strukturę katalogów i przeznaczenie najważniejszych plików:
 
 ```text
 Fizyka/
@@ -46,12 +72,14 @@ Fizyka/
 │   ├── components/         # Globalne komponenty wielokrotnego użytku (np. FloatingNav, SearchOverlay, Footer, MosfetSimulator)
 │   ├── data/               # Folder z danymi (katalog `exams` z plikami JSON dla arkuszy)
 │   ├── features/           # Moduły funkcjonalne specyficzne dla obszarów aplikacji
-│   │   ├── egzaminy/       # Obsługa renderowania zadań, selektorów i stanów pustych dla egzaminów
+│   │   ├── egzaminy/       # Zadania egzaminacyjne; render/ = parser treści rozwiązań (listy, tabele, ramki)
+│   │   ├── forum/          # Forum porad: api/ (Supabase + cache), hooks/, components/
+│   │   ├── nauka/          # Fiszki i quiz: logika postępu (progress.ts), hook i komponenty trybów
 │   │   └── wizualizacje/   # Moduły wizualizacyjne (np. równania Maxwella)
 │   ├── hooks/              # Własne hooki Reacta (np. usePageSections)
-│   ├── lib/                # Biblioteki narzędziowe i statyczne bazy indeksowe (np. searchIndex.json)
+│   ├── lib/                # Klient Supabase, bezpieczny renderer Markdown, indeks wyszukiwarki
 │   ├── pages/              # Widoki stron aplikacji
-│   │   ├── teoria/         # Odpowiedzi podzielone tematycznie oraz ściąga powtórkowa
+│   │   ├── teoria/         # Odpowiedzi podzielone tematycznie; sciaga/ = bloki ściągi powtórkowej
 │   │   ├── wizualizacje/   # Interaktywne ekrany wizualizacyjne i symulatory
 │   │   ├── zadania/        # Zadania obliczeniowe podzielone na części
 │   │   ├── Egzaminy.tsx    # Ekran główny bazy egzaminacyjnej
@@ -63,9 +91,9 @@ Fizyka/
 │   └── vite-env.d.ts       # Deklaracje typów Vite
 ├── index.html              # Główny plik HTML (entry point)
 ├── package.json            # Konfiguracja skryptów i zależności NPM
+├── supabase/migrations/    # Skrypty SQL bazy forum (uruchamiane ręcznie w Supabase)
 ├── tsconfig.json           # Konfiguracja TypeScript
-├── tailwind.config.js      # Konfiguracja stylów TailwindCSS
-└── vite.config.js          # Konfiguracja serwera i kompilacji Vite
+└── vite.config.ts          # Konfiguracja Vite i Vitest (motyw Tailwind v4 jest w src/styles/globals.css)
 ```
 
 ---

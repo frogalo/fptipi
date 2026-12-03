@@ -15,12 +15,11 @@ export default function WizualizacjeFaleem() {
     <>
       
 
-    <div className="max-w-[880px] mx-auto">
+    <div className="max-w-[880px] mx-auto px-4 pt-6">
 
-    <header className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-      <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">FPTiTI · wizualizacja interaktywna</div>
-      <h1 className="text-[27px] font-semibold mt-1.5 mb-1">Równania Maxwella i Propagacja</h1>
-      <div className="text-muted text-[14.5px]">Cztery fundamentalne równania opisujące pole elektromagnetyczne</div>
+    <header className="page-header">
+      <h1 className="page-title">Równania Maxwella i Propagacja</h1>
+      <p className="page-lede">Cztery fundamentalne równania opisujące pole elektromagnetyczne</p>
     </header>
 
         <div className="viz-grid">
@@ -49,7 +48,7 @@ export default function WizualizacjeFaleem() {
             </div>
         </div>
 
-        <h2 style={{ "marginBottom": "1rem", "color": "var(--green)", "fontFamily": "var(--mono)" }} className="text-[20.5px] font-semibold leading-tight">Propagacja Troposferyczna (LOS)</h2>
+        <h2 style={{ "marginBottom": "1rem", "color": "var(--green)", "fontFamily": "var(--mono)" }} className="text-[20.5px] font-semibold leading-snug">Propagacja Troposferyczna (LOS)</h2>
         <div className="wave-container">
             <p style={{ "textAlign": "center", "color": "var(--muted)", "fontSize": "0.9rem" }} className="mb-[11px]">Fala poruszająca się między nadajnikiem a odbiornikiem. Zasięg ograniczony jest krzywizną Ziemi i strefami Fresnela.</p>
             <div className="tower left"></div>

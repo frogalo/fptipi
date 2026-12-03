@@ -1,5 +1,5 @@
 {
-  "image": "egzamin_2026_Wrzesien_B1.png",
+  "image": "egzamin_2026_Wrzesien_B1.webp",
   "tasks": [
     {
       "number": "1a",
@@ -17,12 +17,12 @@
       ],
       "charts": [
         {
-          "image": "magnetyczne_glowica_odczytujaca_gmr_schemat.jpeg",
+          "image": "magnetyczne_glowica_odczytujaca_gmr_schemat.webp",
           "alt": "Schemat działania głowicy odczytującej GMR (zawór spinowy)",
           "caption": "Rysunek 9.6. Schemat działania głowicy odczytującej GMR z dwiema warstwami magnetycznymi: miękką (swobodną) i twardą (zablokowaną)."
         },
         {
-          "image": "magnetyczne_dysk_twardy_hdd_wnetrze_budowa.jpeg",
+          "image": "magnetyczne_dysk_twardy_hdd_wnetrze_budowa.webp",
           "alt": "Budowa dysku twardego HDD z głowicą magnetooporową",
           "caption": "Rysunek 9.1. Wnętrze dysku twardego HDD z widocznym ramieniem pozycjonera i nanometryczną głowicą magnetorezystywną."
         }
@@ -52,12 +52,12 @@
       ],
       "charts": [
         {
-          "image": "modulacja_mieszanie_czterofalowe_fwm.png",
+          "image": "modulacja_mieszanie_czterofalowe_fwm.webp",
           "alt": "Zjawisko mieszania czterofalowego FWM w światłowodzie",
           "caption": "Rysunek 5.11. Generacja pasożytniczych prążków mieszania czterofalowego (FWM) w kanale światłowodowym."
         },
         {
-          "image": "modulacja_podzial_trzeciego_okna_telekomunikacyjnego.png",
+          "image": "modulacja_podzial_trzeciego_okna_telekomunikacyjnego.webp",
           "alt": "Podział trzeciego okna telekomunikacyjnego",
           "caption": "Pasmo transmisyjne 1500–1550 nm: obejmuje pasmo S (Short) oraz tradycyjne okno C (Conventional)."
         }
@@ -83,17 +83,17 @@
       ],
       "charts": [
         {
-          "image": "swiatlowody_dyspersja_materialowa_wspolczynnik_d.png",
+          "image": "swiatlowody_dyspersja_materialowa_wspolczynnik_d.webp",
           "alt": "Zależność współczynnika dyspersji chromatycznej D od długości fali",
           "caption": "Rysunek 4.4. Zależność współczynnika dyspersji chromatycznej D oraz jej składowych (materiałowej Dλ i falowodowej DW) od długości fali w światłowodzie krzemionkowym."
         },
         {
-          "image": "swiatlowody_dyspersja_poszerzanie_impulsu.png",
+          "image": "swiatlowody_dyspersja_poszerzanie_impulsu.webp",
           "alt": "Zjawisko poszerzania impulsu optycznego w dziedzinie czasu wzdłuż światłowodu",
           "caption": "Rysunek 4.5. Poszerzanie impulsu optycznego w czasie w miarę propagacji wzdłuż światłowodu (rozmycie czasowe i zjawisko ISI)."
         },
         {
-          "image": "swiatlowody_dyspersja_polaryzacyjna_pmd.png",
+          "image": "swiatlowody_dyspersja_polaryzacyjna_pmd.webp",
           "alt": "Dyspersja polaryzacyjna PMD i opóźnienie różnicowe DGD",
           "caption": "Rysunek 4.6. Rozszczepienie modu na dwie ortogonalne składowe polaryzacyjne i powstawanie różnicowego opóźnienia grupowego DGD."
         }
@@ -115,17 +115,17 @@
       ],
       "charts": [
         {
-          "image": "bjt_symbole_schematy_diodowe_npn_pnp.jpeg",
+          "image": "bjt_symbole_schematy_diodowe_npn_pnp.webp",
           "alt": "Symbole graficzne i diodowe schematy zastępcze tranzystora bipolarnego",
           "caption": "Rysunek 7.1. Symbole graficzne i diodowe schematy zastępcze: a) tranzystor n–p–n i b) p–n–p."
         },
         {
-          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.jpeg",
+          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.webp",
           "alt": "Charakterystyka potencjału w złączu (wanna potencjału)",
           "caption": "Rysunek 7.2. Rozkład potencjału w złączu przy polaryzacji aktywnej (obniżenie bariery emiter–baza i stromy spadek potencjału kolektora)."
         },
         {
-          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.jpeg",
+          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.webp",
           "alt": "Rodzina charakterystyk prądowo-napięciowych wyjściowych IC = f(UCE)",
           "caption": "Rysunek 7.3. Charakterystyka wyjściowa tranzystora bipolarnego: widoczny obszar nasycenia oraz poziome proste w obszarze aktywnym."
         }

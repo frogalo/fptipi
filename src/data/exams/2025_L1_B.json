@@ -1,5 +1,5 @@
 {
-  "image": "egzamin_2025_L_B1.png",
+  "image": "egzamin_2025_L_B1.webp",
   "tasks": [
     {
       "number": 1,
@@ -17,27 +17,27 @@
       ],
       "charts": [
         {
-          "image": "mosfet_przekroj_polaryzacja_zerowa.jpeg",
+          "image": "mosfet_przekroj_polaryzacja_zerowa.webp",
           "alt": "Rysunek 7.4. Przekrój MOSFET (polaryzacja zerowa)",
           "caption": "Rysunek 7.4. Przekrój tranzystora MOSFET, gdy polaryzacja bramki i drenu jest zerowa."
         },
         {
-          "image": "mosfet_przekroj_bramka_dodatnia_dren_zerowy.jpeg",
+          "image": "mosfet_przekroj_bramka_dodatnia_dren_zerowy.webp",
           "alt": "Rysunek 7.5. Przekrój MOSFET (polaryzacja bramki dodatnia)",
           "caption": "Rysunek 7.5. Przekrój tranzystora MOSFET, gdy polaryzacja bramki jest dodatnia a drenu zerowa."
         },
         {
-          "image": "mosfet_przekroj_bramka_i_dren_dodatnie.jpeg",
+          "image": "mosfet_przekroj_bramka_i_dren_dodatnie.webp",
           "alt": "Rysunek 7.6. Przekrój MOSFET (polaryzacja bramki i drenu dodatnia)",
           "caption": "Rysunek 7.6. Przekrój tranzystora MOSFET, gdy polaryzacja bramki i drenu jest dodatnia."
         },
         {
-          "image": "mosfet_przekroj_zwezenie_kanalu_uds_rowne_ugs.jpeg",
+          "image": "mosfet_przekroj_zwezenie_kanalu_uds_rowne_ugs.webp",
           "alt": "Rysunek 7.7. Przekrój MOSFET (UDS = UGS)",
           "caption": "Rysunek 7.7. Przekrój tranzystora MOSFET gdy polaryzacja bramki i drenu jest dodatnia UDS = UGS."
         },
         {
-          "image": "mosfet_charakterystyka_wyjsciowa_id_uds.jpeg",
+          "image": "mosfet_charakterystyka_wyjsciowa_id_uds.webp",
           "alt": "Rysunek 7.8. Charakterystyka wyjściowa MOSFET",
           "caption": "Rysunek 7.8. Charakterystyka wyjściowa tranzystora MOSFET.",
           "maxWidth": "680px"
@@ -74,7 +74,7 @@
       ],
       "charts": [
         {
-          "image": "propagacja_doswiadczenie_younga_schemat.png",
+          "image": "propagacja_doswiadczenie_younga_schemat.webp",
           "alt": "Schemat doświadczenia Younga",
           "caption": "Rysunek 3.3. Schemat doświadczenia Younga.",
           "maxWidth": "580px"

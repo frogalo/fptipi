@@ -8,8 +8,8 @@ interface FormulaProps {
 
 export function Formula({ tex, tag }: FormulaProps) {
   return (
-    <div className="block bg-ink2 border border-line border-l-[3px] border-l-amber rounded-md px-3 py-2 my-2 text-[15.5px] overflow-x-auto font-sans relative">
-      {tag && <span className="tag absolute top-2 right-3 text-xs text-muted font-mono">{tag}</span>}
+    <div className="formula block bg-ink2 rounded-lg px-4 py-2.5 my-3 text-[17px] overflow-x-auto overflow-y-hidden font-sans relative">
+      {tag && <span className="tag absolute top-2 right-3 text-sm text-muted font-mono">{tag}</span>}
       {`\\[${tex}\\]`}
     </div>
   );
@@ -21,7 +21,7 @@ interface ExplanationProps {
 
 export function Explanation({ children }: ExplanationProps) {
   return (
-    <div className="block bg-ink2 border border-line border-l-2 border-l-blue rounded-md px-3 py-2 my-2 text-[15.5px] text-muted-more font-sans">
+    <div className="block rounded-lg bg-ink2/60 px-4 py-2.5 my-3 text-[17px] text-muted-more font-sans">
       {children}
     </div>
   );
@@ -34,7 +34,7 @@ interface SymbolProps {
 
 export function Symbol({ symbol, desc }: SymbolProps) {
   return (
-    <div className="flex gap-2 items-baseline ml-3 my-0.5 text-[15px] border-l-2 border-l-green pl-2 font-sans">
+    <div className="flex gap-2 items-baseline ml-4 my-1 text-[17px] font-sans">
       <span className="font-semibold text-green whitespace-nowrap">{`\\(${symbol}\\)`}</span>
       <span className="text-muted-more">— {desc}</span>
     </div>
@@ -48,9 +48,9 @@ interface ConceptProps {
 
 export function Concept({ title, children }: ConceptProps) {
   return (
-    <div className="block bg-ink2/50 border border-line/60 border-l-4 border-l-violet rounded-xl p-3 my-3 shadow-inner">
+    <div className="concept block border-t border-line pt-4 mt-4 first:border-t-0 first:pt-1 first:mt-2">
       {title && (
-        <div className="font-mono text-[12.5px] font-bold text-violet tracking-wider uppercase mb-2 px-0.5">
+        <div className="font-mono text-[14px] font-bold text-violet tracking-wider uppercase mb-2 px-0.5">
           {title}
         </div>
       )}
@@ -69,8 +69,8 @@ interface ConclusionProps {
 export function Conclusion({ title = "Wnioski", children }: ConclusionProps) {
   return (
  <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-      <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">{title}</span>
-      <div className="text-[15px]">{children}</div>
+      <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">{title}</span>
+      <div className="text-[17px]">{children}</div>
     </div>
   );
 }
@@ -83,8 +83,8 @@ interface BookAdditionProps {
 export function BookAddition({ title, children }: BookAdditionProps) {
   return (
  <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-blue/10 border-[#34465f]">
-      <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">{title}</span>
-      <div className="text-[15px]">{children}</div>
+      <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">{title}</span>
+      <div className="text-[17px]">{children}</div>
     </div>
   );
 }
@@ -123,19 +123,19 @@ export function Tip({
         aria-expanded={isOpen}
       >
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-amber text-xs shrink-0">💡</span>
-          <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-amber font-semibold truncate">
+          <span className="text-amber text-sm shrink-0">💡</span>
+          <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-amber font-semibold truncate">
             {title}
           </span>
           {badge && (
-            <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 rounded bg-amber/20 text-amber-soft border border-amber/30 shrink-0">
+            <span className="font-mono text-[13px] uppercase px-1.5 py-0.5 rounded bg-amber/20 text-amber-soft border border-amber/30 shrink-0">
               {badge}
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="font-mono text-[11px] text-amber-soft hover:text-amber font-medium">
+          <span className="font-mono text-[13px] text-amber-soft hover:text-amber font-medium">
             {isOpen ? 'Ukryj wskazówkę' : 'Pokaż wskazówkę'}
           </span>
           <svg
@@ -153,7 +153,7 @@ export function Tip({
       </button>
 
       {isOpen && (
-        <div className="px-4 pb-3.5 pt-1 text-[14.5px] text-txt/90 leading-relaxed border-t border-amber/20 animate-fadeIn">
+        <div className="px-4 pb-3.5 pt-1 text-[16px] text-txt/90 leading-relaxed border-t border-amber/20 animate-fadeIn">
           {children}
         </div>
       )}

@@ -33,7 +33,7 @@ export default function ExamEmptyState({
       <h3 className="text-txt font-semibold text-lg mb-1">
         Brak danych dla wybranego terminu
       </h3>
-      <p className="text-[14.5px] max-w-[420px] mx-auto text-muted-more">
+      <p className="text-[16px] max-w-[420px] mx-auto text-muted-more">
         Brak arkusza i rozwiązań w bazie dla roku <strong>{selectedYear}</strong>, sesji{' '}
         <strong>{termNameMap[selectedTerm] || 'Nieznanej'}</strong>,{' '}
         <strong>Grupy {selectedGroup}</strong>.
@@ -41,7 +41,7 @@ export default function ExamEmptyState({
       <div className="mt-5 flex justify-center gap-3">
         <button
           onClick={onShowDefault}
-          className="font-mono text-[11.5px] bg-amber text-ink px-4 py-2 rounded-lg font-semibold hover:bg-amber-soft transition-colors cursor-pointer border-none"
+          className="font-mono text-[13px] bg-amber text-ink px-4 py-2 rounded-lg font-semibold hover:bg-amber-soft transition-colors cursor-pointer border-none"
         >
           Pokaż egzamin z 2026 (Lato 1, Grupa B)
         </button>

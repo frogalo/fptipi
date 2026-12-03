@@ -1,7 +1,7 @@
 {
   "images": [
-    "egzamin_2026_L2_B1.png",
-    "egzamin_2026_L2_B2.png"
+    "egzamin_2026_L2_B1.webp",
+    "egzamin_2026_L2_A2.webp"
   ],
   "tasks": [
     {
@@ -19,19 +19,19 @@
       ],
       "charts": [
         {
-          "image": "nosniki_plyta_cd_rw_przekroj_poprzeczny.jpeg",
+          "image": "nosniki_plyta_cd_rw_przekroj_poprzeczny.webp",
           "alt": "Przekrój płyty CD-RW",
           "caption": "Rysunek 8.4. Przekrój poprzeczny przez płytę CD–RW (technologia zmiany fazy Phase Change).",
           "maxWidth": "600px"
         },
         {
-          "image": "nosniki_struktura_amorficzna_i_krystaliczna_faza.jpeg",
+          "image": "nosniki_struktura_amorficzna_i_krystaliczna_faza.webp",
           "alt": "Struktura amorficzna i krystaliczna",
           "caption": "Rysunek 8.5. Struktura amorficzna (amorphous) o niskim odbiciu oraz krystaliczna (crystalline) o wysokim współczynniku odbicia światła.",
           "maxWidth": "440px"
         },
         {
-          "image": "nosniki_uklad_glowica_odczyt_zapis_cd.jpeg",
+          "image": "nosniki_uklad_glowica_odczyt_zapis_cd.webp",
           "alt": "Układ do odczytu i zapisu na płytach optycznych",
           "caption": "Rysunek 8.7. Układ optyczny głowicy do odczytu i zapisu na płytach optycznych.",
           "maxWidth": "480px"
@@ -58,7 +58,7 @@
       ],
       "charts": [
         {
-          "image": "egzamin_2026_L2_B2.png",
+          "image": "egzamin_2026_L2_A2.webp",
           "alt": "Załącznik do zadania 1b – Wykres tłumienia ITU-R P.676-13",
           "caption": "Załącznik egzaminacyjny do zadania 1. b): Wykres tłumienia jednostkowego gazów atmosferycznych wg ITU-R P.676-13 z zaznaczoną żółtą kropką przy f ≈ 320–325 GHz.",
           "maxWidth": "720px"
@@ -100,17 +100,17 @@
       ],
       "charts": [
         {
-          "image": "bjt_symbole_schematy_diodowe_npn_pnp.jpeg",
+          "image": "bjt_symbole_schematy_diodowe_npn_pnp.webp",
           "alt": "Symbole graficzne i diodowe schematy zastępcze tranzystora",
           "caption": "Rysunek 7.1. Symbole graficzne i diodowe schematy zastępcze a) tranzystor n–p–n i b) p–n–p."
         },
         {
-          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.jpeg",
+          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.webp",
           "alt": "Charakterystyka potencjału w złączu p-n-p (wanna potencjału)",
           "caption": "Rysunek 7.2. Charakterystyka potencjału w złączu p–n–p a) bez polaryzacji, b) po przyłożeniu napięcia UCE, c) złącze emiter–baza spolaryzowane w kierunku przewodzenia napięciem UBE."
         },
         {
-          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.jpeg",
+          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.webp",
           "alt": "Charakterystyka prądowo-napięciowa tranzystora",
           "caption": "Rysunek 7.3. Charakterystyka prądowo–napięciowa tranzystora."
         }

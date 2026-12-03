@@ -78,7 +78,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
 
   if (nodes.length === 0) {
     return (
-      <div className="font-mono text-[12px] bg-ink px-2.5 py-1 rounded text-amber-soft border border-line">
+      <div className="font-mono text-[14px] bg-ink px-2.5 py-1 rounded text-amber-soft border border-line">
         {raw}
       </div>
     );
@@ -137,7 +137,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
       {title && (
         <div className="flex items-center gap-2 mb-2 pb-1.5 border-b border-line/50">
           <span className="flex h-2 w-2 rounded-full bg-amber shadow-[0_0_6px_#f4a52a]" />
-          <h5 className="font-mono text-[11.5px] sm:text-[12px] font-bold uppercase tracking-wider text-amber">
+          <h5 className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-wider text-amber">
             {title}
           </h5>
         </div>
@@ -161,7 +161,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
                   {/* Top Badge & Tiny Icon */}
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <span
-                      className={`text-[8.5px] sm:text-[9.5px] font-mono font-bold tracking-tight px-1.5 py-0.5 rounded border ${style.badgeBg}`}
+                      className={`text-[8.5px] sm:text-[13px] font-mono font-bold tracking-tight px-1.5 py-0.5 rounded border ${style.badgeBg}`}
                     >
                       {node.badge}
                     </span>
@@ -198,7 +198,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
                   </div>
 
                   {/* Main Title (Clean & Compact) */}
-                  <div className="text-[11px] sm:text-[11.5px] font-semibold text-txt leading-tight mb-1 font-sans wrap-break-word">
+                  <div className="text-[13px] sm:text-[13px] font-semibold text-txt leading-tight mb-1 font-sans wrap-break-word">
                     {node.title}
                   </div>
 
@@ -208,7 +208,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
                       {node.metrics.map((m, mIdx) => (
                         <span
                           key={mIdx}
-                          className="font-mono text-[9.5px] sm:text-[10px] px-1.5 py-0.5 rounded bg-ink/80 text-amber-soft border border-line/40 font-medium leading-none"
+                          className="font-mono text-[13px] sm:text-[13px] px-1.5 py-0.5 rounded bg-ink/80 text-amber-soft border border-line/40 font-medium leading-none"
                         >
                           {m}
                         </span>
@@ -233,7 +233,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
 
       {/* Expanded node details if clicked */}
       {activeNode !== null && nodes[activeNode] && (
-        <div className="mt-2.5 p-2 px-3 rounded-lg border border-line/60 bg-ink/90 flex items-center justify-between text-[11.5px] text-muted">
+        <div className="mt-2.5 p-2 px-3 rounded-lg border border-line/60 bg-ink/90 flex items-center justify-between text-[13px] text-muted">
           <div>
             <span className="font-bold text-txt font-sans mr-2">
               {nodes[activeNode].title}
@@ -247,7 +247,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
           <button
             type="button"
             onClick={() => setActiveNode(null)}
-            className="text-muted hover:text-txt text-[11px] cursor-pointer ml-3"
+            className="text-muted hover:text-txt text-[13px] cursor-pointer ml-3"
           >
             ✕ Zamknij
           </button>

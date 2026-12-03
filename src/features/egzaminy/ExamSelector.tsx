@@ -35,45 +35,32 @@ export default function ExamSelector({
   isGroupAvailable,
   onSelect,
 }: ExamSelectorProps) {
-  const activeBtn =
-    'bg-amber border-amber text-ink font-bold shadow-[0_2px_8px_rgba(244,165,42,0.3)]';
-  const inactiveBtn =
-    'border-line text-txt hover:border-amber hover:text-amber bg-ink2/30';
+  const optionClass = (active: boolean, extra = '') =>
+    `font-mono text-[16px] px-3.5 py-2 rounded-lg border cursor-pointer transition-colors whitespace-nowrap ${extra} ${
+      active
+        ? 'bg-amber/10 border-amber text-amber font-bold'
+        : 'border-line bg-panel text-txt hover:border-amber/60 hover:text-amber'
+    }`;
 
-  const getTermColorClass = (termId: string) => {
-    if (termId.startsWith('Z')) return 'text-blue';
-    if (termId.startsWith('L')) return 'text-txt';
-    if (termId === 'Wrzesien') return 'text-red';
-    return 'text-muted';
-  };
+  const rowClass = 'grid grid-cols-1 sm:grid-cols-[8.5rem_1fr] gap-2 sm:gap-4 items-start py-3';
+  const labelClass = 'font-mono text-[14px] uppercase tracking-[0.12em] text-muted sm:pt-2.5';
 
   return (
-    <div className="border border-line bg-panel rounded-[14px] p-5 mb-6 flex flex-col gap-5">
-      {/* Year Selector */}
-      <div>
-        <span className="block font-mono text-[10.5px] uppercase tracking-wider text-muted mb-2">
-          Rok akademicki
-        </span>
-        <div className="flex flex-wrap gap-2.5">
+    <div className="mb-6 border-b border-line pb-3" role="group" aria-label="Wybór arkusza">
+      <div className={rowClass}>
+        <span className={labelClass}>Rok</span>
+        <div className="flex flex-wrap gap-2">
           {years.map((y) => {
-            const yearExams = getYearExams(y);
+            const count = getYearExams(y).length;
             return (
               <button
                 key={y}
+                type="button"
+                aria-pressed={selectedYear === y}
                 onClick={() => onSelect(y, selectedTerm, selectedGroup)}
-                className={`font-mono text-[12.5px] px-4 py-2 rounded-lg border cursor-pointer transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                  selectedYear === y ? activeBtn : inactiveBtn
-                }`}
+                className={optionClass(selectedYear === y)}
+                title={`${count} ${count === 1 ? 'arkusz' : count < 5 ? 'arkusze' : 'arkuszy'}`}
               >
-                <span className="inline-flex gap-0.5">
-                  {yearExams.length > 0 ? (
-                    yearExams.map((exam, i) => (
-                      <span key={i} className={getTermColorClass(exam.term)}>●</span>
-                    ))
-                  ) : (
-                    <span className="text-muted">●</span>
-                  )}
-                </span>
                 {y}
               </button>
             );
@@ -81,28 +68,19 @@ export default function ExamSelector({
         </div>
       </div>
 
-      {/* Term Selector */}
-      <div>
-        <span className="block font-mono text-[10.5px] uppercase tracking-wider text-muted mb-2">
-          Termin / Sesja
-        </span>
+      <div className={rowClass}>
+        <span className={labelClass}>Termin</span>
         <div className="flex flex-wrap gap-2">
           {terms.map((t) => {
-            const termExams = getTermExams(selectedYear, t.id);
-            if (termExams.length === 0) return null;
+            if (getTermExams(selectedYear, t.id).length === 0) return null;
             return (
               <button
                 key={t.id}
+                type="button"
+                aria-pressed={selectedTerm === t.id}
                 onClick={() => onSelect(selectedYear, t.id, selectedGroup)}
-                className={`font-mono text-[12.5px] px-4 py-2 rounded-lg border cursor-pointer transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                  selectedTerm === t.id ? activeBtn : inactiveBtn
-                }`}
+                className={optionClass(selectedTerm === t.id)}
               >
-                <span className="inline-flex gap-0.5">
-                  {termExams.map((exam, i) => (
-                    <span key={i} className={getTermColorClass(exam.term)}>●</span>
-                  ))}
-                </span>
                 {t.name}
               </button>
             );
@@ -110,23 +88,20 @@ export default function ExamSelector({
         </div>
       </div>
 
-      {/* Group Selector */}
-      <div>
-        <span className="block font-mono text-[10.5px] uppercase tracking-wider text-muted mb-2">
-          Grupa
-        </span>
+      <div className={rowClass}>
+        <span className={labelClass}>Grupa</span>
         <div className="flex flex-wrap gap-2">
           {groups.map((g) => {
             const available = isGroupAvailable(selectedYear, selectedTerm, g);
             return (
               <button
                 key={g}
+                type="button"
+                aria-pressed={selectedGroup === g}
                 onClick={() => onSelect(selectedYear, selectedTerm, g)}
-                className={`font-mono text-[12.5px] px-4 py-2 rounded-lg border cursor-pointer transition-all flex-1 md:flex-initial text-center flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                  selectedGroup === g ? activeBtn : inactiveBtn
-                }`}
+                className={optionClass(selectedGroup === g, available ? '' : 'opacity-60')}
+                title={available ? undefined : 'Brak arkusza dla tej grupy w wybranym terminie'}
               >
-                <span className={available ? getTermColorClass(selectedTerm) : 'text-muted'}>●</span>
                 Grupa {g}
               </button>
             );
@@ -136,4 +111,3 @@ export default function ExamSelector({
     </div>
   );
 }
-

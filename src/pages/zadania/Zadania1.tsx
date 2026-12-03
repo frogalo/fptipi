@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import propagacja_tlumienie_mikrofal_atmosfera_wykres from '../../assets/propagacja_tlumienie_mikrofal_atmosfera_wykres.png';
+import propagacja_tlumienie_mikrofal_atmosfera_wykres from '../../assets/propagacja_tlumienie_mikrofal_atmosfera_wykres.webp';
 import Footer from '../../components/Footer';
 
 export default function Zadania1() {
@@ -15,30 +15,29 @@ export default function Zadania1() {
   return (
     <>
       
-<div className="max-w-[880px] mx-auto">
+<div className="max-w-[880px] mx-auto px-4 pt-6">
 
-<header className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-  <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">FPTiTI · zadania obliczeniowe · część 1 / 3</div>
-  <h1 className="text-[27px] font-semibold mt-1.5 mb-1">Rozdział 3: Propagacja i zjawiska falowe</h1>
-  <div className="text-muted text-[14.5px]">Zadania z rozwiązaniami krok po kroku · na podstawie podręcznika A. Szymańskiej</div>
+<header className="page-header">
+  <h1 className="page-title">Rozdział 3: Propagacja i zjawiska falowe</h1>
+  <p className="page-lede">Część 1 z 3 · Zadania z rozwiązaniami krok po kroku · na podstawie podręcznika A. Szymańskiej</p>
 </header>
 
 <nav className="flex flex-wrap gap-2 my-[18px] mb-[30px]">
-  <a href="#t1" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">3.5.1 · Odległość widoczności</a>
-  <a href="#t2" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">3.5.2 · Natężenie pola E</a>
-  <a href="#t3" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">3.5.3 · Strefy Fresnela</a>
-  <a href="#t4" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">3.5.4 · Tłumienie troposferyczne</a>
+  <a href="#t1" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">3.5.1 · Odległość widoczności</a>
+  <a href="#t2" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">3.5.2 · Natężenie pola E</a>
+  <a href="#t3" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">3.5.3 · Strefy Fresnela</a>
+  <a href="#t4" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">3.5.4 · Tłumienie troposferyczne</a>
 </nav>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t1">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">3.5.1</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Graniczna odległość bezpośredniej widoczności (troposfera)</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t1">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">3.5.1</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Graniczna odległość bezpośredniej widoczności (troposfera)</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Znając wysokość anten \(H_N = 25\ \mathrm&#123;m&#125;\) oraz \(H_O = 49\ \mathrm&#123;m&#125;\), wyznacz graniczną odległość bezpośredniej widoczności pomiędzy nadajnikiem a odbiornikiem dla fali propagującej się w troposferze.</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Znając wysokość anten \(H_N = 25\ \mathrm&#123;m&#125;\) oraz \(H_O = 49\ \mathrm&#123;m&#125;\), wyznacz graniczną odległość bezpośredniej widoczności pomiędzy nadajnikiem a odbiornikiem dla fali propagującej się w troposferze.</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -71,9 +70,9 @@ export default function Zadania1() {
 </ol>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Pomoc Obliczeniowa</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Pomoc Obliczeniowa</span>
   <p className="mb-[11px]">Jak szybko oszacować \(\sqrt&#123;12\ 742\ 000&#125;\) na egzaminie bez użycia kalkulatora naukowego?</p>
-  <ol className="mb-3 ml-5 list-decimal text-sm">
+  <ol className="mb-3 ml-5 list-decimal text-base">
     <li className="mb-1.5"><b>Wyciągamy potęgę 10 przed pierwiastek:</b>
       \[\sqrt&#123;12\ 742\ 000&#125; = \sqrt&#123;12&#123;,&#125;742 \cdot 10^6&#125; = \sqrt&#123;12&#123;,&#125;742&#125; \cdot 10^3 = \sqrt&#123;12&#123;,&#125;742&#125; \cdot 1000\]
     </li>
@@ -90,20 +89,20 @@ export default function Zadania1() {
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Odpowiedź i Wnioski</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź i Wnioski</span>
   <p className="mb-[11px]">Graniczna odległość bezpośredniej widoczności (horyzont radiowy) dla tych anten wynosi <b>ok. 43 000 m (42,8 km)</b>.</p>
 </div>
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t2">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">3.5.2</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Natężenie pola elektrycznego przy znanej gęstości mocy</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t2">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">3.5.2</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Natężenie pola elektrycznego przy znanej gęstości mocy</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Wyznacz natężenie pola elektrycznego sygnału docierającego do odbiornika wiedząc, że odległość między antenami wynosi \(R\), a powierzchniowa gęstość mocy anteny nadawczej wynosi \(S\).</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz natężenie pola elektrycznego sygnału docierającego do odbiornika wiedząc, że odległość między antenami wynosi \(R\), a powierzchniowa gęstość mocy anteny nadawczej wynosi \(S\).</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wyprowadzenie wzoru krok po kroku:</h3>
 <p className="mb-[11px]">W wolnej przestrzeni natężenie pola elektrycznego \(E\) wiąże się z mocą wypromieniowaną przez nadajnik \(P_S\) i zyskiem anteny nadawczej \(G_N\) wzorem:</p>
@@ -133,7 +132,7 @@ export default function Zadania1() {
 \[E = \sqrt&#123;16 \cdot 15\pi S&#125; = 4\sqrt&#123;15\pi S&#125;\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Wniosek Końcowy</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Wniosek Końcowy</span>
   <p className="mb-[11px]">Wzór na natężenie pola elektrycznego przy znanej gęstości mocy \(S\) i odległości \(R\) ma postać:</p>
   <div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
     \[E = 4\sqrt&#123;15\pi S&#125;\ \left[\mathrm&#123;\frac&#123;V&#125;&#123;m&#125;&#125;\right]\]
@@ -143,14 +142,14 @@ export default function Zadania1() {
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t3">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">3.5.3</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Promień 1. i 2. strefy Fresnela</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t3">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">3.5.3</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Promień 1. i 2. strefy Fresnela</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Wyznacz promień pierwszej i drugiej strefy Fresnela, znając częstotliwość fali \(f = 2412\ \mathrm&#123;MHz&#125;\), odległość między nadajnikiem a odbiornikiem \(D = 200\ \mathrm&#123;m&#125;\) oraz odległość przeszkody od nadajnika \(d = 50\ \mathrm&#123;m&#125;\).</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz promień pierwszej i drugiej strefy Fresnela, znając częstotliwość fali \(f = 2412\ \mathrm&#123;MHz&#125;\), odległość między nadajnikiem a odbiornikiem \(D = 200\ \mathrm&#123;m&#125;\) oraz odległość przeszkody od nadajnika \(d = 50\ \mathrm&#123;m&#125;\).</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -181,20 +180,20 @@ export default function Zadania1() {
 </ol>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
   <p className="mb-[11px]">Promień pierwszej strefy Fresnela wynosi <b>ok. 2,16 m</b>, a drugiej <b>ok. 3,05 m</b>.</p>
 </div>
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t4">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">3.5.4</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Tłumienie atmosferyczne dla \(\lambda = 0,5\ \mathrm&#123;cm&#125;\)</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t4">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">3.5.4</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Tłumienie atmosferyczne dla \(\lambda = 0,5\ \mathrm&#123;cm&#125;\)</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Odległość pomiędzy nadajnikiem i odbiornikiem wynosi \(1500\ \mathrm&#123;m&#125;\). Moc nadajnika wynosi \(10\ \mathrm&#123;mW&#125;\) (\(10\ \mathrm&#123;dBm&#125;\)), długość fali wynosi \(0&#123;,&#125;5\ \mathrm&#123;cm&#125;\). O ile \(\mathrm&#123;dB&#125;\) zostanie stłumiony sygnał na tej drodze? Potrzebne dane odczytaj z Rys. 3.9. Rozpatrz dwa przypadki dla: a) \(0\ \mathrm&#123;m&#125;\) n.p.m. i b) \(4\ \mathrm&#123;km&#125;\) n.p.m. Ile razy zmniejszy się moc sygnału w obydwu przypadkach? Jaki czynnik ma tu decydujący wpływ na wartość tłumienia?</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Odległość pomiędzy nadajnikiem i odbiornikiem wynosi \(1500\ \mathrm&#123;m&#125;\). Moc nadajnika wynosi \(10\ \mathrm&#123;mW&#125;\) (\(10\ \mathrm&#123;dBm&#125;\)), długość fali wynosi \(0&#123;,&#125;5\ \mathrm&#123;cm&#125;\). O ile \(\mathrm&#123;dB&#125;\) zostanie stłumiony sygnał na tej drodze? Potrzebne dane odczytaj z Rys. 3.9. Rozpatrz dwa przypadki dla: a) \(0\ \mathrm&#123;m&#125;\) n.p.m. i b) \(4\ \mathrm&#123;km&#125;\) n.p.m. Ile razy zmniejszy się moc sygnału w obydwu przypadkach? Jaki czynnik ma tu decydujący wpływ na wartość tłumienia?</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane wejściowe:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -208,8 +207,8 @@ export default function Zadania1() {
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Odczyt z wykresu (Rys. 3.9):</h3>
 <figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]">
-  <img src={propagacja_tlumienie_mikrofal_atmosfera_wykres} alt="Wykres tłumienia atmosferycznego w funkcji częstotliwości"/>
-  <figcaption className="font-mono text-[11px] text-[#555] mt-2 text-left">Rys. 3.9: Tłumienie atmosferyczne dla fal EM. Na częstotliwości 60 GHz widoczny jest potężny rezonans absorpcyjny tlenu \(O_2\).</figcaption>
+  <img loading="lazy" decoding="async" src={propagacja_tlumienie_mikrofal_atmosfera_wykres} alt="Wykres tłumienia atmosferycznego w funkcji częstotliwości"/>
+  <figcaption className="font-mono text-[13px] text-[#555] mt-2 text-left">Rys. 3.9: Tłumienie atmosferyczne dla fal EM. Na częstotliwości 60 GHz widoczny jest potężny rezonans absorpcyjny tlenu \(O_2\).</figcaption>
 </figure>
 
 <p className="mb-[11px]">Dla częstotliwości \(60\ \mathrm&#123;GHz&#125;\) odczytujemy współczynniki tłumienia jednostkowego \(\alpha\):</p>
@@ -243,12 +242,12 @@ export default function Zadania1() {
 </ul>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">⚠️ Pułapka Egzaminacyjna (DC)</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">⚠️ Pułapka Egzaminacyjna (DC)</span>
   <p className="mb-[11px]">Prowadząca bardzo pilnuje, aby poprawnie wskazać czynnik tłumiący dla danej częstotliwości. Dla częstotliwości <b>60 GHz</b> decydującym czynnikiem jest <b>rezonans absorpcyjny cząsteczek tlenu (\(O_2\))</b>. Nie wolno pomylić go z rezonansem pary wodnej (\(H_2O\)), który występuje przy innych częstotliwościach (np. ok. 22 GHz oraz 183 GHz).</p>
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Podsumowanie i Wnioski</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Podsumowanie i Wnioski</span>
   <ul className="mb-3 ml-5 list-disc">
     <li className="mb-1.5">Na poziomie morza sygnał zostanie stłumiony o <b>18 dB</b>, co oznacza, że jego moc zmniejszy się <b>ok. 64 razy</b>.</li>
     <li className="mb-1.5">Na wysokości 4 km n.p.m. sygnał zostanie stłumiony o zaledwie <b>3 dB</b>, co oznacza, że jego moc zmniejszy się <b>2 razy</b>.</li>

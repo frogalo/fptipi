@@ -8,6 +8,7 @@
   --color-line: #262d39;
   --color-txt: #e9e7df;
   --color-muted: #8b91a0;
+  --color-muted-more: #b9bec9;
   --color-amber: #f4a52a;
   --color-amber-soft: #ffc36b;
   --color-green: #5be39a;
@@ -19,6 +20,9 @@
   
   --font-mono: 'Space Mono', ui-monospace, monospace;
   --font-serif: 'Newsreader', Georgia, serif;
+  /* Jedna rodzina do czytania: treść, nagłówki i UI używają Newsreadera;
+     Space Mono zostaje tylko dla etykiet, numerów i danych. */
+  --font-sans: 'Newsreader', Georgia, serif;
 }
 
 /* Base styles that mimic the original design before tailwind classes are fully adopted */
@@ -31,6 +35,7 @@
     --line: var(--color-line);
     --txt: var(--color-txt);
     --muted: var(--color-muted);
+    --muted-more: var(--color-muted-more);
     --amber: var(--color-amber);
     --amber-soft: var(--color-amber-soft);
     --green: var(--color-green);
@@ -52,9 +57,10 @@
     --color-panel2: #f8fafc;
     --color-line: #e2e8f0;
     --color-txt: #0f172a;
-    --color-muted: #64748b;
-    --color-amber: #d97706;
-    --color-amber-soft: #b45309;
+    --color-muted: #566275;
+    --color-muted-more: #3f4a5c;
+    --color-amber: #a3480a;
+    --color-amber-soft: #8a3a07;
     --color-green: #059669;
     --color-green-dim: #047857;
     --color-red: #dc2626;
@@ -69,6 +75,7 @@
     --line: var(--color-line);
     --txt: var(--color-txt);
     --muted: var(--color-muted);
+    --muted-more: var(--color-muted-more);
     --amber: var(--color-amber);
     --amber-soft: var(--color-amber-soft);
     --green: var(--color-green);
@@ -84,8 +91,35 @@
   html {
     scroll-behavior: smooth;
   }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-amber);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: 72px;
+    }
+  }
   body {
     @apply bg-ink text-txt font-serif leading-relaxed antialiased;
+    font-size: 18px;
     background-image:
       linear-gradient(rgba(244,165,42,.035) 1px, transparent 1px),
       linear-gradient(90deg, rgba(244,165,42,.035) 1px, transparent 1px);
@@ -172,6 +206,14 @@ html.light .text-ink,
   color: #0b0d12 !important;
 }
 
+/* Na ciemniejszym bursztynie (jasny motyw) tekst na wypełnieniu jest biały */
+html.light .bg-amber.text-ink,
+[data-theme="light"] .bg-amber.text-ink,
+html.light .floating-nav-toggle.active,
+[data-theme="light"] .floating-nav-toggle.active {
+  color: #ffffff !important;
+}
+
 /* Light theme search overlay backdrop */
 html.light .search-overlay-backdrop,
 [data-theme="light"] .search-overlay-backdrop {
@@ -191,10 +233,32 @@ html.light .floating-nav-section-link:hover,
 
 @layer components {
   /* ============================================================
+     Nagłówek strony — bez ramki, treść zaczyna się od razu pod nim
+     ============================================================ */
+  .page-header {
+    @apply mb-8 pt-2 pb-6 border-b border-line;
+  }
+  .page-title {
+    @apply font-serif font-semibold text-txt mt-0 mb-2 leading-[1.15] tracking-[-0.01em];
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    text-wrap: balance;
+  }
+  .page-lede {
+    @apply text-muted text-[17px] sm:text-[18px] leading-relaxed max-w-[62ch] m-0;
+    text-wrap: pretty;
+  }
+  .section-title {
+    @apply font-serif font-semibold text-txt text-[22px] sm:text-[24px] leading-snug m-0;
+  }
+  .section-aside {
+    @apply font-mono text-[14px] text-muted;
+  }
+
+  /* ============================================================
      Index / Spis treści — klasy specjalne
      ============================================================ */
   .toc-section {
-    @apply mt-7 mb-3 font-mono text-[13px] tracking-[0.14em] uppercase text-amber border-b border-line pb-1.5 flex items-center gap-2;
+    @apply mt-7 mb-3 font-mono text-[15px] tracking-[0.14em] uppercase text-amber border-b border-line pb-1.5 flex items-center gap-2;
   }
   .toc-section .icon {
     @apply not-italic text-lg;
@@ -212,50 +276,82 @@ html.light .floating-nav-section-link:hover,
     @apply flex items-baseline gap-3 px-[18px] py-[14px] no-underline text-txt;
   }
   .toc-num {
-    @apply font-mono font-bold text-ink bg-amber rounded-md px-2 py-px text-[12px] whitespace-nowrap shrink-0;
+    @apply font-mono font-bold text-ink bg-amber rounded-md px-2 py-px text-[14px] whitespace-nowrap shrink-0;
   }
   .toc-num.green {
     @apply bg-green;
   }
   .toc-title {
-    @apply font-semibold text-[15px] text-txt;
+    @apply font-semibold text-[17px] text-txt;
   }
   .toc-desc {
-    @apply text-[13px] text-muted ml-auto font-mono whitespace-nowrap;
+    @apply text-[15px] text-muted ml-auto font-mono whitespace-nowrap;
   }
 
   /* ============================================================
      Floating Navigation Menu
      ============================================================ */
   .floating-nav {
-    @apply fixed top-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none;
-    max-width: min(240px, calc(100vw - 3rem));
+    @apply fixed z-50 flex flex-col-reverse items-center gap-2 pointer-events-none;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+  }
+  @media (min-width: 768px) {
+    .floating-nav {
+      @apply flex-col items-end gap-3;
+      left: auto;
+      bottom: auto;
+      top: 1.5rem;
+      right: 1.5rem;
+      transform: none;
+      width: auto;
+      max-width: min(260px, calc(100vw - 3rem));
+    }
   }
   .floating-nav-controls,
   .floating-nav-menu,
   .floating-nav-sections {
     @apply pointer-events-auto;
   }
+  .floating-nav-controls {
+    @apply bg-panel/95 border border-line rounded-full p-1 shadow-[0_6px_20px_rgba(0,0,0,0.35)] backdrop-blur-md;
+  }
   .floating-nav-toggle {
-    @apply w-[50px] h-[50px] rounded-full bg-amber text-ink border-none shadow-[0_4px_12px_rgba(244,165,42,0.4)] cursor-pointer flex justify-center items-center transition-all duration-300 no-underline shrink-0;
+    @apply w-11 h-11 rounded-full bg-transparent text-txt border-none cursor-pointer flex justify-center items-center transition-colors duration-150 no-underline shrink-0;
   }
   .floating-nav-toggle:hover {
-    @apply scale-105 bg-amber-soft;
+    @apply bg-line text-amber;
+  }
+  .floating-nav-toggle:focus-visible {
+    @apply outline-2 outline-amber outline-offset-2;
   }
   .floating-nav-toggle.active {
-    @apply rotate-90;
+    @apply bg-amber text-ink;
   }
   .floating-nav-menu {
-    @apply bg-panel border border-line rounded-xl p-2 flex flex-col gap-1 shadow-[0_8px_24px_rgba(0,0,0,0.5)] opacity-0 pointer-events-none translate-y-2.5 transition-all duration-300;
+    @apply bg-panel border border-line rounded-xl p-1.5 flex flex-col gap-0.5 shadow-[0_8px_24px_rgba(0,0,0,0.5)] opacity-0 pointer-events-none translate-y-2 transition-all duration-200;
+    min-width: 248px;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .floating-nav-menu.open {
     @apply opacity-100 pointer-events-auto translate-y-0;
   }
+  .floating-nav-group {
+    @apply font-mono text-[13px] uppercase tracking-[0.12em] text-muted px-3 pt-2.5 pb-1;
+  }
   .floating-nav-link {
-    @apply flex items-center gap-2.5 px-4 py-2.5 no-underline text-txt font-mono text-[13px] rounded-lg bg-transparent border-none cursor-pointer transition-colors whitespace-nowrap;
+    @apply flex items-center gap-2.5 px-3 py-2.5 no-underline text-txt text-[17px] rounded-lg bg-transparent border-none cursor-pointer transition-colors whitespace-nowrap;
   }
   .floating-nav-link:hover {
     @apply bg-line text-amber;
+  }
+  .floating-nav-link.current {
+    @apply text-amber;
   }
   .floating-nav-sections {
     @apply hidden md:flex flex-col items-stretch gap-1 w-full max-h-[min(60vh,520px)] overflow-y-auto overflow-x-hidden pr-0.5;
@@ -270,7 +366,7 @@ html.light .floating-nav-section-link:hover,
     border-radius: 4px;
   }
   .floating-nav-section-link {
-    @apply block font-mono text-[11px] leading-snug text-muted no-underline border border-line/70 bg-panel/95 backdrop-blur-sm px-2.5 py-1.5 rounded-lg transition-colors truncate text-right;
+    @apply block font-mono text-[14px] leading-snug text-muted no-underline border border-line/70 bg-panel/95 backdrop-blur-sm px-2.5 py-1.5 rounded-lg transition-colors text-left line-clamp-2;
     max-width: 100%;
   }
   .floating-nav-section-link:hover {
@@ -305,16 +401,16 @@ html.light .floating-nav-section-link:hover,
     @apply translate-x-1;
   }
   .search-result-badge {
-    @apply font-mono font-bold text-ink bg-amber rounded px-1.5 py-0.5 text-[10px] uppercase tracking-wider whitespace-nowrap inline-block;
+    @apply font-mono font-bold text-ink bg-amber rounded px-1.5 py-0.5 text-[14px] uppercase tracking-wide whitespace-nowrap inline-block;
   }
   .search-result-title {
-    @apply font-semibold text-txt text-[15px] leading-snug;
+    @apply font-semibold text-txt text-[17px] leading-snug;
   }
   .search-result-snippet {
-    @apply text-muted text-[13px] leading-relaxed;
+    @apply text-muted text-[15px] leading-relaxed;
   }
   .search-result-context {
-    @apply font-mono text-[11px] text-amber/80 flex items-center gap-1.5 mt-1;
+    @apply font-mono text-[13px] text-amber/80 flex items-center gap-1.5 mt-1;
   }
   .search-result-highlight {
     @apply bg-amber/25 text-amber-soft font-medium rounded-sm px-0.5;
@@ -468,7 +564,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .bit {
-    @apply font-mono text-center rounded-lg py-2 text-[11px] border;
+    @apply font-mono text-center rounded-lg py-2 text-[13px] border;
   }
 
   .bit.land {
@@ -499,7 +595,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .domain {
-    @apply flex items-center justify-between rounded-lg border border-blue px-2 py-3 font-mono text-[12px] text-blue cursor-pointer transition-all;
+    @apply flex items-center justify-between rounded-lg border border-blue px-2 py-3 font-mono text-[14px] text-blue cursor-pointer transition-all;
     background: linear-gradient(90deg, rgba(127,180,255,.18), rgba(255,111,111,.18));
   }
 
@@ -514,7 +610,7 @@ html.light .floating-nav-section-link:hover,
 
   .fiber-title,
   .viz-legend {
-    @apply flex flex-wrap items-center justify-between gap-3 font-mono text-[12px] text-muted mb-3;
+    @apply flex flex-wrap items-center justify-between gap-3 font-mono text-[14px] text-muted mb-3;
   }
 
   .fiber {
@@ -625,12 +721,13 @@ html.light .floating-nav-section-link:hover,
   }
 
   .depletion-region {
-    @apply flex items-center justify-center font-mono text-[11px] text-amber;
+    @apply flex items-center justify-center font-mono text-[13px] text-amber;
     background: rgba(244, 165, 42, .18);
-    transition: width .25s ease, opacity .25s ease;
+    transition: opacity .25s ease;
   }
 
-  .pn-junction:hover {
+  .pn-junction:hover,
+  .pn-junction.is-on {
     grid-template-columns: 1fr 34px 1fr;
   }
 
@@ -663,11 +760,11 @@ html.light .floating-nav-section-link:hover,
     display: grid;
     place-items: center;
     border-radius: 8px;
-    color: var(--color-red);
+    color: var(--color-txt);
     background: rgba(255, 111, 111, .16);
     border: 1px solid rgba(255, 111, 111, .45);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .source {
@@ -701,7 +798,7 @@ html.light .floating-nav-section-link:hover,
     background: rgba(244, 165, 42, .14);
     border: 1px solid rgba(244, 165, 42, .45);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .channel {
@@ -716,7 +813,8 @@ html.light .floating-nav-section-link:hover,
     transition: opacity .2s ease;
   }
 
-  .mosfet-container:hover .channel {
+  .mosfet-container:hover .channel,
+  .mosfet-container.is-on .channel {
     opacity: 1;
   }
 
@@ -741,7 +839,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .band-controls button {
-    @apply cursor-pointer border border-line rounded-lg px-3 py-2 font-mono text-[12px] text-muted transition-colors;
+    @apply cursor-pointer border border-line rounded-lg px-3 py-2 font-mono text-[14px] text-muted transition-colors;
   }
 
   .band-controls button:hover,
@@ -776,7 +874,7 @@ html.light .floating-nav-section-link:hover,
     background: rgba(11, 13, 18, .76);
     color: var(--color-txt);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12.5px;
     line-height: 1.25;
   }
 
@@ -789,7 +887,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .band-explanation {
-    @apply font-mono text-[12px] text-muted border border-line rounded-lg px-3 py-2;
+    @apply font-mono text-[14px] text-muted border border-line rounded-lg px-3 py-2;
     background: rgba(15, 18, 25, .72);
   }
 
@@ -807,7 +905,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .extra-viz-card p {
-    @apply text-muted text-[13px] mb-3;
+    @apply text-muted text-[15px] mb-3;
   }
 
   .fermi-plot,
@@ -882,7 +980,7 @@ html.light .floating-nav-section-link:hover,
   .fermi-label {
     position: absolute;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--color-muted);
   }
 
@@ -936,7 +1034,7 @@ html.light .floating-nav-section-link:hover,
     transform: translateX(-50%);
     font-family: var(--font-mono);
     color: var(--color-amber);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .photon-beam {
@@ -978,7 +1076,7 @@ html.light .floating-nav-section-link:hover,
   .refresh-pulse {
     position: absolute;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .word-line {
@@ -1098,7 +1196,7 @@ html.light .floating-nav-section-link:hover,
   .eeprom-pulse {
     position: absolute;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .eeprom-gate {
@@ -1186,7 +1284,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .bjt-controls label {
-    @apply block font-mono text-[13px] text-amber mb-2;
+    @apply block font-mono text-[15px] text-amber mb-2;
   }
 
   .bjt-controls input {
@@ -1229,7 +1327,7 @@ html.light .floating-nav-section-link:hover,
   }
 
   .bjt-label {
-    @apply font-mono text-[12px] text-center;
+    @apply font-mono text-[14px] text-center;
   }
 
   .base-wire {
@@ -1281,7 +1379,7 @@ html.light .floating-nav-section-link:hover,
     white-space: nowrap;
     font-family: var(--font-mono);
     color: var(--color-amber);
-    font-size: 11px;
+    font-size: 12.5px;
   }
 
   .barrier-overlay.active .barrier-text {
@@ -1462,7 +1560,7 @@ html.light .floating-nav-section-link:hover,
 }
 
 .modal-title {
-  @apply font-mono text-[11px] text-amber tracking-[0.14em] uppercase border-b border-line px-4 py-2 bg-panel;
+  @apply font-mono text-[13px] text-amber tracking-[0.14em] uppercase border-b border-line px-4 py-2 bg-panel;
   border-radius: 14px 14px 0 0;
 }
 
@@ -1483,7 +1581,7 @@ html.light .floating-nav-section-link:hover,
 }
 
 .viz-caption {
-  @apply font-mono text-[11px] text-center text-muted mt-2;
+  @apply font-mono text-[13px] text-center text-muted mt-2;
 }
 
 .faraday-scene, .ampere-scene, .gauss-e-scene, .gauss-m-scene {
@@ -1635,7 +1733,7 @@ html.light .floating-nav-section-link:hover,
 }
 
 .modal-title {
-  @apply font-mono text-[11px] text-amber tracking-[0.14em] uppercase border-b border-line px-4 py-2 bg-panel;
+  @apply font-mono text-[13px] text-amber tracking-[0.14em] uppercase border-b border-line px-4 py-2 bg-panel;
   border-radius: 14px 14px 0 0;
 }
 
@@ -1656,7 +1754,7 @@ html.light .floating-nav-section-link:hover,
 }
 
 .viz-caption {
-  @apply font-mono text-[11px] text-center text-muted mt-2;
+  @apply font-mono text-[13px] text-center text-muted mt-2;
 }
 
 .faraday-scene, .ampere-scene, .gauss-e-scene, .gauss-m-scene {
@@ -1762,4 +1860,79 @@ html.light .floating-nav-section-link:hover,
 @keyframes b-lines-pulse {
   0% { opacity: 0.5; }
   100% { opacity: 1; filter: drop-shadow(0 0 4px var(--color-amber)); }
+}
+
+/* ============================================================
+   Reduced motion: decorative and illustrative loops stop on a
+   readable frame; one-shot fades and state transitions still run,
+   so feedback (open/close, selection) is preserved.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wave-dot,
+  .cd-disk,
+  .head,
+  .step-straight,
+  .grad-straight,
+  .step-bounce,
+  .grad-curve,
+  .electrons,
+  .photon-beam,
+  .jump-electron,
+  .jump-hole,
+  .charge-dots i,
+  .refresh-pulse,
+  .eeprom-pulse,
+  .eeprom-stage i,
+  .bjt-carrier,
+  .b-arrow,
+  .e-loop,
+  .current-electron,
+  .e-radial-lines,
+  .m-curve,
+  .m-lines-anim,
+  .animate-pulse,
+  .animate-ping {
+    animation-play-state: paused !important;
+  }
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* Ściąga: balanced multi-column (masonry) flow — 1 → 2 columns (blocks hold too few, too tall cards to fill a third).
+   Cards never split across columns, so a title always stays with its content. */
+.sciaga-cols {
+  column-gap: 1rem;
+}
+@media (min-width: 1280px) {
+  .sciaga-cols { column-count: 2; }
+}
+.sciaga-cols > * {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+
+/* Ściąga: jednolite punktory list */
+.sciaga-notes > li {
+  position: relative;
+  padding-left: 1.1em;
+}
+.sciaga-notes > li::before {
+  content: '';
+  position: absolute;
+  left: 0.15em;
+  top: 0.72em;
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 9999px;
+  background: var(--color-amber);
+  opacity: 0.7;
+}
+.formula mjx-container[display="true"] {
+  margin: 0.35em 0 !important;
 }

@@ -14,12 +14,11 @@ export default function WizualizacjeNosnikidanych() {
   return (
     <>
       
-<div className="max-w-[880px] mx-auto" style={{ "maxWidth": "1100px" }}>
+<div className="max-w-[880px] mx-auto px-4 pt-6" style={{ "maxWidth": "1100px" }}>
 
-<header className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-  <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">FPTiTI · wizualizacja interaktywna</div>
-  <h1 className="text-[27px] font-semibold mt-1.5 mb-1">Nośniki Danych — pamięć optyczna i magnetyczna</h1>
-  <div className="text-muted text-[14.5px]">Interaktywne diagramy zapisu i odczytu danych</div>
+<header className="page-header">
+  <h1 className="page-title">Nośniki Danych — pamięć optyczna i magnetyczna</h1>
+  <p className="page-lede">Interaktywne diagramy zapisu i odczytu danych</p>
 </header>
 
 <div className="data-grid">

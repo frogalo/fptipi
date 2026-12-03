@@ -132,17 +132,17 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
       {/* Nagłówek sekcji nawigacji */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2.5">
-          <span className="flex items-center justify-center w-6 h-6 rounded-md bg-amber/15 border border-amber/30 text-amber text-xs">
+          <span className="flex items-center justify-center w-6 h-6 rounded-md bg-amber/15 border border-amber/30 text-amber text-sm">
             <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2.5" fill="none">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             </svg>
           </span>
-          <span className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-muted font-medium">
+          <span className="font-mono text-[13px] uppercase tracking-[0.16em] text-muted font-medium">
             Nawigacja po teorii
           </span>
           {currentChapter && (
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-panel2 border border-line text-amber-soft">
+            <span className="font-mono text-[13px] px-2 py-0.5 rounded-full bg-panel2 border border-line text-amber-soft">
               {currentChapter.partNum === 'Podsumowanie' ? 'Ściąga' : `${currentChapter.partNum} z 5`}
             </span>
           )}
@@ -150,7 +150,7 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
 
         <Link
           to="/#teoria"
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-mono text-muted hover:text-amber transition-colors no-underline group self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 text-[14px] font-mono text-muted hover:text-amber transition-colors no-underline group self-start sm:self-auto"
         >
           <span>Spis wszystkich 28 pytań</span>
           <span className="text-amber transition-transform group-hover:translate-x-0.5">↗</span>
@@ -175,7 +175,7 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
               >
                 <div className="flex items-center justify-between mb-1">
                   <span
-                    className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                    className={`font-mono text-[13px] font-bold px-1.5 py-0.5 rounded ${
                       isCurrent
                         ? 'bg-amber text-ink font-semibold'
                         : 'bg-line/60 text-muted group-hover:text-txt group-hover:bg-line'
@@ -187,10 +187,10 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
                     <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse"></span>
                   )}
                 </div>
-                <span className={`text-[12px] font-medium truncate leading-snug ${isCurrent ? 'text-amber-soft font-semibold' : ''}`}>
+                <span className={`text-[14px] font-medium truncate leading-snug ${isCurrent ? 'text-amber-soft font-semibold' : ''}`}>
                   {chapter.shortTitle}
                 </span>
-                <span className="font-mono text-[10px] text-muted/80 mt-0.5 truncate">
+                <span className="font-mono text-[13px] text-muted/80 mt-0.5 truncate">
                   {chapter.range}
                 </span>
               </Link>
@@ -222,17 +222,17 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted group-hover:text-amber transition-colors">
+                <span className="font-mono text-[13px] uppercase tracking-wider text-muted group-hover:text-amber transition-colors">
                   Poprzedni rozdział
                 </span>
-                <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-ink border border-line text-muted">
+                <span className="font-mono text-[13px] px-1.5 py-0.2 rounded bg-ink border border-line text-muted">
                   {prevChapter.range}
                 </span>
               </div>
-              <div className="text-[14.5px] font-semibold leading-snug text-txt group-hover:text-amber-soft transition-colors truncate">
+              <div className="text-[16px] font-semibold leading-snug text-txt group-hover:text-amber-soft transition-colors truncate">
                 {prevChapter.partNum}: {prevChapter.shortTitle}
               </div>
-              <div className="text-[12px] text-muted truncate mt-0.5">
+              <div className="text-[14px] text-muted truncate mt-0.5">
                 {prevChapter.title}
               </div>
             </div>
@@ -249,13 +249,13 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
               </svg>
             </div>
             <div className="flex-1 min-w-0">
-              <div className="font-mono text-[10.5px] uppercase tracking-wider text-muted mb-1">
+              <div className="font-mono text-[13px] uppercase tracking-wider text-muted mb-1">
                 Początek teorii
               </div>
-              <div className="text-[14.5px] font-medium leading-snug text-txt group-hover:text-amber transition-colors">
+              <div className="text-[16px] font-medium leading-snug text-txt group-hover:text-amber transition-colors">
                 Strona główna · Spis pytań
               </div>
-              <div className="text-[12px] text-muted truncate mt-0.5">
+              <div className="text-[14px] text-muted truncate mt-0.5">
                 Wróć do pełnego katalogu materiałów
               </div>
             </div>
@@ -270,17 +270,17 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-end gap-2 mb-1">
-                <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-ink border border-line text-amber-soft">
+                <span className="font-mono text-[13px] px-1.5 py-0.2 rounded bg-ink border border-line text-amber-soft">
                   {nextChapter.range}
                 </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-amber font-semibold">
+                <span className="font-mono text-[13px] uppercase tracking-wider text-amber font-semibold">
                   Kolejny rozdział
                 </span>
               </div>
-              <div className="text-[14.5px] font-semibold leading-snug text-txt group-hover:text-amber transition-colors truncate">
+              <div className="text-[16px] font-semibold leading-snug text-txt group-hover:text-amber transition-colors truncate">
                 {nextChapter.partNum}: {nextChapter.shortTitle}
               </div>
-              <div className="text-[12px] text-muted truncate mt-0.5">
+              <div className="text-[14px] text-muted truncate mt-0.5">
                 {nextChapter.title}
               </div>
             </div>
@@ -305,17 +305,17 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-end gap-2 mb-1">
-                <span className="font-mono text-[10px] px-1.5 py-0.2 rounded bg-ink border border-green/30 text-green">
+                <span className="font-mono text-[13px] px-1.5 py-0.2 rounded bg-ink border border-green/30 text-green">
                   2017–2026
                 </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-green font-semibold">
+                <span className="font-mono text-[13px] uppercase tracking-wider text-green font-semibold">
                   Sprawdź wiedzę
                 </span>
               </div>
-              <div className="text-[14.5px] font-semibold leading-snug text-txt group-hover:text-green transition-colors truncate">
+              <div className="text-[16px] font-semibold leading-snug text-txt group-hover:text-green transition-colors truncate">
                 Baza egzaminów
               </div>
-              <div className="text-[12px] text-muted truncate mt-0.5">
+              <div className="text-[14px] text-muted truncate mt-0.5">
                 Prawdziwe arkusze z rozwiązaniami krok po kroku
               </div>
             </div>
@@ -338,7 +338,7 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
 
       {/* Połączone materiały praktyczne (Zadania / Wizualizacje) */}
       {currentChapter && (currentChapter.connectedTask || currentChapter.connectedViz) && (
-        <div className="mt-4 pt-3.5 border-t border-line/40 flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono">
+        <div className="mt-4 pt-3.5 border-t border-line/40 flex flex-wrap items-center gap-2 sm:gap-3 text-sm font-mono">
           <span className="text-muted flex items-center gap-1.5">
             <span className="text-amber">✦</span> Połączone z tym działem:
           </span>

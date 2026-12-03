@@ -10,3 +10,5 @@ Thumbs.db
 .gemini
 scratch/*
 /scratch/*
+!.env.example
+*.tsbuildinfo

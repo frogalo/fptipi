@@ -1,5 +1,5 @@
 {
-  "image": "egzamin_2025_Z_B1.png",
+  "image": "egzamin_2025_Z_B1.webp",
   "tasks": [
     {
       "number": 1,
@@ -17,17 +17,17 @@
       ],
       "charts": [
         {
-          "image": "bjt_symbole_schematy_diodowe_npn_pnp.jpeg",
+          "image": "bjt_symbole_schematy_diodowe_npn_pnp.webp",
           "alt": "Symbole graficzne i diodowe schematy zastępcze tranzystora",
           "caption": "Rysunek 7.1. Symbole graficzne i diodowe schematy zastępcze a) tranzystor n–p–n i b) p–n–p."
         },
         {
-          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.jpeg",
+          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.webp",
           "alt": "Charakterystyka potencjału w złączu p-n-p (wanna potencjału)",
           "caption": "Rysunek 7.2. Charakterystyka potencjału w złączu p–n–p a) bez polaryzacji, b) po przyłożeniu napięcia UCE, c) złącze emiter–baza spolaryzowane w kierunku przewodzenia napięciem UBE."
         },
         {
-          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.jpeg",
+          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.webp",
           "alt": "Charakterystyka prądowo-napięciowa tranzystora",
           "caption": "Rysunek 7.3. Charakterystyka prądowo–napięciowa tranzystora."
         }

@@ -103,11 +103,11 @@ export default function OpticalPowerBudgetVisualizer() {
         <div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber shadow-[0_0_8px_#f4a52a]" />
-            <h4 className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-wider text-amber">
+            <h4 className="font-mono text-[15px] sm:text-[16px] font-bold uppercase tracking-wider text-amber">
               Rysunek 4.10. Moc w łączu w funkcji odległości
             </h4>
           </div>
-          <p className="text-[13px] text-muted mt-0.5">
+          <p className="text-[15px] text-muted mt-0.5">
             Wizualizacja budżetu mocy łącza optycznego zgodna ze schematem z podręcznika
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function OpticalPowerBudgetVisualizer() {
           <button
             type="button"
             onClick={() => setViewMode('textbook')}
-            className={`font-mono text-[12px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               viewMode === 'textbook'
                 ? 'bg-amber text-ink font-bold shadow-sm'
                 : 'text-muted hover:text-txt'
@@ -128,7 +128,7 @@ export default function OpticalPowerBudgetVisualizer() {
           <button
             type="button"
             onClick={() => setViewMode('numerical')}
-            className={`font-mono text-[12px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               viewMode === 'numerical'
                 ? 'bg-amber text-ink font-bold shadow-sm'
                 : 'text-muted hover:text-txt'
@@ -512,15 +512,15 @@ export default function OpticalPowerBudgetVisualizer() {
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: activeCheckpoint.color }}
             />
-            <span className="font-mono text-[14px] font-bold text-txt">
+            <span className="font-mono text-[16px] font-bold text-txt">
               {activeCheckpoint.name}
             </span>
-            <span className="text-[11.5px] font-mono px-2 py-0.5 rounded bg-white/5 text-muted border border-line/40">
+            <span className="text-[13px] font-mono px-2 py-0.5 rounded bg-white/5 text-muted border border-line/40">
               Odległość: z = {activeCheckpoint.z} km
             </span>
           </div>
           <span
-            className="font-mono text-[12px] font-bold px-2.5 py-0.5 rounded border"
+            className="font-mono text-[14px] font-bold px-2.5 py-0.5 rounded border"
             style={{
               color: activeCheckpoint.color,
               borderColor: `${activeCheckpoint.color}50`,
@@ -530,7 +530,7 @@ export default function OpticalPowerBudgetVisualizer() {
             {activeCheckpoint.lossNote}
           </span>
         </div>
-        <p className="text-[13px] text-muted leading-relaxed">
+        <p className="text-[15px] text-muted leading-relaxed">
           {activeCheckpoint.desc}
         </p>
       </div>
@@ -538,37 +538,37 @@ export default function OpticalPowerBudgetVisualizer() {
       {/* Analytical Summary */}
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-xl border border-line/60 bg-ink2/50 p-3">
-          <div className="text-[11px] font-mono text-muted uppercase tracking-wider">
+          <div className="text-[13px] font-mono text-muted uppercase tracking-wider">
             Moc Nadawcza (PS)
           </div>
-          <div className="text-[17px] font-mono font-bold text-rose-400 mt-0.5">
+          <div className="text-[18px] font-mono font-bold text-rose-400 mt-0.5">
             +7,0 dBm
           </div>
-          <div className="text-[11.5px] text-muted mt-1">
+          <div className="text-[13px] text-muted mt-1">
             Poziom wyjściowy lasera nadajnika.
           </div>
         </div>
 
         <div className="rounded-xl border border-line/60 bg-ink2/50 p-3">
-          <div className="text-[11px] font-mono text-muted uppercase tracking-wider">
+          <div className="text-[13px] font-mono text-muted uppercase tracking-wider">
             Suma tłumień toru (A_total)
           </div>
-          <div className="text-[17px] font-mono font-bold text-amber mt-0.5">
+          <div className="text-[18px] font-mono font-bold text-amber mt-0.5">
             12,0 dB
           </div>
-          <div className="text-[11.5px] text-muted mt-1">
+          <div className="text-[13px] text-muted mt-1">
             2 złącza (2 dB) + SMF 40 km (8 dB) + DCF 4 km (2 dB).
           </div>
         </div>
 
         <div className="rounded-xl border border-line/60 bg-ink2/50 p-3">
-          <div className="text-[11px] font-mono text-muted uppercase tracking-wider">
+          <div className="text-[13px] font-mono text-muted uppercase tracking-wider">
             Czułość Rx / Margines Pm
           </div>
-          <div className="text-[17px] font-mono font-bold text-emerald-400 mt-0.5">
+          <div className="text-[18px] font-mono font-bold text-emerald-400 mt-0.5">
             PR = -5,0 dBm (Pm = 0 dB)
           </div>
-          <div className="text-[11.5px] text-muted mt-1">
+          <div className="text-[13px] text-muted mt-1">
             Moc docierająca (+7 - 12 = -5 dBm) pokrywa próg odbiornika.
           </div>
         </div>

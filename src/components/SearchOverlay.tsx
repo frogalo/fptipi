@@ -21,8 +21,17 @@ interface SearchOverlayProps {
   onClose: () => void;
 }
 
-function escapeRegex(str: string) {
-  return str.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+/**
+ * Lowercase and strip Polish diacritics one character at a time, so the folded
+ * string keeps the original length and indices map back for highlighting.
+ * "Światłowód" → "swiatlowod".
+ */
+function fold(str: string) {
+  let out = '';
+  for (const ch of str.toLowerCase()) {
+    out += ch === 'ł' ? 'l' : ch.normalize('NFD').replace(/\p{M}/gu, '').charAt(0) || ch;
+  }
+  return out;
 }
 
 export default function SearchOverlay({ onClose }: SearchOverlayProps) {
@@ -30,18 +39,19 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
   const [results, setResults] = useState<SearchItem[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const resultsContainerRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  // Focus input on open
+  // Focus input on open; restore focus to the trigger on close
   useEffect(() => {
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    inputRef.current?.focus();
     // Prevent background scrolling
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      previouslyFocused?.focus?.();
     };
   }, []);
 
@@ -53,7 +63,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
       return;
     }
 
-    const trimmedQuery = query.trim().toLowerCase();
+    const trimmedQuery = fold(query.trim());
     const searchResults: { item: SearchItem; score: number }[] = [];
 
     (searchData as SearchItem[]).forEach((item) => {
@@ -62,16 +72,16 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
 
       // Match rules & scoring
       if (type === 'symbol') {
-        const symbolText = (item.symbol || '').toLowerCase();
-        const descText = (item.description || '').toLowerCase();
+        const symbolText = fold(item.symbol || '');
+        const descText = fold(item.description || '');
 
         if (symbolText === trimmedQuery) score += 100;
         else if (symbolText.includes(trimmedQuery)) score += 50;
         else if (descText.includes(trimmedQuery)) score += 20;
       } else {
-        const titleText = (item.title || '').toLowerCase();
-        const numText = (item.number || '').toLowerCase();
-        const contentText = (item.content || '').toLowerCase();
+        const titleText = fold(item.title || '');
+        const numText = fold(item.number || '');
+        const contentText = fold(item.content || '');
 
         if (titleText.includes(trimmedQuery)) {
           score += 40;
@@ -118,6 +128,10 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
+      } else if (e.key === 'Tab') {
+        // Keep focus inside the dialog (input ⇄ close button)
+        e.preventDefault();
+        (document.activeElement === inputRef.current ? closeRef.current : inputRef.current)?.focus();
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         setSelectedIndex((prev) => (results.length > 0 ? (prev + 1) % results.length : 0));
@@ -154,60 +168,77 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
     }
   }, [results]);
 
-  // Highlights matched text
+  // Highlights matched text (diacritic-insensitive: "zlacze" marks "złącze")
   const highlightText = (text: string, highlight: string) => {
-    if (!highlight.trim()) return <span>{text}</span>;
-    const parts = text.split(new RegExp(`(${escapeRegex(highlight.trim())})`, 'gi'));
-    return (
-      <span>
-        {parts.map((part, i) =>
-          part.toLowerCase() === highlight.trim().toLowerCase() ? (
-            <mark key={i} className="search-result-highlight">
-              {part}
-            </mark>
-          ) : (
-            part
-          )
-        )}
-      </span>
-    );
+    const needle = fold(highlight.trim());
+    if (!needle) return <span>{text}</span>;
+    const hay = fold(text);
+    const parts: React.ReactNode[] = [];
+    let from = 0;
+    let idx = hay.indexOf(needle, from);
+    while (idx !== -1) {
+      if (idx > from) parts.push(text.slice(from, idx));
+      parts.push(
+        <mark key={idx} className="search-result-highlight">
+          {text.slice(idx, idx + needle.length)}
+        </mark>
+      );
+      from = idx + needle.length;
+      idx = hay.indexOf(needle, from);
+    }
+    parts.push(text.slice(from));
+    return <span>{parts}</span>;
   };
 
   // Extracts snippet containing keyword
   const getSnippet = (content: string, keyword: string) => {
     if (!content) return '';
-    const idx = content.toLowerCase().indexOf(keyword.toLowerCase());
+    const idx = fold(content).indexOf(fold(keyword.trim()));
     if (idx === -1) {
-      return content.slice(0, 100) + (content.length > 100 ? '...' : '');
+      return content.slice(0, 100) + (content.length > 100 ? '…' : '');
     }
     const start = Math.max(0, idx - 45);
     const end = Math.min(content.length, idx + keyword.length + 55);
     let snippet = content.slice(start, end);
-    if (start > 0) snippet = '...' + snippet;
-    if (end < content.length) snippet = snippet + '...';
+    if (start > 0) snippet = '…' + snippet;
+    if (end < content.length) snippet = snippet + '…';
     return snippet;
   };
 
   return (
     <div className="search-overlay-backdrop" onClick={onClose} id="search-overlay">
-      <div className="search-container-box" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="search-container-box"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Wyszukiwarka"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header Search input */}
-        <div className="flex items-center gap-3 px-4.5 py-3.5 border-b border-line bg-ink2/50">
+        <div className="flex items-center gap-3 px-4.5 py-3.5 border-b border-line bg-ink2/50 focus-within:shadow-[inset_0_-2px_0_var(--color-amber)] transition-shadow">
           <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.5" fill="none" className="text-muted shrink-0">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input
             ref={inputRef}
-            type="text"
-            className="w-full bg-transparent border-none text-txt text-[16px] placeholder-muted outline-none font-sans"
-            placeholder="Szukaj wzorów, haseł, pytań lub symboli..."
+            type="search"
+            role="combobox"
+            aria-label="Szukaj wzorów, haseł, pytań lub symboli"
+            aria-expanded={results.length > 0}
+            aria-controls="search-results"
+            aria-activedescendant={results.length > 0 ? `search-result-${selectedIndex}` : undefined}
+            autoComplete="off"
+            className="w-full bg-transparent border-none text-txt text-[18px] placeholder:text-muted outline-none font-sans"
+            placeholder="Szukaj wzorów, haseł, pytań lub symboli…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <button 
-            onClick={onClose} 
-            className="text-muted hover:text-txt transition-colors cursor-pointer border border-line bg-ink2 hover:bg-line px-2 py-1 rounded text-[11px] font-mono shrink-0"
+          <button
+            ref={closeRef}
+            onClick={onClose}
+            aria-label="Zamknij wyszukiwarkę (Esc)"
+            className="text-muted hover:text-txt transition-colors cursor-pointer border border-line bg-ink2 hover:bg-line min-h-9 px-3 rounded-md text-[14px] font-mono shrink-0"
           >
             ESC
           </button>
@@ -216,6 +247,9 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
         {/* Results area */}
         <div 
           ref={resultsContainerRef}
+          id="search-results"
+          role="listbox"
+          aria-label="Wyniki wyszukiwania"
           className="overflow-y-auto flex-1 p-2 flex flex-col gap-1 max-h-[50vh] min-h-[120px] scrollbar-thin scrollbar-thumb-line"
         >
           {query.trim() === '' ? (
@@ -224,18 +258,18 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <div className="text-[13.5px] font-mono">Wpisz frazę do wyszukania...</div>
-              <div className="text-[11px] mt-1 text-muted-more max-w-[280px]">Przeszukiwane są tytuły pytań, wzory, słowniczki, symbole i treści zadań.</div>
+              <div className="text-[16px] font-mono">Wpisz frazę do wyszukania</div>
+              <div className="text-[15px] mt-1 text-muted-more max-w-[300px]">Przeszukiwane są tytuły pytań, wzory, słowniczki, symbole i treści zadań.</div>
             </div>
           ) : results.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center text-muted">
-              <svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" strokeWidth="1.5" fill="none" className="mb-2 text-red/60">
+              <svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" strokeWidth="1.5" fill="none" className="mb-2 text-line">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="12" y1="8" x2="12" y2="12"></line>
                 <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-              <div className="text-[13.5px] font-mono text-red/80">Brak wyników</div>
-              <div className="text-[11px] mt-1 text-muted-more">Spróbuj wpisać inne hasło lub skrócony symbol.</div>
+              <div className="text-[16px] font-mono text-txt">Brak wyników dla „{query.trim()}”</div>
+              <div className="text-[15px] mt-1 text-muted-more">Spróbuj krótszego hasła albo samego symbolu.</div>
             </div>
           ) : (
             results.map((item, index) => {
@@ -243,8 +277,12 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
               return (
                 <div
                   key={index}
-                  className={`search-result-item ${isSelected ? 'search-active-item bg-line/60 border-amber/40 scale-[1.005]' : ''}`}
+                  id={`search-result-${index}`}
+                  role="option"
+                  aria-selected={isSelected}
+                  className={`search-result-item ${isSelected ? 'search-active-item bg-line/60 border-amber/40' : ''}`}
                   onClick={() => handleItemSelect(item)}
+                  onMouseEnter={() => setSelectedIndex(index)}
                 >
                   <div className="flex justify-between items-start gap-3">
                     <div className="flex flex-col gap-0.5 min-w-0">
@@ -263,7 +301,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
                         ) : (
                           <span className="search-result-badge bg-line text-muted">Strona</span>
                         )}
-                        <span className="text-[11px] font-mono text-muted truncate">
+                        <span className="text-[14px] font-mono text-muted truncate">
                           {item.pageTitle || 'Fizyka'}
                         </span>
                       </div>
@@ -271,7 +309,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
                       {/* Title / Symbol */}
                       <div className="search-result-title mt-1">
                         {item.type === 'symbol' ? (
-                          <span className="text-green font-bold text-[16px]">{`\\(${item.symbol || ''}\\)`}</span>
+                          <span className="text-green font-bold text-[18px]">{`\\(${item.symbol || ''}\\)`}</span>
                         ) : (
                           highlightText(item.title || '', query)
                         )}
@@ -298,8 +336,12 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
           )}
         </div>
 
+        <div className="sr-only" aria-live="polite">
+          {query.trim() ? `${results.length} wyników` : ''}
+        </div>
+
         {/* Footer shortcuts */}
-        <div className="px-4.5 py-2.5 bg-ink2/30 border-t border-line text-[11px] text-muted flex items-center justify-between font-mono">
+        <div className="hidden sm:flex px-4.5 py-2.5 bg-ink2/30 border-t border-line text-[14px] text-muted items-center justify-between font-mono">
           <div className="flex gap-4">
             <span><kbd className="bg-ink2 px-1 rounded border border-line">↑↓</kbd> Nawigacja</span>
             <span><kbd className="bg-ink2 px-1 rounded border border-line">Enter</kbd> Wybór</span>

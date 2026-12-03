@@ -71,11 +71,11 @@ export default function MosfetVisualizer() {
         <div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber shadow-[0_0_8px_#f4a52a]" />
-            <h4 className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-wider text-amber">
+            <h4 className="font-mono text-[15px] sm:text-[16px] font-bold uppercase tracking-wider text-amber">
               Tranzystor Polowy MOSFET: Rysunki 7.4 – 7.8 z podręcznika
             </h4>
           </div>
-          <p className="text-[13px] text-muted mt-0.5">
+          <p className="text-[15px] text-muted mt-0.5">
             Interaktywna analiza przekroju struktury, indukcji kanału i charakterystyk wyjściowych
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function MosfetVisualizer() {
           <button
             type="button"
             onClick={() => setActiveTab('structure')}
-            className={`font-mono text-[12px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'structure'
                 ? 'bg-amber text-ink font-bold shadow-sm'
                 : 'text-muted hover:text-txt'
@@ -96,7 +96,7 @@ export default function MosfetVisualizer() {
           <button
             type="button"
             onClick={() => setActiveTab('characteristics')}
-            className={`font-mono text-[12px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'characteristics'
                 ? 'bg-amber text-ink font-bold shadow-sm'
                 : 'text-muted hover:text-txt'
@@ -125,8 +125,8 @@ export default function MosfetVisualizer() {
                     : 'bg-ink/60 border-line/70 text-muted hover:text-txt hover:border-line'
                 }`}
               >
-                <div className="font-mono text-[11px] font-bold">Stan {st} (Rys. 7.{st + 3})</div>
-                <div className="text-[11.5px] truncate mt-0.5">
+                <div className="font-mono text-[13px] font-bold">Stan {st} (Rys. 7.{st + 3})</div>
+                <div className="text-[13px] truncate mt-0.5">
                   {st === 1 && 'UGS=0, UDS=0'}
                   {st === 2 && 'UGS>UT, UDS=0'}
                   {st === 3 && 'UGS>UT, UDS>0'}
@@ -306,10 +306,10 @@ export default function MosfetVisualizer() {
 
           {/* Description banner */}
           <div className="mt-3 p-3.5 rounded-xl bg-ink2/80 border border-line/60">
-            <h5 className="font-mono text-[13px] font-bold text-amber">
+            <h5 className="font-mono text-[15px] font-bold text-amber">
               {structureInfo[structureState].title}
             </h5>
-            <p className="text-[13px] text-txt/90 mt-1 leading-relaxed">
+            <p className="text-[15px] text-txt/90 mt-1 leading-relaxed">
               {structureInfo[structureState].desc}
             </p>
           </div>
@@ -324,14 +324,14 @@ export default function MosfetVisualizer() {
           {/* Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3 p-2.5 rounded-xl bg-ink2/60 border border-line/50">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-muted text-[12px]">Krzywa UGS:</span>
+              <span className="font-mono text-muted text-[14px]">Krzywa UGS:</span>
               <div className="flex gap-1.5 flex-wrap">
                 {ugsValues.map((u, idx) => (
                   <button
                     key={u.label}
                     type="button"
                     onClick={() => setSelectedUgsIndex(idx)}
-                    className={`font-mono text-[11px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
+                    className={`font-mono text-[13px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
                       selectedUgsIndex === idx
                         ? 'bg-amber/20 border-amber text-amber font-bold'
                         : 'bg-ink border-line/60 text-muted hover:text-txt'
@@ -344,7 +344,7 @@ export default function MosfetVisualizer() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="font-mono text-muted text-[12px]">Napięcie UDS:</span>
+              <span className="font-mono text-muted text-[14px]">Napięcie UDS:</span>
               <input
                 type="range"
                 min="0"
@@ -354,7 +354,7 @@ export default function MosfetVisualizer() {
                 onChange={e => setSliderUds(parseFloat(e.target.value))}
                 className="w-28 accent-amber cursor-pointer"
               />
-              <span className="font-mono text-amber text-[12px] w-12 font-bold">
+              <span className="font-mono text-amber text-[14px] w-12 font-bold">
                 {sliderUds.toFixed(1)} V
               </span>
             </div>
@@ -494,7 +494,7 @@ export default function MosfetVisualizer() {
           </div>
 
           {/* Operating Point Diagnostic Badge */}
-          <div className="mt-3 p-3.5 rounded-xl bg-ink2/80 border border-line/60 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+          <div className="mt-3 p-3.5 rounded-xl bg-ink2/80 border border-line/60 flex flex-wrap items-center justify-between gap-3 text-[15px]">
             <div>
               <span className="font-mono text-muted">Aktualny punkt pracy: </span>
               <span className="font-mono text-txt font-bold">

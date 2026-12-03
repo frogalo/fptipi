@@ -86,18 +86,18 @@ export default function EyeDiagramVisualizer() {
         <div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber shadow-[0_0_8px_#f4a52a]" />
-            <h4 className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-wider text-amber">
+            <h4 className="font-mono text-[15px] sm:text-[16px] font-bold uppercase tracking-wider text-amber">
               Rysunek 5.4. Wykres oczkowy i parametry jakościowe łącza
             </h4>
           </div>
-          <p className="text-[13px] text-muted mt-0.5">
+          <p className="text-[15px] text-muted mt-0.5">
             Interaktywna analiza parametrów wykresu oczkowego zgodnie z podręcznikiem
           </p>
         </div>
 
         {/* Distortion Slider */}
         <div className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-ink/80 border border-line">
-          <span className="font-mono text-[11.5px] text-muted">Zniekształcenia (dyspersja/szum):</span>
+          <span className="font-mono text-[13px] text-muted">Zniekształcenia (dyspersja/szum):</span>
           <input
             type="range"
             min="5"
@@ -106,7 +106,7 @@ export default function EyeDiagramVisualizer() {
             onChange={e => setDistortionLevel(parseInt(e.target.value, 10))}
             className="w-24 accent-amber cursor-pointer"
           />
-          <span className="font-mono text-[11.5px] font-bold text-amber w-8 text-right">
+          <span className="font-mono text-[13px] font-bold text-amber w-8 text-right">
             {distortionLevel}%
           </span>
         </div>
@@ -119,7 +119,7 @@ export default function EyeDiagramVisualizer() {
             key={param.id}
             type="button"
             onClick={() => setActiveParam(param)}
-            className={`font-mono text-[11px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
+            className={`font-mono text-[13px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
               activeParam.id === param.id
                 ? 'bg-amber/20 border-amber text-amber font-bold shadow-sm'
                 : 'bg-ink border-line/60 text-muted hover:text-txt'
@@ -330,21 +330,21 @@ export default function EyeDiagramVisualizer() {
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: activeParam.color }}
             />
-            <span className="font-mono text-[14px] font-bold text-txt">
+            <span className="font-mono text-[16px] font-bold text-txt">
               {activeParam.name}
             </span>
-            <span className="text-[11.5px] font-mono px-2 py-0.5 rounded bg-white/5 text-amber border border-amber/30 font-bold">
+            <span className="text-[13px] font-mono px-2 py-0.5 rounded bg-white/5 text-amber border border-amber/30 font-bold">
               Symbol: {activeParam.symbol}
             </span>
           </div>
         </div>
-        <p className="text-[13px] text-muted leading-relaxed">
+        <p className="text-[15px] text-muted leading-relaxed">
           {activeParam.desc}
         </p>
       </div>
 
       {/* Exam Takeaway Alert */}
-      <div className="mt-3 p-3.5 rounded-xl border border-amber/30 bg-amber/5 text-[12.5px] text-muted leading-relaxed">
+      <div className="mt-3 p-3.5 rounded-xl border border-amber/30 bg-amber/5 text-[14px] text-muted leading-relaxed">
         <b className="text-amber font-mono font-bold">Wskazówka egzaminacyjna (pytanie o wykres oczkowy):</b>
         <p className="mt-1">
           Na egzaminie wymagane jest narysowanie powyższego schematu z zaznaczeniem minimum 5 kluczowych parametrów:

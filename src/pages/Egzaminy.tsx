@@ -9,7 +9,7 @@ import TaskCard, { Task } from '@/features/egzaminy/TaskCard';
 import { typesetMathJax } from '@/utils/mathjax';
 
 const examModules = import.meta.glob('@/data/exams/*.json');
-const assetModules = import.meta.glob('/src/assets/*.{png,jpg,jpeg}', { eager: true, import: 'default' }) as Record<string, string>;
+const assetModules = import.meta.glob('/src/assets/*.{webp,png,jpg,jpeg}', { eager: true, import: 'default' }) as Record<string, string>;
 
 // Map filename to year, term, group
 // e.g. /src/data/exams/2026_L1_B.json -> { year: 2026, term: 'L1', group: 'B' }
@@ -192,17 +192,16 @@ export default function Egzaminy() {
   if (mathJaxLoading || loadingData) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-ink z-50">
-        <Radio size="lg" color="#f43f5e" speed={0.4} glow />
+        <Radio size="lg" color="var(--color-amber)" speed={0.4} />
       </div>
     );
   }
 
   return (
     <div className="max-w-[880px] mx-auto px-4 py-7 pb-20">
-      <header className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-        <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">FPTiTI · baza egzaminów i kolokwiów</div>
-        <h1 className="text-[27px] font-semibold mt-1.5 mb-1">Archiwum Egzaminów</h1>
-        <div className="text-muted text-[14.5px]">Rozwiązania zadań z ubiegłych lat · wskazówki dla studentów</div>
+      <header className="page-header">
+        <h1 className="page-title">Archiwum egzaminów</h1>
+        <p className="page-lede">Rozwiązania zadań z ubiegłych lat i wskazówki dla studentów.</p>
       </header>
 
       <ExamSelector
@@ -225,21 +224,25 @@ export default function Egzaminy() {
             const validImages = rawImages.filter((img: string) => Boolean(assetModules[`/src/assets/${img}`]));
             if (validImages.length === 0) return null;
             return (
-              <div className="border border-line bg-ink2 rounded-[14px] p-4 flex flex-col items-center">
-                <span className="font-mono text-[11px] tracking-wider text-muted mb-3 uppercase">
-                  Oryginalny arkusz egzaminacyjny / Źródło {validImages.length > 1 ? `(${validImages.length} strony)` : ''}
-                </span>
+              <details className="group bg-ink2 rounded-2xl">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 px-4 py-3 font-mono text-[15px] text-txt hover:text-amber transition-colors">
+                  <span>
+                    Pokaż oryginalny arkusz{validImages.length > 1 ? ` (${validImages.length} strony)` : ''}
+                  </span>
+                  <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">▾</span>
+                </summary>
+                <figure className="m-0 px-4 pb-4 flex flex-col items-center">
                 <div className={`w-full grid gap-4 ${validImages.length > 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'} justify-items-center`}>
                   {validImages.map((img: string, idx: number) => (
                     <div key={idx} className="w-full flex flex-col items-center">
                       <LazyImage
                         src={assetModules[`/src/assets/${img}`]}
                         alt={`Arkusz ${selectedYear} termin ${selectedTerm} grupa ${selectedGroup} - strona ${idx + 1}`}
-                        className="max-h-[380px] w-auto max-w-full rounded-lg border border-line shadow-md hover:scale-[1.01] transition-transform duration-300 object-contain"
+                        className="max-h-[380px] w-auto max-w-full rounded-lg object-contain"
                         wrapperClassName="w-full justify-center min-h-[120px]"
                       />
                       {validImages.length > 1 && (
-                        <span className="font-mono text-[11px] text-muted mt-2">
+                        <span className="font-mono text-[14px] text-muted mt-2">
                           {selectedTerm === 'L2'
                             ? (idx === 0 ? 'Strona 1: Treść pytań' : 'Strona 2: Załącznik z wykresem ITU-R P.676-13')
                             : `Część ${idx + 1} zapisków egzaminacyjnych`}
@@ -248,32 +251,29 @@ export default function Egzaminy() {
                     </div>
                   ))}
                 </div>
-              </div>
+                </figure>
+              </details>
             );
           })()}
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11.5px] text-muted">
-              <span>Zadania:</span>
+            <nav aria-label="Zadania w arkuszu" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[15px] text-muted">
+              <span>Przejdź do:</span>
               {groupData.tasks.map((task: Task) => (
                 <a
                   key={task.number}
                   href={`#task-${task.number}`}
-                  className="text-amber-soft border border-line bg-panel px-3 py-1 rounded-full hover:border-amber transition-colors no-underline"
+                  className="text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors py-2.5"
                 >
                   Zadanie {task.number}
                 </a>
               ))}
-            </div>
+            </nav>
 
             <button
               type="button"
               onClick={toggleAllSolutions}
-              className={`font-mono text-[12px] px-3.5 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer select-none ${
-                allSolutionsVisible
-                  ? 'border-line hover:border-amber/50 bg-panel text-txt hover:text-amber'
-                  : 'border-amber bg-amber/20 text-amber hover:bg-amber hover:text-ink font-bold shadow-[0_2px_8px_rgba(244,165,42,0.2)]'
-              }`}
+              className="font-mono text-[15px] px-3.5 py-2 rounded-lg border border-line bg-panel text-txt hover:border-amber hover:text-amber transition-colors flex items-center gap-1.5 cursor-pointer select-none"
               title={allSolutionsVisible ? 'Ukryj odpowiedzi we wszystkich zadaniach' : 'Pokaż odpowiedzi we wszystkich zadaniach'}
             >
               {allSolutionsVisible ? (
@@ -326,7 +326,7 @@ export default function Egzaminy() {
           onShowDefault={() => updateParams(2026, 'L1', 'B')}
         />
       )}
-      <Footer>FPTiTI · Archiwum egzaminów · powodzenia! 💪</Footer>
+      <Footer>FPTiTI · Archiwum egzaminów · powodzenia!</Footer>
     </div>
   );
 }

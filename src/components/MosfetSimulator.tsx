@@ -55,7 +55,7 @@ const MosfetSimulator = () => {
 
       {/* Control panel using Tailwind CSS styled classes to match NPN style */}
       <div className="border border-line bg-panel rounded-[14px] px-4 py-3 mb-3">
-        <label htmlFor="ugs-slider" className="block font-mono text-[13px] text-amber mb-2">
+        <label htmlFor="ugs-slider" className="block font-mono text-[15px] text-amber mb-2">
           Napięcie U<sub>GS</sub>: <span className="font-semibold text-txt">{ugs.toFixed(1)}</span> V
         </label>
         <input 
@@ -68,7 +68,7 @@ const MosfetSimulator = () => {
           onChange={(e) => setUgs(Number(e.target.value))} 
           className="w-full accent-amber"
         />
-        <label htmlFor="uds-slider" className="block font-mono text-[13px] text-amber mb-2 mt-4">
+        <label htmlFor="uds-slider" className="block font-mono text-[15px] text-amber mb-2 mt-4">
           Napięcie U<sub>DS</sub>: <span className="font-semibold text-txt">{uds.toFixed(1)}</span> V
         </label>
         <input 
@@ -218,13 +218,13 @@ const MosfetSimulator = () => {
       </div>
 
       {/* Status panel using Tailwind CSS styled classes */}
-      <div className="border border-line bg-panel rounded-[14px] px-4 py-3 mt-3 text-muted text-[14.5px] leading-relaxed">
-        <strong className="block font-mono text-[13px] text-amber mb-2">Stan pracy: {mode}</strong>
+      <div className="border border-line bg-panel rounded-[14px] px-4 py-3 mt-3 text-muted text-[16px] leading-relaxed">
+        <strong className="block font-mono text-[15px] text-amber mb-2">Stan pracy: {mode}</strong>
         {ugs < UT && "Napięcie bramki jest niższe niż napięcie progowe (1V). Brak warstwy inwersyjnej (kanału). Tranzystor jest zatkany i obwód jest otwarty."}
         {ugs >= UT && uds === 0 && "Pole elektryczne z bramki przyciągnęło elektrony i utworzyło kanał przewodzący. Brak napięcia drenu sprawia jednak, że prąd nie płynie."}
         {ugs >= UT && uds > 0 && uds < vOv && "Kanał istnieje, a napięcie UDS wymusza przepływ elektronów. Prąd rośnie proporcjonalnie do wzrostu napięcia drenu. Dioda świeci."}
         {ugs >= UT && uds > 0 && uds >= vOv && "Nastąpiło przewężenie (pinch-off) kanału przy drenie z powodu lokalnego spadku różnicy potencjałów. Prąd drenu nasycił się i osiągnął swoją maksymalną wartość dla danego napięcia bramki."}
-        <div className="mt-2 font-mono text-[12px] text-amber">
+        <div className="mt-2 font-mono text-[14px] text-amber">
           Wyliczony prąd I<sub>D</sub>: ~{(id * 10).toFixed(1)} mA
         </div>
       </div>

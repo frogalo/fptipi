@@ -1,4 +1,4 @@
-import React, { useState, useEffect, ImgHTMLAttributes } from 'react';
+import React, { useState, useEffect, useRef, ImgHTMLAttributes } from 'react';
 import { createPortal } from 'react-dom';
 import { Radio } from 'react-next-loader';
 
@@ -18,6 +18,8 @@ export default function LazyImage({
 }: LazyImageProps) {
   const [loaded, setLoaded] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   // Close on Escape key and lock body scroll
   useEffect(() => {
@@ -32,10 +34,13 @@ export default function LazyImage({
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
+    closeRef.current?.focus();
+    const trigger = triggerRef.current;
 
     return () => {
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      trigger?.focus();
     };
   }, [modalOpen]);
 
@@ -46,21 +51,35 @@ export default function LazyImage({
     }
   };
 
+  const handleTriggerKey = (e: React.KeyboardEvent) => {
+    if (zoomable && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      setModalOpen(true);
+    }
+  };
+
   const displayCaption = caption || alt;
 
   return (
     <>
       <div
-        className={`relative inline-flex items-center justify-center ${zoomable ? 'cursor-zoom-in group' : ''} ${wrapperClassName}`}
+        ref={triggerRef}
+        className={`relative inline-flex items-center justify-center rounded-lg ${zoomable ? 'cursor-zoom-in group' : ''} ${wrapperClassName}`}
         onClick={handleImageClick}
+        onKeyDown={handleTriggerKey}
+        role={zoomable ? 'button' : undefined}
+        tabIndex={zoomable ? 0 : undefined}
+        aria-label={zoomable ? `Powiększ: ${alt || 'rysunek'}` : undefined}
         title={zoomable ? 'Kliknij, aby powiększyć' : undefined}
       >
         {!loaded && (
           <div className="absolute inset-0 flex items-center justify-center">
-            <Radio size="sm" color="#f43f5e" speed={0.4} glow />
+            <Radio size="sm" color="var(--color-amber)" speed={0.4} />
           </div>
         )}
         <img
+          loading="lazy"
+          decoding="async"
           {...imgProps}
           alt={alt}
           className={`transition-all duration-300 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
@@ -69,7 +88,7 @@ export default function LazyImage({
 
         {/* Hover zoom badge */}
         {zoomable && loaded && (
-          <div className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/75 hover:bg-black/90 text-white/90 text-[11px] font-mono px-2.5 py-1 rounded-md flex items-center gap-1.5 backdrop-blur-xs border border-white/10 shadow-lg pointer-events-none select-none">
+          <div className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 bg-black/75 text-white/90 text-[14px] font-mono px-2.5 py-1 rounded-md flex items-center gap-1.5 backdrop-blur-xs border border-white/10 shadow-lg pointer-events-none select-none">
             <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" strokeWidth="2.5" fill="none">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -89,11 +108,13 @@ export default function LazyImage({
             onClick={() => setModalOpen(false)}
             role="dialog"
             aria-modal="true"
+            aria-label={displayCaption || 'Podgląd rysunku'}
           >
             {/* Close button */}
             <button
+              ref={closeRef}
               onClick={() => setModalOpen(false)}
-              className="absolute top-4 right-4 z-10 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2.5 rounded-full transition-all border border-white/20 cursor-pointer focus:outline-hidden"
+              className="absolute top-4 right-4 z-10 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2.5 rounded-full transition-colors border border-white/20 cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               aria-label="Zamknij podgląd"
               title="Zamknij (ESC)"
             >
@@ -117,11 +138,11 @@ export default function LazyImage({
               {/* Caption & instructions */}
               <div className="mt-3 text-center max-w-[800px] px-4">
                 {displayCaption && (
-                  <p className="text-white/90 text-[13.5px] font-sans font-medium leading-snug mb-1">
+                  <p className="text-white/90 text-[15px] font-sans font-medium leading-snug mb-1">
                     {displayCaption}
                   </p>
                 )}
-                <span className="text-[11px] font-mono text-white/50">
+                <span className="text-[14px] font-mono text-white/70">
                   Kliknij w tło lub naciśnij <kbd className="px-1.5 py-0.5 rounded bg-white/10 text-white/80 border border-white/20">ESC</kbd>, aby zamknąć
                 </span>
               </div>

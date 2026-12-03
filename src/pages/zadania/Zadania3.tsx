@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import modulacja_wykres_oczkowy_parametry_zestawienie from '../../assets/modulacja_wykres_oczkowy_parametry_zestawienie.png';
+import modulacja_wykres_oczkowy_parametry_zestawienie from '../../assets/modulacja_wykres_oczkowy_parametry_zestawienie.webp';
 import Footer from '../../components/Footer';
 
 function FwmChart() {
@@ -54,7 +54,7 @@ function FwmChart() {
               x={getX(minN) - 10}
               y={getY(val) + 4}
               textAnchor="end"
-              className="fill-muted font-mono text-[11px]"
+              className="fill-muted font-mono text-[13px]"
             >
               {val}
             </text>
@@ -75,7 +75,7 @@ function FwmChart() {
               x={getX(val)}
               y={height - padding.bottom + 18}
               textAnchor="middle"
-              className="fill-muted font-mono text-[11px]"
+              className="fill-muted font-mono text-[13px]"
             >
               {val}
             </text>
@@ -107,7 +107,7 @@ function FwmChart() {
           x={getX(maxN) + 30}
           y={getY(minL) + 4}
           textAnchor="start"
-          className="fill-amber-soft font-semibold text-[11.5px] font-mono"
+          className="fill-amber-soft font-semibold text-[13px] font-mono"
         >
           N (Liczba kanałów)
         </text>
@@ -115,7 +115,7 @@ function FwmChart() {
           x={getX(minN)}
           y={getY(maxL) - 22}
           textAnchor="middle"
-          className="fill-amber-soft font-semibold text-[11.5px] font-mono"
+          className="fill-amber-soft font-semibold text-[13px] font-mono"
         >
           L (Liczba fal FWM)
         </text>
@@ -169,7 +169,7 @@ function FwmChart() {
                 x={cx + 8}
                 y={cy - 4}
                 textAnchor="start"
-                className="fill-green font-mono text-[10.5px] font-bold"
+                className="fill-green font-mono text-[13px] font-bold"
               >
                 {pt.l}
               </text>
@@ -194,35 +194,34 @@ export default function Zadania3() {
   return (
     <>
       
-<div className="max-w-[880px] mx-auto">
+<div className="max-w-[880px] mx-auto px-4 pt-6">
 
-<header className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-  <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">FPTiTI · zadania obliczeniowe · część 3 / 3</div>
-  <h1 className="text-[27px] font-semibold mt-1.5 mb-1">Rozdział 5: Modulacja i multipleksacja</h1>
-  <div className="text-muted text-[14.5px]">Zadania z rozwiązaniami krok po kroku · na podstawie podręcznika A. Szymańskiej</div>
+<header className="page-header">
+  <h1 className="page-title">Rozdział 5: Modulacja i multipleksacja</h1>
+  <p className="page-lede">Część 3 z 3 · Zadania z rozwiązaniami krok po kroku · na podstawie podręcznika A. Szymańskiej</p>
 </header>
 
 <nav className="flex flex-wrap gap-2 my-[18px] mb-[30px]">
-  <a href="#t1" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">5.5.1 · Wykres oczkowy</a>
-  <a href="#t2" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">5.5.2 · Efektywność widmowa</a>
-  <a href="#t3" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">5.5.3 · Maksymalna przepływność</a>
-  <a href="#t4" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">5.5.4 · System DWDM i FWM</a>
-  <a href="#t5" className="font-mono text-[11.5px] text-amber-soft no-underline border border-line bg-panel px-2.5 py-1.5 rounded-full hover:border-amber transition-colors">5.5.5 · Produkty FWM (N=2, 4, 8)</a>
+  <a href="#t1" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">5.5.1 · Wykres oczkowy</a>
+  <a href="#t2" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">5.5.2 · Efektywność widmowa</a>
+  <a href="#t3" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">5.5.3 · Maksymalna przepływność</a>
+  <a href="#t4" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">5.5.4 · System DWDM i FWM</a>
+  <a href="#t5" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">5.5.5 · Produkty FWM (N=2, 4, 8)</a>
 </nav>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t1">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">5.5.1</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Parametry wykresu oczkowego na podstawie Rys. 5.5</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t1">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">5.5.1</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Parametry wykresu oczkowego na podstawie Rys. 5.5</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Korzystając z wykresów zamieszczonych na Rys. 5.5, oblicz wielkości charakteryzujące wykres oczkowy.</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Korzystając z wykresów zamieszczonych na Rys. 5.5, oblicz wielkości charakteryzujące wykres oczkowy.</p>
 
 <figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]">
-  <img src={modulacja_wykres_oczkowy_parametry_zestawienie} alt="Wykres oczkowy z zaznaczonymi parametrami"/>
-  <figcaption className="font-mono text-[11px] text-[#555] mt-2 text-left">Rys. 5.5: Wykres oczkowy (eye-diagram) z naniesionymi liniami pomocniczymi do odczytu poziomów napięć i czasów.</figcaption>
+  <img loading="lazy" decoding="async" src={modulacja_wykres_oczkowy_parametry_zestawienie} alt="Wykres oczkowy z zaznaczonymi parametrami"/>
+  <figcaption className="font-mono text-[13px] text-[#555] mt-2 text-left">Rys. 5.5: Wykres oczkowy (eye-diagram) z naniesionymi liniami pomocniczymi do odczytu poziomów napięć i czasów.</figcaption>
 </figure>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Odczyt poziomów z wykresu (oś Y w jednostkach umownych [a.u.]):</h3>
@@ -274,7 +273,7 @@ export default function Zadania3() {
 </ol>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">⚠️ Błędy w studenckich notatkach</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">⚠️ Błędy w studenckich notatkach</span>
   <ol>
     <li className="mb-1.5">W notatkach studentów jednostka nanosekundy [ns] z osi czasu została błędnie przepisana jako <b>milisekundy [ms]</b> (np. szerokość oka zapisano jako \(0&#123;,&#125;09\ \mathrm&#123;ms&#125;\)). Przy prędkościach rzędu Gb/s jednostki milisekundowe są fizycznie niemożliwe. Poprawna jednostka to <b>ns</b> (a dla czasów narastania <b>ps</b>).</li>
     <li className="mb-1.5">Obliczenie współczynnika ekstynkcji w notatkach wynosiło błędnie: <code>5.5 / 0.1e-5 = 5500000</code>. Autor zapomniał doliczyć czynnik \(10^&#123;-5&#125;\) w liczniku. Poziom wysoki to \(5&#123;,&#125;5 \cdot 10^&#123;-5&#125;\), a nie \(5&#123;,&#125;5\). Ich stosunek to prawidłowo <b>55</b>.</li>
@@ -282,7 +281,7 @@ export default function Zadania3() {
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Podsumowanie Jakości Modulacji</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Podsumowanie Jakości Modulacji</span>
   <p className="mb-[11px]">Na podstawie wykresu oczkowego:</p>
   <ul className="mb-3 ml-5 list-disc">
     <li className="mb-1.5">Wykres jest <b>szeroko otwarty</b> w poziomie (szerokość 90 ps przy czasie bitu 200 ps), co oznacza dobrą odporność na przesunięcia fazowe (jitter).</li>
@@ -293,14 +292,14 @@ export default function Zadania3() {
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t2">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">5.5.2</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Efektywność widmowa</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t2">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">5.5.2</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Efektywność widmowa</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Wyznacz efektywność widmową wiedząc, że szybkość transmisji wynosi \(10\ \mathrm&#123;Gbit/s&#125;\), a szerokość pasma zajmowanego przez sygnał wynosi \(1\ \mathrm&#123;GHz&#125;\).</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz efektywność widmową wiedząc, że szybkość transmisji wynosi \(10\ \mathrm&#123;Gbit/s&#125;\), a szerokość pasma zajmowanego przez sygnał wynosi \(1\ \mathrm&#123;GHz&#125;\).</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -318,20 +317,20 @@ export default function Zadania3() {
 \[\Gamma = \frac&#123;10 \cdot 10^9\ \mathrm&#123;bit/s&#125;&#125;&#123;1 \cdot 10^9\ \mathrm&#123;Hz&#125;&#125; = \mathbf&#123;10\ \mathrm&#123;\frac&#123;bit/s&#125;&#123;Hz&#125;&#125;&#125;\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
   <p className="mb-[11px]">Efektywność widmowa tego łącza wynosi <b>10 (bit/s)/Hz</b>.</p>
 </div>
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t3">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">5.5.3</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Maksymalna szybkość transmisji z efektywności widmowej</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t3">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">5.5.3</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Maksymalna szybkość transmisji z efektywności widmowej</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Maksymalna efektywność widmowa wynosi \(14\ \mathrm&#123;bit/s/Hz&#125;\), szerokość pasma zajmowanego przez sygnał to \(714\ \mathrm&#123;MHz&#125;\). Wyznacz maksymalną szybkość transmisji w tym łączu.</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Maksymalna efektywność widmowa wynosi \(14\ \mathrm&#123;bit/s/Hz&#125;\), szerokość pasma zajmowanego przez sygnał to \(714\ \mathrm&#123;MHz&#125;\). Wyznacz maksymalną szybkość transmisji w tym łączu.</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -346,20 +345,20 @@ export default function Zadania3() {
 \[R_b = 14\ \mathrm&#123;\frac&#123;bit/s&#125;&#123;Hz&#125;&#125; \cdot 714 \cdot 10^6\ \mathrm&#123;Hz&#125; = 9\ 996 \cdot 10^6\ \mathrm&#123;bit/s&#125; = 9&#123;,&#125;996\ \mathrm&#123;Gbit/s&#125; \approx \mathbf&#123;10\ \mathrm&#123;Gbit/s&#125;&#125;\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
   <p className="mb-[11px]">Maksymalna szybkość transmisji w tym łączu wynosi <b>ok. 10 Gbit/s</b> (dokładnie 9,996 Gbit/s).</p>
 </div>
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t4">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">5.5.4</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Maksymalna liczba kanałów WDM i całkowita przepływność</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t4">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">5.5.4</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Maksymalna liczba kanałów WDM i całkowita przepływność</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> W łączu światłowodowym zastosowano lasery przestrajalne w zakresie od \(1480\ \mathrm&#123;nm&#125;\) do \(1580\ \mathrm&#123;nm&#125;\) o mocy \(10\ \mathrm&#123;mW&#125;\) każdy. Odstęp między kanałami wynosi \(50\ \mathrm&#123;GHz&#125;\). Wyznacz maksymalną ilość kanałów w tym łączu. Jaka będzie całkowita przepływność tego łącza, jeżeli przepływność w każdym z kanałów wynosi \(100\ \mathrm&#123;Gb/s&#125;\)? Co możesz powiedzieć na temat tego łącza? Wymień zjawiska, które tu dominują, przeanalizuj podane parametry. Czy zmiana mocy wpłynie na działanie łącza?</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> W łączu światłowodowym zastosowano lasery przestrajalne w zakresie od \(1480\ \mathrm&#123;nm&#125;\) do \(1580\ \mathrm&#123;nm&#125;\) o mocy \(10\ \mathrm&#123;mW&#125;\) każdy. Odstęp między kanałami wynosi \(50\ \mathrm&#123;GHz&#125;\). Wyznacz maksymalną ilość kanałów w tym łączu. Jaka będzie całkowita przepływność tego łącza, jeżeli przepływność w każdym z kanałów wynosi \(100\ \mathrm&#123;Gb/s&#125;\)? Co możesz powiedzieć na temat tego łącza? Wymień zjawiska, które tu dominują, przeanalizuj podane parametry. Czy zmiana mocy wpłynie na działanie łącza?</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -390,7 +389,7 @@ export default function Zadania3() {
 </ol>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Analiza Łącza i Wpływ Mocy</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Analiza Łącza i Wpływ Mocy</span>
   <ul className="mb-3 ml-5 list-disc">
     <li className="mb-1.5"><b>Zakres pracy:</b> Łącze obejmuje bardzo szeroki zakres widmowy (1480–1580 nm), co wykracza poza standardowe okno C (1530-1565 nm) i wchodzi w okno L oraz S. Jest to system <b>DWDM (Dense Wavelength Division Multiplexing)</b>.</li>
     <li className="mb-1.5"><b>Dominujące zjawisko:</b> Z powodu bardzo małego odstępu międzykanałowego (\(50\ \mathrm&#123;GHz&#125;\)) oraz olbrzymiej liczby kanałów (ponad 250), dominującym zagrożeniem nieliniowym jest <b>mieszanie czterofalowe (FWM – Four Wave Mixing)</b>. Generuje ono fale pasożytnicze, które nakładają się na istniejące kanały i pogarszają stosunek sygnał/szum (OSNR).</li>
@@ -401,14 +400,14 @@ export default function Zadania3() {
 </section>
 
 
-<section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id="t5">
-<div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-  <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">5.5.5</span>
-  <h2 className="text-[20.5px] font-semibold leading-tight">Liczba fal z mieszania czterofalowego (FWM) dla 2, 4 i 8 kanałów</h2>
-  <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
+<section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t5">
+<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+  <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">5.5.5</span>
+  <h2 className="text-[20.5px] font-semibold leading-snug">Liczba fal z mieszania czterofalowego (FWM) dla 2, 4 i 8 kanałów</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
 </div>
 
-<p className="mb-[11px] text-red font-semibold"><b>Zadanie:</b> Oblicz liczbę fal powstałych w wyniku zjawiska mieszania czterofalowego dla 2, 4 i 8 kanałów. Naszkicuj wykres przedstawiający liczbę nowopowstałych fal w zależności od ilości kanałów.</p>
+<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Oblicz liczbę fal powstałych w wyniku zjawiska mieszania czterofalowego dla 2, 4 i 8 kanałów. Naszkicuj wykres przedstawiający liczbę nowopowstałych fal w zależności od ilości kanałów.</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wzór:</h3>
 <p className="mb-[11px]">Liczba produktów mieszania czterofalowego (nowych fal) \(L\) w funkcji liczby kanałów wejściowych \(N\) wynosi:</p>
@@ -434,9 +433,9 @@ export default function Zadania3() {
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Zależność graficzna (Charakterystyka \(L(N)\)):</h3>
 <p className="mb-[11px]">Liczba fal rośnie w przybliżeniu sześciennie wraz ze wzrostem liczby kanałów (\(L \propto N^3\)). Poniższa tabela i wykres ilustrują tę zależność:</p>
 
-<table className="w-full border-collapse my-3 text-[14.5px]">
+<table className="w-full border-collapse my-3 text-[16px]">
   <tbody><tr>
-    <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[11.5px] text-amber-soft bg-ink2 tracking-wider">Liczba kanałów (\(N\))</th>
+    <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[13px] text-amber-soft bg-ink2 tracking-wider">Liczba kanałów (\(N\))</th>
     <td className="border border-line px-2.5 py-1.5 text-left">2</td>
     <td className="border border-line px-2.5 py-1.5 text-left">3</td>
     <td className="border border-line px-2.5 py-1.5 text-left">4</td>
@@ -446,7 +445,7 @@ export default function Zadania3() {
     <td className="border border-line px-2.5 py-1.5 text-left">8</td>
   </tr>
   <tr>
-    <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[11.5px] text-amber-soft bg-ink2 tracking-wider">Liczba fal FWM (\(L\))</th>
+    <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[13px] text-amber-soft bg-ink2 tracking-wider">Liczba fal FWM (\(L\))</th>
     <td className="border border-line px-2.5 py-1.5 text-left text-green"><b>2</b></td>
     <td className="border border-line px-2.5 py-1.5 text-left">9</td>
     <td className="border border-line px-2.5 py-1.5 text-left text-green"><b>24</b></td>
@@ -458,12 +457,12 @@ export default function Zadania3() {
 </tbody></table>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-blue/10 border-[#34465f]">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">Wykres zależności liczby fal FWM od liczby kanałów</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Wykres zależności liczby fal FWM od liczby kanałów</span>
   <FwmChart />
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[11px] tracking-[0.14em] uppercase block mb-2">⚠️ Pułapka Egzaminacyjna (DC)</span>
+  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">⚠️ Pułapka Egzaminacyjna (DC)</span>
   <p className="mb-[11px]">Prowadząca może zapytać, co w praktyce oznacza ta zależność. Ponieważ dla \(N = 8\) mamy już aż 224 fale pasożytnicze, w systemach o równej siatce kanałów (równych odstępach) produkty FWM trafiają <b>dokładnie w częstotliwości sygnałów użytecznych</b>. Blokuje to możliwość poprawnego odbioru. Rozwiązaniem jest stosowanie nierównomiernego odstępu między kanałami lub światłowodów o niezerowej dyspersji chromatycznej (np. G.655 / NZ-DSF), co niszczy warunek synchronizmu fazowego fali i gasi FWM.</p>
 </div>
 </section>

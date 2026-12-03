@@ -1,7 +1,7 @@
 {
   "images": [
-    "egzamin_2026_Wrzesien_A1.png",
-    "egzamin_2026_Wrzesien_A2.png"
+    "egzamin_2026_Wrzesien_A1.webp",
+    "egzamin_2026_Wrzesien_A2.webp"
   ],
   "tasks": [
     {
@@ -24,7 +24,7 @@
       ],
       "charts": [
         {
-          "image": "fala_rozklad_pola_tem_proznia.png",
+          "image": "fala_rozklad_pola_tem_proznia.webp",
           "alt": "Rozkład pola elektromagnetycznego fali płaskiej TEM w dielektryku bezstratnym",
           "caption": "Rysunek 2.1. Rozkład pola elektromagnetycznego fali TEM w próżni i dielektryku bezstratnym (wzajemna prostopadłość wektorów E, H i kierunku propagacji z)."
         }
@@ -50,12 +50,12 @@
       ],
       "charts": [
         {
-          "image": "modulacja_klasyfikacja_technik_multipleksacji_wdm.png",
+          "image": "modulacja_klasyfikacja_technik_multipleksacji_wdm.webp",
           "alt": "Klasyfikacja technik multipleksacji WDM / DWDM",
           "caption": "Podział technik multipleksacji optycznej WDM wg zaleceń ITU-T: od rzadkiego CWDM po gęste DWDM."
         },
         {
-          "image": "modulacja_podzial_trzeciego_okna_telekomunikacyjnego.png",
+          "image": "modulacja_podzial_trzeciego_okna_telekomunikacyjnego.webp",
           "alt": "Podział trzeciego okna telekomunikacyjnego na pasma C i L",
           "caption": "Pasma telekomunikacyjne w światłowodach krzemionkowych: pasmo C (Conventional: 1530–1565 nm) oraz pasmo L (Long: 1565–1625 nm)."
         }
@@ -81,7 +81,7 @@
       ],
       "charts": [
         {
-          "image": "swiatlowody_bilans_mocy_w_laczu_funkcja_odleglosci.png",
+          "image": "swiatlowody_bilans_mocy_w_laczu_funkcja_odleglosci.webp",
           "alt": "Wykres poziomów mocy optycznej wzdłuż łącza światłowodowego P(z)",
           "caption": "Rysunek 4.7. Wykres poziomów mocy optycznej P(z) w funkcji odległości: widoczne uskoki na złączach i nachylenie tłumienia we włóknach."
         }
@@ -107,17 +107,17 @@
       ],
       "charts": [
         {
-          "image": "polprzewodniki_koncentracja_nosnikow_temperatura_krzem_n.png",
+          "image": "polprzewodniki_koncentracja_nosnikow_temperatura_krzem_n.webp",
           "alt": "Zależność koncentracji nośników od temperatury w krzemie domieszkowanym typu n",
           "caption": "Rysunek 6.3. Zależność koncentracji elektronów od temperatury w krzemie typu n: 1) zakres jonizacji domieszek, 2) zakres nasycenia (obszar pracy), 3) zakres generacji samoistnej."
         },
         {
-          "image": "polprzewodniki_rozklad_fermi_dirac_samoistny_n_p.png",
+          "image": "polprzewodniki_rozklad_fermi_dirac_samoistny_n_p.webp",
           "alt": "Położenie poziomu Fermiego w półprzewodniku samoistnym oraz typu n i p",
           "caption": "Rysunek 6.4. Funkcja rozkładu prawdopodobieństwa Fermiego-Diraca i położenie poziomu Fermiego EF w strukturach samoistnych oraz domieszkowanych."
         },
         {
-          "image": "polprzewodniki_generacja_rekombinacja_posrednia_srh.png",
+          "image": "polprzewodniki_generacja_rekombinacja_posrednia_srh.webp",
           "alt": "Mechanizmy generacji i rekombinacji pośredniej SRH przez poziomy pułapkowe",
           "caption": "Rysunek 6.7. Rekombinacja pośrednia Shockleya-Reada-Halla (SRH) w krzemie przez centra pułapkowe w paśmie zabronionym."
         }

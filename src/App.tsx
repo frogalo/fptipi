@@ -80,8 +80,11 @@ export default function App() {
   return (
     <ThemeProvider>
       <BrowserRouter basename={basename}>
+        <a href="#main" className="skip-link">Przejdź do treści</a>
         <NavigationManager />
-        <AppRoutes />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <AppRoutes />
+        </main>
         <FloatingNav />
       </BrowserRouter>
     </ThemeProvider>

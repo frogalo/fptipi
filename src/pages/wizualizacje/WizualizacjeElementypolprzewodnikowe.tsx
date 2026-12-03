@@ -44,6 +44,8 @@ function makeCharges(bandType: BandType) {
 
 export default function WizualizacjeElementypolprzewodnikowe() {
   const [bandType, setBandType] = useState<BandType>('intrinsic');
+  const [pnForward, setPnForward] = useState(false);
+  const [gateOn, setGateOn] = useState(false);
   const [ube, setUbe] = useState(0);
   const band = bandCopy[bandType];
   const charges = useMemo(() => makeCharges(bandType), [bandType]);
@@ -57,24 +59,33 @@ export default function WizualizacjeElementypolprzewodnikowe() {
   }, []);
 
   return (
-    <div className="max-w-[880px] mx-auto" style={{ maxWidth: '900px' }}>
-      <header style={{ marginTop: '15px' }} className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-        <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">FPTiTI · wizualizacja interaktywna</div>
-        <h1 className="text-[27px] font-semibold mt-1.5 mb-1">Fizyka Półprzewodników</h1>
-        <div className="text-muted text-[14.5px]">Interaktywne diagramy ilustrujące złącze P-N, tranzystory, pasma energetyczne i pamięci półprzewodnikowe.</div>
+    <div className="max-w-[880px] mx-auto px-4 pt-6" style={{ maxWidth: '900px' }}>
+      <header className="page-header">
+        <h1 className="page-title">Fizyka Półprzewodników</h1>
+        <p className="page-lede">Interaktywne diagramy ilustrujące złącze P-N, tranzystory, pasma energetyczne i pamięci półprzewodnikowe.</p>
       </header>
 
       <div className="diagram-title">1. Złącze P-N (Dioda)</div>
-      <p className="viz-intro mb-[11px]" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>Najedź kursorem na złącze, aby spolaryzować je w kierunku przewodzenia. Napięcie zewnętrzne pokonuje barierę potencjału, zwężając warstwę zaporową i umożliwiając przepływ prądu.</p>
-      <div className="pn-junction">
+      <p className="viz-intro mb-[11px]" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>Użyj przełącznika (lub najedź kursorem na złącze), aby spolaryzować je w kierunku przewodzenia. Napięcie zewnętrzne pokonuje barierę potencjału, zwężając warstwę zaporową i umożliwiając przepływ prądu.</p>
+      <div className="band-controls">
+        <button type="button" aria-pressed={pnForward} onClick={() => setPnForward((v) => !v)} className={pnForward ? 'active' : ''}>
+          {pnForward ? 'Polaryzacja przewodzenia: wł.' : 'Polaryzacja przewodzenia: wył.'}
+        </button>
+      </div>
+      <div className={`pn-junction${pnForward ? ' is-on' : ''}`}>
         <div className="region p">P</div>
         <div className="depletion-region">Zaporowa</div>
         <div className="region n">N</div>
       </div>
 
       <div className="diagram-title" style={{ marginTop: '3rem' }}>2. Tranzystor MOSFET (Kanał N)</div>
-      <p className="viz-intro mb-[11px]" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>Najedź na elektrodę bramki (G), aby spolaryzować ją dodatnio. Pole elektryczne przyciąga elektrony pod bramkę, indukując warstwę inwersyjną i wywołując prąd drenu.</p>
-      <div className="mosfet-container">
+      <p className="viz-intro mb-[11px]" style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>Użyj przełącznika (lub najedź na elektrodę bramki G), aby spolaryzować ją dodatnio. Pole elektryczne przyciąga elektrony pod bramkę, indukując warstwę inwersyjną i wywołując prąd drenu.</p>
+      <div className="band-controls">
+        <button type="button" aria-pressed={gateOn} onClick={() => setGateOn((v) => !v)} className={gateOn ? 'active' : ''}>
+          {gateOn ? 'Napięcie bramki U_GS > U_T: wł.' : 'Napięcie bramki U_GS > U_T: wył.'}
+        </button>
+      </div>
+      <div className={`mosfet-container${gateOn ? ' is-on' : ''}`}>
         <div className="mosfet-body">Podłoże (Typ P)</div>
         <div className="source">Źródło (S)</div>
         <div className="drain">Dren (D)</div>

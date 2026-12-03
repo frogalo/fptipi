@@ -10,14 +10,14 @@ export default function ForumPage() {
       <div className="flex items-center justify-between mb-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-amber hover:underline group"
+          className="inline-flex items-center gap-2 font-mono text-sm sm:text-base text-amber hover:underline group"
         >
           <span>&larr;</span>
           <span>Wróć do spisu treści</span>
         </Link>
         <Link
           to="/nauka"
-          className="font-mono text-xs text-muted hover:text-amber transition-colors"
+          className="font-mono text-sm text-muted hover:text-amber transition-colors"
         >
           Fiszki & Test &rarr;
         </Link>

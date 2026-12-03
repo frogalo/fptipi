@@ -88,20 +88,20 @@ export default function InteractiveVisualizerWrapper({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-mono text-[10.5px] tracking-wider uppercase px-2 py-0.5 rounded-md font-bold bg-amber/15 text-amber border border-amber/30">
+              <span className="font-mono text-[13px] tracking-wider uppercase px-2 py-0.5 rounded-md font-bold bg-amber/15 text-amber border border-amber/30">
                 {badge}
               </span>
-              <span className={`font-mono text-[11px] px-2 py-0.5 rounded-md border ${
+              <span className={`font-mono text-[13px] px-2 py-0.5 rounded-md border ${
                 isOpen ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : 'bg-muted/10 text-muted border-line/50'
               }`}>
                 {isOpen ? 'Włączony' : 'Domyślnie wyłączony'}
               </span>
             </div>
-            <h4 className="font-semibold text-[14.5px] text-txt mt-0.5 truncate">
+            <h4 className="font-semibold text-[16px] text-txt mt-0.5 truncate">
               {title}
             </h4>
             {subtitle && (
-              <p className="text-[12px] text-muted truncate mt-0.5 hidden sm:block">
+              <p className="text-[14px] text-muted truncate mt-0.5 hidden sm:block">
                 {subtitle}
               </p>
             )}
@@ -116,7 +116,7 @@ export default function InteractiveVisualizerWrapper({
               e.stopPropagation();
               setIsOpen(prev => !prev);
             }}
-            className={`font-mono text-[12px] px-3.5 py-1.5 rounded-xl border font-bold flex items-center gap-2 transition-all cursor-pointer ${
+            className={`font-mono text-[14px] px-3.5 py-1.5 rounded-xl border font-bold flex items-center gap-2 transition-all cursor-pointer ${
               isOpen
                 ? 'bg-ink border-line text-muted hover:text-txt hover:border-amber/50'
                 : 'bg-amber text-ink border-amber shadow-[0_2px_10px_rgba(244,165,42,0.25)] hover:brightness-110'
@@ -151,7 +151,7 @@ export default function InteractiveVisualizerWrapper({
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="font-mono text-[11.5px] px-3 py-1 rounded-lg border border-line text-muted hover:text-txt hover:border-amber/50 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="font-mono text-[13px] px-3 py-1 rounded-lg border border-line text-muted hover:text-txt hover:border-amber/50 flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <span>Zwiń wizualizację</span>
               <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none">

@@ -1,6 +1,6 @@
 {
   "images": [
-    "egzamin_2026_L_B1.png"
+    "egzamin_2026_L_B1.webp"
   ],
   "tasks": [
     {
@@ -19,17 +19,17 @@
       ],
       "charts": [
         {
-          "image": "bjt_symbole_schematy_diodowe_npn_pnp.jpeg",
+          "image": "bjt_symbole_schematy_diodowe_npn_pnp.webp",
           "alt": "Symbole graficzne i diodowe schematy zastępcze tranzystora",
           "caption": "Rysunek 7.1. Symbole graficzne i diodowe schematy zastępcze a) tranzystor n–p–n i b) p–n–p."
         },
         {
-          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.jpeg",
+          "image": "bjt_rozklad_potencjalu_wanna_pnp_polaryzacje.webp",
           "alt": "Charakterystyka potencjału w złączu p-n-p (wanna potencjału)",
           "caption": "Rysunek 7.2. Charakterystyka potencjału w złączu p–n–p a) bez polaryzacji, b) po przyłożeniu napięcia UCE, c) złącze emiter–baza spolaryzowane w kierunku przewodzenia napięciem UBE."
         },
         {
-          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.jpeg",
+          "image": "bjt_charakterystyka_pradowo_napieciowa_ic_uce.webp",
           "alt": "Charakterystyka prądowo-napięciowa tranzystora",
           "caption": "Rysunek 7.3. Charakterystyka prądowo–napięciowa tranzystora."
         }
@@ -51,7 +51,7 @@
       ],
       "charts": [
         {
-          "image": "modulacja_wykres_oczkowy_parametry.png",
+          "image": "modulacja_wykres_oczkowy_parametry.webp",
           "alt": "Wykres oczkowy",
           "caption": "Rysunek 5.4. Wykres oczkowy.",
           "maxWidth": "680px"

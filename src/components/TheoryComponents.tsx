@@ -7,14 +7,20 @@ interface PageHeaderProps {
   description: string;
 }
 
+/** "FPTiTI · … · część 2 / 5" → "Część 2 z 5 · " (the course name is already in the footer). */
+function partLabel(subtitle: string) {
+  const m = subtitle.match(/część (\d+) \/ (\d+)/i);
+  return m ? `Część ${m[1]} z ${m[2]} · ` : '';
+}
+
 export function PageHeader({ subtitle, title, description }: PageHeaderProps) {
   return (
-    <header className="mb-6 border border-line bg-linear-to-br from-panel to-ink2 rounded-[14px] px-6 py-[22px]">
-      <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-amber">
-        {subtitle}
-      </div>
-      <h1 className="text-[27px] font-semibold mt-1.5 mb-1">{title}</h1>
-      <div className="text-muted text-[14.5px]">{description}</div>
+    <header className="page-header">
+      <h1 className="page-title">{title}</h1>
+      <p className="page-lede">
+        {partLabel(subtitle)}
+        {description}
+      </p>
     </header>
   );
 }
@@ -69,7 +75,7 @@ export function QuestionSection({
             <Link
               key={idx}
               to={badge.route}
-              className="font-mono text-[10.5px] text-amber bg-ink border border-amber/30 px-2.5 py-[3px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+              className="font-mono text-[13px] text-amber bg-ink border border-amber/30 px-2.5 py-[3px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
               title={`Pytanie było na egzaminie — kliknij aby przejść`}
             >
               <span>{getBadgeIcon(badge.label, badge.route)}</span>
@@ -84,7 +90,7 @@ export function QuestionSection({
       {!examBadges && examBadge && (
         <Link
           to={examBadge.route}
-          className="absolute -top-3 right-4 z-10 font-mono text-[10.5px] text-amber bg-ink border border-amber/30 px-2.5 py-[3px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+          className="absolute -top-3 right-4 z-10 font-mono text-[13px] text-amber bg-ink border border-amber/30 px-2.5 py-[3px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
           title={`Pytanie było na egzaminie — kliknij aby przejść`}
         >
           <span>{getBadgeIcon(examBadge.label, examBadge.route)}</span>
@@ -94,18 +100,18 @@ export function QuestionSection({
           </svg>
         </Link>
       )}
-      <section className="border border-line bg-panel rounded-[14px] px-[26px] py-6">
-        <div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
+      <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
           <span
-            className={`font-mono font-bold text-ink rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap ${
-              isTier1 ? 'bg-green' : 'bg-amber'
+            className={`font-mono font-bold text-[17px] whitespace-nowrap ${
+              isTier1 ? 'text-green' : 'text-muted'
             }`}
           >
             {number}
           </span>
-          <h2 className="text-[20.5px] font-semibold leading-tight">{title}</h2>
+          <h2 className="text-[22px] font-semibold leading-snug">{title}</h2>
           {source && (
-            <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap">
+            <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap">
               {source}
             </span>
           )}
@@ -132,15 +138,15 @@ export function TaskSection({
   children,
 }: TaskSectionProps) {
   return (
-    <section className="border border-line bg-panel rounded-[14px] px-[26px] py-6 mb-[26px]" id={id}>
-      <div className="flex items-baseline gap-3 border-b border-line pb-3 mb-4">
-        <span className="font-mono font-bold text-ink bg-amber rounded-lg px-2.5 py-[2px] text-[14px] whitespace-nowrap">
+    <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id={id}>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
+        <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">
           {number}
         </span>
-        <h2 className="text-[20.5px] font-semibold leading-tight">{title}</h2>
+        <h2 className="text-[22px] font-semibold leading-snug">{title}</h2>
         {badge && (
-          <span className="font-mono text-[11px] text-muted ml-auto whitespace-nowrap">
-            <span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[12px] whitespace-nowrap">
+          <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap">
+            <span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">
               {badge}
             </span>
           </span>
@@ -158,9 +164,8 @@ interface BlockFormulaProps {
 }
 
 export function BlockFormula({ tex, tag, color = 'amber' }: BlockFormulaProps) {
-  const borderColorClass = color === 'blue' ? 'border-l-blue' : 'border-l-amber';
   return (
-    <div className={`bg-ink2 border border-line border-l-[3px] ${borderColorClass} rounded-lg px-4 py-2.5 my-3 overflow-x-auto`}>
+    <div className="bg-ink2 rounded-lg px-4 py-2.5 my-3 overflow-x-auto" data-tone={color}>
       {tag && <span className="tag">{tag}</span>}
       {`\\[${tex}\\]`}
     </div>
