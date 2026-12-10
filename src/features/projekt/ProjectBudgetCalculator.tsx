@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { PDF_EXAMPLE_PARAMS } from './data';
 import { computeLinkBudget, fmtPl, type LinkBudgetInput } from './budgetMath';
 import { downloadProjectXlsx } from './xlsxGenerator';
+import { projektLogger } from '@/lib/logger';
 
 const DEFAULT_INPUT: LinkBudgetInput = {
   lengthKm: PDF_EXAMPLE_PARAMS.lengthKm,
@@ -100,6 +101,11 @@ export default function ProjectBudgetCalculator() {
       variantNumber,
       wavelengthNm: 1550,
     });
+    projektLogger.success('Wygenerowano arkusz obliczeń (.xlsx)', {
+      route: routeLabel,
+      lengthKm: input.lengthKm,
+      splices: output.splicesCount,
+    });
     setExportStatus('Wygenerowano arkusz (.xlsx) z aktywnymi formułami dla wpisanych danych.');
   };
 
@@ -113,6 +119,7 @@ export default function ProjectBudgetCalculator() {
       },
       'FPTiTI_szablon_obliczen.xlsx',
     );
+    projektLogger.info('Pobrano szablon arkusza (.xlsx)');
     setExportStatus('Pobrano szablon arkusza (FPTiTI_szablon_obliczen.xlsx) z gotowymi formułami.');
   };
 

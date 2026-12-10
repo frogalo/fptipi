@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { Radio } from 'react-next-loader';
 import { useSearchParams } from 'react-router-dom';
 import Footer from '../components/Footer';
+import { examLogger } from '@/lib/logger';
 import LazyImage from '@/components/LazyImage';
 import ExamSelector from '@/features/egzaminy/ExamSelector';
 import ExamEmptyState from '@/features/egzaminy/ExamEmptyState';
@@ -145,7 +146,12 @@ export default function Egzaminy() {
           const mod = await examMeta.load();
           setGroupData(mod.default || mod);
         } catch (err) {
-          console.error("Failed to load exam data", err);
+          examLogger.error('Failed to load exam data', {
+            year: selectedYear,
+            term: selectedTerm,
+            group: selectedGroup,
+            err,
+          });
           setGroupData(null);
         }
         setLoadingData(false);

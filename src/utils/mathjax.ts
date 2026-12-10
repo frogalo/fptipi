@@ -5,6 +5,8 @@
  * - Checks for unrendered TeX text nodes outside `<mjx-container>` so repeat calls are safe no-ops.
  */
 
+import { mathjaxLogger } from '@/lib/logger';
+
 const SKIP_TAGS = new Set(['MJX-CONTAINER', 'SCRIPT', 'STYLE', 'CODE', 'PRE', 'NOSCRIPT', 'TEXTAREA']);
 
 let queue: Promise<void> = Promise.resolve();
@@ -79,8 +81,8 @@ export function typesetMathJax(element?: HTMLElement | null): Promise<void> {
           }
           return w.MathJax.typesetPromise([target]);
         })
-        .catch((err: any) => {
-          console.warn('MathJax typesetPromise warning:', err);
+        .catch((err: unknown) => {
+          mathjaxLogger.warn('typesetPromise warning', err);
         })
         .finally(() => {
           pendingTargets.delete(target);

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/context/ThemeContext';
+import { shaderLogger } from '@/lib/logger';
 
 const VERTEX_SHADER_SRC = `
   attribute vec2 a_pos;
@@ -152,6 +153,7 @@ export default function GridShaderBackground() {
     }
 
     if (!gl) {
+      shaderLogger.debug('WebGL unavailable, falling back to static CSS grid');
       setFallbackCss(true);
       return;
     }
