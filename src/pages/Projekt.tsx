@@ -293,6 +293,20 @@ export default function Projekt() {
                 </a>
               ))}
             </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-3.5 pt-3 border-t border-line/70 font-mono text-[12px] text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-green inline-block" aria-hidden="true" />
+                Wykonane dobrze
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-red inline-block" aria-hidden="true" />
+                Uwagi prowadzącej i błędy
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber inline-block" aria-hidden="true" />
+                Do uzupełnienia
+              </span>
+            </div>
           </div>
 
           {PDF15_SLICES.map((slice) => (
