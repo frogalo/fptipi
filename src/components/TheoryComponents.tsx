@@ -70,15 +70,15 @@ export function QuestionSection({
   return (
     <div className="relative mb-[26px]" id={id}>
       {examBadges && examBadges.length > 0 && (
-        <div className="absolute -top-3 right-4 z-10 flex flex-wrap gap-1.5 justify-end">
+        <div className="flex flex-wrap gap-1.5 mb-2 sm:mb-0 sm:absolute sm:-top-3 sm:right-4 sm:z-10 sm:justify-end">
           {examBadges.map((badge, idx) => (
             <Link
               key={idx}
               to={badge.route}
-              className="font-mono text-[13px] text-amber bg-ink border border-amber/30 px-2.5 py-[3px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
-              title={`Pytanie było na egzaminie — kliknij aby przejść`}
+              className="font-mono text-[13px] text-amber bg-ink border border-amber/30 px-2.5 py-[5px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+              title="Pytanie było na egzaminie — przejdź do arkusza"
             >
-              <span>{getBadgeIcon(badge.label, badge.route)}</span>
+              <span aria-hidden="true">{getBadgeIcon(badge.label, badge.route)}</span>
               <span>{badge.label}</span>
               <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2.5" fill="none" className="opacity-60">
                 <polyline points="9 18 15 12 9 6"></polyline>
@@ -90,10 +90,10 @@ export function QuestionSection({
       {!examBadges && examBadge && (
         <Link
           to={examBadge.route}
-          className="absolute -top-3 right-4 z-10 font-mono text-[13px] text-amber bg-ink border border-amber/30 px-2.5 py-[3px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
-          title={`Pytanie było na egzaminie — kliknij aby przejść`}
+          className="inline-flex mb-2 sm:mb-0 sm:absolute sm:-top-3 sm:right-4 sm:z-10 font-mono text-[13px] text-amber bg-ink border border-amber/30 px-2.5 py-[5px] rounded-full whitespace-nowrap no-underline hover:bg-amber/15 hover:border-amber transition-all flex items-center gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+          title="Pytanie było na egzaminie — przejdź do arkusza"
         >
-          <span>{getBadgeIcon(examBadge.label, examBadge.route)}</span>
+          <span aria-hidden="true">{getBadgeIcon(examBadge.label, examBadge.route)}</span>
           <span>{examBadge.label}</span>
           <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2.5" fill="none" className="opacity-60">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -146,7 +146,7 @@ export function TaskSection({
         <h2 className="text-[22px] font-semibold leading-snug">{title}</h2>
         {badge && (
           <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap">
-            <span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">
+            <span className="t1 font-mono font-bold text-on-accent bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">
               {badge}
             </span>
           </span>
@@ -165,7 +165,7 @@ interface BlockFormulaProps {
 
 export function BlockFormula({ tex, tag, color = 'amber' }: BlockFormulaProps) {
   return (
-    <div className="bg-ink2 rounded-lg px-4 py-2.5 my-3 overflow-x-auto" data-tone={color}>
+    <div className="bg-ink2 rounded-lg px-4 py-2.5 my-3 overflow-x-auto overflow-y-hidden" data-tone={color}>
       {tag && <span className="tag">{tag}</span>}
       {`\\[${tex}\\]`}
     </div>

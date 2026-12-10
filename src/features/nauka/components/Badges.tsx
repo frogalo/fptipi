@@ -1,7 +1,7 @@
 export function Tier1Badge({ short = false }: { short?: boolean }) {
   return (
-    <span className="font-mono text-[13px] bg-green/20 text-green border border-green/30 px-2 py-0.5 rounded font-bold whitespace-nowrap">
-      {short ? 'TIER 1' : 'TIER 1 · Pewniak'}
+    <span className="font-mono text-[13px] bg-green/10 text-green border border-green/40 px-2 py-0.5 rounded font-bold whitespace-nowrap">
+      Pewniak
     </span>
   );
 }

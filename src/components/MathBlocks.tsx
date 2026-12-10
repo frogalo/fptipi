@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { typesetMathJax } from '@/utils/mathjax';
 
 interface FormulaProps {
@@ -69,7 +69,7 @@ interface ConclusionProps {
 export function Conclusion({ title = "Wnioski", children }: ConclusionProps) {
   return (
  <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-      <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">{title}</span>
+      <span className="font-mono text-[14px] font-bold block mb-2">{title}</span>
       <div className="text-[17px]">{children}</div>
     </div>
   );
@@ -83,7 +83,7 @@ interface BookAdditionProps {
 export function BookAddition({ title, children }: BookAdditionProps) {
   return (
  <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-blue/10 border-[#34465f]">
-      <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">{title}</span>
+      <span className="font-mono text-[14px] font-bold block mb-2">{title}</span>
       <div className="text-[17px]">{children}</div>
     </div>
   );
@@ -103,19 +103,20 @@ export function Tip({
   children,
 }: TipProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
+  const tipRef = useRef<HTMLDivElement>(null);
 
   const handleToggle = () => {
     const next = !isOpen;
     setIsOpen(next);
     if (next) {
       setTimeout(() => {
-        typesetMathJax();
+        typesetMathJax(tipRef.current);
       }, 50);
     }
   };
 
   return (
-    <div className="rounded-[10px] my-2 border border-amber/30 bg-amber/10 overflow-hidden transition-all">
+    <div ref={tipRef} className="rounded-[10px] my-2 border border-amber/30 bg-amber/10 overflow-hidden transition-all">
       <button
         type="button"
         onClick={handleToggle}
@@ -124,7 +125,7 @@ export function Tip({
       >
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-amber text-sm shrink-0">💡</span>
-          <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-amber font-semibold truncate">
+          <span className="font-mono text-[14px] text-amber font-bold truncate">
             {title}
           </span>
           {badge && (

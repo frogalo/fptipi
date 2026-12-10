@@ -6,6 +6,7 @@ import { ProgressBar, Tier1Badge } from './Badges';
 import QuizExplanation from './QuizExplanation';
 import QuizHints from './QuizHints';
 import QuizOptions from './QuizOptions';
+import { New2027Tag } from '@/components/New2027';
 
 interface QuizProps {
   questions: QuizQuestion[];
@@ -93,7 +94,7 @@ export default function Quiz({ questions, onAnswer, onFinish }: QuizProps) {
             }
           >
             <span>{hintLevel >= MAX_HINTS ? 'Wskazówki odkryte (3/3)' : `Wskazówka ${hintLevel + 1}`}</span>
-            {hintLevel < MAX_HINTS && <span className="text-[13px] opacity-75 font-normal">({hintLevel}/3)</span>}
+            {hintLevel < MAX_HINTS && <span className="text-[13px] font-normal">({hintLevel}/3)</span>}
           </button>
 
           {hintLevel > 0 && (
@@ -118,6 +119,7 @@ export default function Quiz({ questions, onAnswer, onFinish }: QuizProps) {
             Nr {index + 1}
           </span>
           {q.tier === 'tier1' && <Tier1Badge />}
+          {q.isNew2027 && <New2027Tag />}
         </div>
 
         <Latex content={q.question} as="h2" className="text-[19px] md:text-[23px] font-serif font-medium leading-snug text-txt mb-6" />
@@ -142,7 +144,7 @@ export default function Quiz({ questions, onAnswer, onFinish }: QuizProps) {
               disabled={selected === null}
               className={`px-6 py-2.5 rounded-xl font-mono text-sm font-bold transition-all ${
                 selected !== null
-                  ? 'bg-amber text-ink hover:brightness-110 shadow-md cursor-pointer'
+                  ? 'bg-amber text-on-accent hover:brightness-110 shadow-md cursor-pointer'
                   : 'bg-panel border border-line text-muted cursor-not-allowed opacity-50'
               }`}
             >
@@ -151,7 +153,7 @@ export default function Quiz({ questions, onAnswer, onFinish }: QuizProps) {
           ) : (
             <button
               onClick={next}
-              className="px-6 py-2.5 rounded-xl font-mono text-sm font-bold bg-green text-ink hover:brightness-110 shadow-md cursor-pointer flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl font-mono text-sm font-bold bg-green text-on-accent hover:brightness-110 shadow-md cursor-pointer flex items-center gap-2"
             >
               Następne pytanie <span>→</span>
             </button>

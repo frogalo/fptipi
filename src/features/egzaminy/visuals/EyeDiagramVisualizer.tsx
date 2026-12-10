@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { VIZ_AXIS, VIZ_COLORS } from '@/features/wizualizacje/ui';
 
 interface EyeParam {
   id: string;
@@ -14,49 +15,49 @@ const EYE_PARAMS: EyeParam[] = [
     name: 'Margines szumowy',
     symbol: 'V₁',
     desc: 'Pionowe otwarcie oka w optymalnym punkcie próbkowania Tp. Określa odporność sygnału na zakłócenia i szum amplitudowy. Im większa rozwartość V₁, tym mniejsza stopa błędu BER.',
-    color: '#10b981',
+    color: VIZ_COLORS[2],
   },
   {
     id: 'jitter',
     name: 'Zniekształcenie czasowe przecięcia (Jitter)',
     symbol: 'ΔT',
     desc: 'Rozmycie punktu przecięcia zboczy sygnału na osi czasu. Wynika z fluktuacji fazy, szumu fazowego oraz dyspersji. Zmniejsza dopuszczalne okno próbkowania.',
-    color: '#f43f5e',
+    color: VIZ_COLORS[4],
   },
   {
     id: 'opt_sample',
     name: 'Najlepsze miejsce próbkowania',
     symbol: 'Tp',
     desc: 'Punkt w czasie, w którym rozwarcie oka (V₁) jest maksymalne. Odbiornik powinien w tym dokładnie momencie próbkować poziom sygnału (decydować o bicie 1 lub 0).',
-    color: '#38bdf8',
+    color: VIZ_COLORS[0],
   },
   {
     id: 'sample_interval',
     name: 'Przedział czasu próbkowania',
     symbol: 'Okno detekcji',
     desc: 'Szerokość pozioma rozwarcia oka. Określa przedział czasu, w którym sygnał może zostać prawidłowo spróbkowany bez błędu decyzyjnego.',
-    color: '#a855f7',
+    color: 'var(--color-violet)',
   },
   {
     id: 'slope',
     name: 'Nachylenie wykresu (zbocza)',
     symbol: 'dudt',
     desc: 'Stromość zboczy narastających i opadających. Określa wrażliwość odbiornika na błędy synchronizacji zegara (jitter zegara próbkującego). Im bardziej strome zbocza, tym mniejsza tolerancja błędu fazy.',
-    color: '#f59e0b',
+    color: VIZ_COLORS[3],
   },
   {
     id: 'amp_dist',
     name: 'Zniekształcenie amplitudy sygnału',
     symbol: 'Vmax - V\'max',
     desc: 'Grubość górnej i dolnej wiązki sygnału. Powstaje wskutek szumu addytywnego, tętnień zasilania oraz nieliniowości toru optycznego/elektronicznego.',
-    color: '#fb7185',
+    color: VIZ_COLORS[1],
   },
   {
     id: 'threshold',
     name: 'Próg decyzyjny',
     symbol: 'Uth',
     desc: 'Poziom odniesienia komparatora w odbiorniku. Próbki powyżej progu klasyfikowane są jako logiczna jedynka (1), a poniżej jako zero (0).',
-    color: '#60a5fa',
+    color: 'var(--color-blue)',
   },
 ];
 
@@ -80,12 +81,12 @@ export default function EyeDiagramVisualizer() {
   const xSampleCenter = 370;
 
   return (
-    <div className="my-6 rounded-2xl border border-line bg-linear-to-b from-panel via-ink2/95 to-panel2/70 p-4 sm:p-6 shadow-xl">
+    <div className="viz-root my-6 rounded-2xl border border-line bg-linear-to-b from-panel via-ink2/95 to-panel2/70 p-4 sm:p-6 shadow-xl">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-line/60">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber shadow-[0_0_8px_#f4a52a]" />
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-amber" />
             <h4 className="font-mono text-[15px] sm:text-[16px] font-bold uppercase tracking-wider text-amber">
               Rysunek 5.4. Wykres oczkowy i parametry jakościowe łącza
             </h4>
@@ -96,7 +97,7 @@ export default function EyeDiagramVisualizer() {
         </div>
 
         {/* Distortion Slider */}
-        <div className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-ink/80 border border-line">
+        <label className="flex items-center gap-2 p-1.5 px-3 rounded-xl bg-ink/80 border border-line">
           <span className="font-mono text-[13px] text-muted">Zniekształcenia (dyspersja/szum):</span>
           <input
             type="range"
@@ -104,12 +105,12 @@ export default function EyeDiagramVisualizer() {
             max="80"
             value={distortionLevel}
             onChange={e => setDistortionLevel(parseInt(e.target.value, 10))}
-            className="w-24 accent-amber cursor-pointer"
+            className="viz-range !w-24 cursor-pointer"
           />
           <span className="font-mono text-[13px] font-bold text-amber w-8 text-right">
             {distortionLevel}%
           </span>
-        </div>
+        </label>
       </div>
 
       {/* Parameter Selection Pills */}
@@ -118,6 +119,7 @@ export default function EyeDiagramVisualizer() {
           <button
             key={param.id}
             type="button"
+            aria-pressed={activeParam.id === param.id}
             onClick={() => setActiveParam(param)}
             className={`font-mono text-[13px] px-2.5 py-1 rounded-md border transition-all cursor-pointer ${
               activeParam.id === param.id
@@ -131,37 +133,28 @@ export default function EyeDiagramVisualizer() {
       </div>
 
       {/* Interactive SVG Diagram matching Rysunek 5.4 */}
-      <div className="relative w-full overflow-hidden rounded-xl border border-line/70 bg-[#0d131f] p-3 sm:p-4 shadow-inner">
+      <div className="relative w-full overflow-x-auto rounded-xl border border-line/70 bg-panel p-3 sm:p-4 shadow-inner">
         <svg
           viewBox="0 0 740 340"
-          className="w-full h-auto select-none font-sans"
+          className="w-full min-w-[680px] h-auto select-none font-sans"
           role="img"
           aria-label="Wykres oczkowy z oznaczeniem parametrów"
         >
-          <defs>
-            <filter id="eyeRedGlow" x="-10%" y="-10%" width="120%" height="120%">
-              <feDropShadow dx="0" dy="0" stdDeviation="1.5" floodColor="#ef4444" floodOpacity="0.6" />
-            </filter>
-            <filter id="highlightGlow" x="-10%" y="-10%" width="120%" height="120%">
-              <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#f4a52a" floodOpacity="0.8" />
-            </filter>
-          </defs>
-
           {/* ============================================================== */}
           {/* HORIZONTAL REFERENCE LINES (Vmax, V'max, V'min, Vmin, Thresh)   */}
           {/* ============================================================== */}
           {/* Vmax Line */}
-          <line x1="80" y1={yTopOuter} x2="660" y2={yTopOuter} stroke="#1e3a8a" strokeWidth="2.5" />
-          <text x="65" y={yTopOuter + 4} fill="#60a5fa" fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
+          <line x1="80" y1={yTopOuter} x2="660" y2={yTopOuter} stroke={VIZ_COLORS[0]} strokeOpacity="0.45" strokeWidth="2.5" />
+          <text x="65" y={yTopOuter + 4} fill={VIZ_COLORS[0]} fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
             Vmax
           </text>
-          <text x="140" y={yTopOuter - 10} fill="#94a3b8" fontSize="10.5">
+          <text x="140" y={yTopOuter - 10} fill={VIZ_AXIS.text} fontSize="11">
             Największa wartość sygnału (Vmax)
           </text>
 
           {/* V'max Line */}
-          <line x1="80" y1={yTopInner} x2="660" y2={yTopInner} stroke="#1e3a8a" strokeWidth="2" strokeDasharray="6 3" />
-          <text x="65" y={yTopInner + 4} fill="#60a5fa" fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
+          <line x1="80" y1={yTopInner} x2="660" y2={yTopInner} stroke={VIZ_COLORS[0]} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 3" />
+          <text x="65" y={yTopInner + 4} fill={VIZ_COLORS[0]} fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
             V'max
           </text>
 
@@ -171,34 +164,33 @@ export default function EyeDiagramVisualizer() {
             y1={yMid}
             x2="660"
             y2={yMid}
-            stroke="#2563eb"
+            stroke={activeParam.id === 'threshold' ? 'var(--color-amber)' : 'var(--color-blue)'}
             strokeWidth={activeParam.id === 'threshold' ? '3' : '2'}
             strokeDasharray="5 4"
-            filter={activeParam.id === 'threshold' ? 'url(#highlightGlow)' : undefined}
           />
-          <text x="65" y={yMid + 4} fill="#3b82f6" fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
+          <text x="65" y={yMid + 4} fill="var(--color-blue)" fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
             Próg decyzyjny
           </text>
 
           {/* V'min Line */}
-          <line x1="80" y1={yBotInner} x2="660" y2={yBotInner} stroke="#1e3a8a" strokeWidth="2" strokeDasharray="6 3" />
-          <text x="65" y={yBotInner + 4} fill="#60a5fa" fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
+          <line x1="80" y1={yBotInner} x2="660" y2={yBotInner} stroke={VIZ_COLORS[0]} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 3" />
+          <text x="65" y={yBotInner + 4} fill={VIZ_COLORS[0]} fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
             V'min
           </text>
 
           {/* Vmin Line */}
-          <line x1="80" y1={yBotOuter} x2="660" y2={yBotOuter} stroke="#1e3a8a" strokeWidth="2.5" />
-          <text x="65" y={yBotOuter + 4} fill="#60a5fa" fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
+          <line x1="80" y1={yBotOuter} x2="660" y2={yBotOuter} stroke={VIZ_COLORS[0]} strokeOpacity="0.45" strokeWidth="2.5" />
+          <text x="65" y={yBotOuter + 4} fill={VIZ_COLORS[0]} fontSize="12" fontStyle="italic" fontWeight="bold" textAnchor="end">
             Vmin
           </text>
-          <text x="140" y={yBotOuter + 22} fill="#94a3b8" fontSize="10.5">
+          <text x="140" y={yBotOuter + 22} fill={VIZ_AXIS.text} fontSize="11">
             Najmniejsza wartość sygnału (Vmin)
           </text>
 
           {/* ============================================================== */}
           {/* EYE TRACES (Czerwone trajektorie jak na Rys. 5.4)              */}
           {/* ============================================================== */}
-          <g id="eyeTraces" stroke="#ef4444" strokeWidth="3" strokeLinecap="round" filter="url(#eyeRedGlow)">
+          <g id="eyeTraces" stroke={VIZ_COLORS[1]} strokeWidth="3" strokeLinecap="round">
             {/* Upper horizontal rail */}
             <line x1="100" y1={yTopOuter} x2="640" y2={yTopOuter} />
 
@@ -238,14 +230,14 @@ export default function EyeDiagramVisualizer() {
             y1="30"
             x2={xSampleCenter}
             y2="310"
-            stroke={activeParam.id === 'opt_sample' ? '#38bdf8' : '#64748b'}
+            stroke={activeParam.id === 'opt_sample' ? VIZ_COLORS[0] : VIZ_AXIS.text}
             strokeWidth={activeParam.id === 'opt_sample' ? '2.5' : '1.5'}
             strokeDasharray="4 3"
           />
           <text
             x={xSampleCenter}
             y="24"
-            fill={activeParam.id === 'opt_sample' ? '#38bdf8' : '#94a3b8'}
+            fill={activeParam.id === 'opt_sample' ? VIZ_COLORS[0] : VIZ_AXIS.text}
             fontSize="11.5"
             fontWeight="bold"
             textAnchor="middle"
@@ -260,17 +252,17 @@ export default function EyeDiagramVisualizer() {
               y1={yTopInner}
               x2={xSampleCenter + 150}
               y2={yMid}
-              stroke={activeParam.id === 'noise_margin' ? '#10b981' : '#cbd5e1'}
+              stroke={activeParam.id === 'noise_margin' ? VIZ_COLORS[2] : VIZ_AXIS.strong}
               strokeWidth="2"
             />
-            <line x1={xSampleCenter + 143} y1={yTopInner} x2={xSampleCenter + 157} y2={yTopInner} stroke="#10b981" strokeWidth="2" />
-            <line x1={xSampleCenter + 143} y1={yMid} x2={xSampleCenter + 157} y2={yMid} stroke="#10b981" strokeWidth="2" />
-            <polygon points={`${xSampleCenter + 150},${yTopInner} ${xSampleCenter + 146},${yTopInner + 8} ${xSampleCenter + 154},${yTopInner + 8}`} fill="#10b981" />
-            <polygon points={`${xSampleCenter + 150},${yMid} ${xSampleCenter + 146},${yMid - 8} ${xSampleCenter + 154},${yMid - 8}`} fill="#10b981" />
+            <line x1={xSampleCenter + 143} y1={yTopInner} x2={xSampleCenter + 157} y2={yTopInner} stroke={VIZ_COLORS[2]} strokeWidth="2" />
+            <line x1={xSampleCenter + 143} y1={yMid} x2={xSampleCenter + 157} y2={yMid} stroke={VIZ_COLORS[2]} strokeWidth="2" />
+            <polygon points={`${xSampleCenter + 150},${yTopInner} ${xSampleCenter + 146},${yTopInner + 8} ${xSampleCenter + 154},${yTopInner + 8}`} fill={VIZ_COLORS[2]} />
+            <polygon points={`${xSampleCenter + 150},${yMid} ${xSampleCenter + 146},${yMid - 8} ${xSampleCenter + 154},${yMid - 8}`} fill={VIZ_COLORS[2]} />
             <text
               x={xSampleCenter + 165}
               y={(yTopInner + yMid) / 2 + 4}
-              fill={activeParam.id === 'noise_margin' ? '#34d399' : '#cbd5e1'}
+              fill={activeParam.id === 'noise_margin' ? VIZ_COLORS[2] : VIZ_AXIS.strong}
               fontSize="11.5"
               fontWeight="bold"
             >
@@ -280,42 +272,42 @@ export default function EyeDiagramVisualizer() {
 
           {/* 3. Zniekształcenie amplitudy (Vmax - V'max) */}
           <g id="dimAmpDist" className="cursor-pointer" onClick={() => setActiveParam(EYE_PARAMS[5])}>
-            <line x1="570" y1="20" x2="570" y2={yTopOuter} stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
-            <line x1="570" y1={yTopOuter} x2="570" y2={yTopInner} stroke="#fb7185" strokeWidth="2" />
-            <line x1="565" y1={yTopInner} x2="575" y2={yTopInner} stroke="#fb7185" strokeWidth="2" />
-            <text x="570" y="15" fill="#fb7185" fontSize="10.5" fontWeight="bold" textAnchor="middle">
+            <line x1="570" y1="20" x2="570" y2={yTopOuter} stroke={VIZ_AXIS.text} strokeWidth="1" strokeDasharray="3 2" />
+            <line x1="570" y1={yTopOuter} x2="570" y2={yTopInner} stroke={VIZ_COLORS[1]} strokeWidth="2" />
+            <line x1="565" y1={yTopInner} x2="575" y2={yTopInner} stroke={VIZ_COLORS[1]} strokeWidth="2" />
+            <text x="570" y="15" fill={VIZ_COLORS[1]} fontSize="11" fontWeight="bold" textAnchor="middle">
               Zniekształcenie amplitudy
             </text>
           </g>
 
           {/* 4. Nachylenie wykresu */}
           <g id="dimSlope" className="cursor-pointer" onClick={() => setActiveParam(EYE_PARAMS[4])}>
-            <line x1="160" y1="130" x2="220" y2="130" stroke="#f59e0b" strokeWidth="1.5" />
-            <polygon points="225,130 216,126 216,134" fill="#f59e0b" />
-            <text x="150" y="134" fill="#f59e0b" fontSize="11" fontWeight="bold" textAnchor="end">
+            <line x1="160" y1="130" x2="220" y2="130" stroke={VIZ_COLORS[3]} strokeWidth="1.5" />
+            <polygon points="225,130 216,126 216,134" fill={VIZ_COLORS[3]} />
+            <text x="150" y="134" fill={VIZ_COLORS[3]} fontSize="11" fontWeight="bold" textAnchor="end">
               Nachylenie wykresu
             </text>
           </g>
 
           {/* 5. Przedział czasu w którym sygnał może być próbkowany */}
           <g id="dimSampleWindow" className="cursor-pointer" onClick={() => setActiveParam(EYE_PARAMS[3])}>
-            <line x1={xCrossLeft} y1={yMid} x2={xCrossLeft} y2="280" stroke="#a855f7" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1={xCrossRight} y1={yMid} x2={xCrossRight} y2="280" stroke="#a855f7" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1={xCrossLeft} y1="275" x2={xCrossRight} y2="275" stroke="#a855f7" strokeWidth="2" />
-            <polygon points={`${xCrossLeft},275 ${xCrossLeft + 8},271 ${xCrossLeft + 8},279`} fill="#a855f7" />
-            <polygon points={`${xCrossRight},275 ${xCrossRight - 8},271 ${xCrossRight - 8},279`} fill="#a855f7" />
-            <text x={xSampleCenter} y="295" fill="#c084fc" fontSize="11" fontWeight="bold" textAnchor="middle">
+            <line x1={xCrossLeft} y1={yMid} x2={xCrossLeft} y2="280" stroke="var(--color-violet)" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1={xCrossRight} y1={yMid} x2={xCrossRight} y2="280" stroke="var(--color-violet)" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1={xCrossLeft} y1="275" x2={xCrossRight} y2="275" stroke="var(--color-violet)" strokeWidth="2" />
+            <polygon points={`${xCrossLeft},275 ${xCrossLeft + 8},271 ${xCrossLeft + 8},279`} fill="var(--color-violet)" />
+            <polygon points={`${xCrossRight},275 ${xCrossRight - 8},271 ${xCrossRight - 8},279`} fill="var(--color-violet)" />
+            <text x={xSampleCenter} y="295" fill="var(--color-violet)" fontSize="11" fontWeight="bold" textAnchor="middle">
               Przedział czasu w którym sygnał może być próbkowany
             </text>
           </g>
 
           {/* 6. Zniekształcenie czasowe przecięcia (Jitter ΔT) */}
           <g id="dimJitter" className="cursor-pointer" onClick={() => setActiveParam(EYE_PARAMS[1])}>
-            <line x1={xCrossRight - 20} y1="210" x2={xCrossRight + 20} y2="210" stroke="#f43f5e" strokeWidth="2" />
-            <line x1={xCrossRight - 20} y1="205" x2={xCrossRight - 20} y2="215" stroke="#f43f5e" strokeWidth="1.5" />
-            <line x1={xCrossRight + 20} y1="205" x2={xCrossRight + 20} y2="215" stroke="#f43f5e" strokeWidth="1.5" />
-            <line x1={xCrossRight} y1="210" x2={xCrossRight + 35} y2="245" stroke="#f43f5e" strokeWidth="1" />
-            <text x={xCrossRight + 40} y="250" fill="#f43f5e" fontSize="10.5" fontWeight="bold">
+            <line x1={xCrossRight - 20} y1="210" x2={xCrossRight + 20} y2="210" stroke={VIZ_COLORS[4]} strokeWidth="2" />
+            <line x1={xCrossRight - 20} y1="205" x2={xCrossRight - 20} y2="215" stroke={VIZ_COLORS[4]} strokeWidth="1.5" />
+            <line x1={xCrossRight + 20} y1="205" x2={xCrossRight + 20} y2="215" stroke={VIZ_COLORS[4]} strokeWidth="1.5" />
+            <line x1={xCrossRight} y1="210" x2={xCrossRight + 35} y2="245" stroke={VIZ_COLORS[4]} strokeWidth="1" />
+            <text x={xCrossRight + 40} y="250" fill={VIZ_COLORS[4]} fontSize="11" fontWeight="bold">
               Zniekształcenie czasowe (ΔT)
             </text>
           </g>
@@ -333,7 +325,7 @@ export default function EyeDiagramVisualizer() {
             <span className="font-mono text-[16px] font-bold text-txt">
               {activeParam.name}
             </span>
-            <span className="text-[13px] font-mono px-2 py-0.5 rounded bg-white/5 text-amber border border-amber/30 font-bold">
+            <span className="text-[13px] font-mono px-2 py-0.5 rounded bg-panel text-amber border border-amber/30 font-bold">
               Symbol: {activeParam.symbol}
             </span>
           </div>

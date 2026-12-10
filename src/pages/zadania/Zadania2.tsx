@@ -1,27 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Footer from '../../components/Footer';
+import { Solution, SolutionsProvider, SolutionsToolbar } from '../../components/Solution';
+import { typesetMathJax } from '@/utils/mathjax';
 
 export default function Zadania2() {
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.MathJax) {
-      window.MathJax.typesetPromise();
-    }
+    typesetMathJax(rootRef.current);
   }, []);
 
 
 
   return (
-    <>
+    <SolutionsProvider>
       
-<div className="max-w-[880px] mx-auto px-4 pt-6">
+<div ref={rootRef} className="max-w-[880px] mx-auto px-4 pt-6">
 
 <header className="page-header">
   <h1 className="page-title">Rozdział 4: Technika światłowodowa</h1>
   <p className="page-lede">Część 2 z 3 · Zadania z rozwiązaniami krok po kroku · na podstawie podręcznika A. Szymańskiej</p>
 </header>
 
-<nav className="flex flex-wrap gap-2 my-[18px] mb-[30px]">
+<nav className="toc-chips navdesk:hidden my-[18px] mb-[30px]" aria-label="Spis treści strony">
   <a href="#t1" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">4.6.1 · Liczba modów</a>
   <a href="#t2" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">4.6.2 · Dyspersja międzymodowa</a>
   <a href="#t3" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">4.6.3 · Maksymalna długość łącza</a>
@@ -30,15 +31,18 @@ export default function Zadania2() {
   <a href="#t6" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">4.6.6 · Minimalna czułość odbiornika</a>
 </nav>
 
+<SolutionsToolbar />
+
+
 
 <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t1">
 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
   <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">4.6.1</span>
-  <h2 className="text-[20.5px] font-semibold leading-snug">Liczba modów w światłowodzie o profilu skokowym</h2>
-  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
+  <h2 className="text-[20px] font-semibold leading-snug">Liczba modów w światłowodzie o profilu skokowym</h2>
+  
 </div>
 
-<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz liczbę modów propagujących się w światłowodzie o profilu skokowym, znając następujące parametry: średnica rdzenia \(2a = 50\ \mathrm&#123;\mu m&#125;\), współczynnik załamania rdzenia \(n_1 = 1&#123;,&#125;46\), współczynnik załamania płaszcza \(n_2 = 1&#123;,&#125;44\), długość fali \(\lambda = 1300\ \mathrm&#123;nm&#125;\).</p>
+<p className="mb-4 font-semibold text-txt border-b border-line pb-3"><b>Zadanie:</b> Wyznacz liczbę modów propagujących się w światłowodzie o profilu skokowym, znając następujące parametry: średnica rdzenia \(2a = 50\ \mathrm&#123;\mu m&#125;\), współczynnik załamania rdzenia \(n_1 = 1&#123;,&#125;46\), współczynnik załamania płaszcza \(n_2 = 1&#123;,&#125;44\), długość fali \(\lambda = 1300\ \mathrm&#123;nm&#125;\).</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -46,16 +50,18 @@ export default function Zadania2() {
   <li className="mb-1.5">Współczynniki załamania: \(n_1 = 1&#123;,&#125;46\), \(n_2 = 1&#123;,&#125;44\)</li>
   <li className="mb-1.5">Długość fali: \(\lambda = 1300\ \mathrm&#123;nm&#125; = 1&#123;,&#125;3 \cdot 10^&#123;-6&#125;\ \mathrm&#123;m&#125;\)</li>
 </ul>
+<Solution>
+
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wzory:</h3>
 <p className="mb-[11px]">Częstotliwość znormalizowana (parametr \(V\)):</p>
-<div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+<div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
   <span className="tag">(4.6.1a)</span>
   \[V = \frac&#123;2\pi a&#125;&#123;\lambda&#125; \sqrt&#123;n_1^2 - n_2^2&#125;\]
 </div>
 
 <p className="mb-[11px]">Przybliżona liczba modów \(M\) dla profilu skokowego (gdy \(V \gg 1\)):</p>
-<div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+<div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
   <span className="tag">(4.6.1b)</span>
   \[M \approx \frac&#123;V^2&#125;&#123;2&#125;\]
 </div>
@@ -66,7 +72,7 @@ export default function Zadania2() {
     \[NA = \sqrt&#123;1&#123;,&#125;46^2 - 1&#123;,&#125;44^2&#125; = \sqrt&#123;2&#123;,&#125;1316 - 2&#123;,&#125;0736&#125; = \sqrt&#123;0&#123;,&#125;058&#125; \approx 0&#123;,&#125;2408\]
     
     <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-      <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-1">Pomoc Obliczeniowa</span>
+      <span className="font-mono text-[14px] font-bold block mb-1">Pomoc obliczeniowa</span>
       <p className="mb-2 text-base font-semibold">Szacowanie pierwiastka \(\sqrt&#123;0&#123;,&#125;058&#125;\) bez kalkulatora:</p>
       <ul className="mb-1 ml-5 list-disc text-base">
         <li className="mb-1.5"><b>Zamiana na postać łatwiejszą do pierwiastkowania:</b>
@@ -92,7 +98,7 @@ export default function Zadania2() {
     \[V = \frac&#123;2\pi \cdot 25 \cdot 10^&#123;-6&#125;&#125;&#123;1&#123;,&#125;3 \cdot 10^&#123;-6&#125;&#125; \cdot 0&#123;,&#125;2408 \approx 38&#123;,&#125;46 \cdot 0&#123;,&#125;2408 \approx 9&#123;,&#125;26\pi \approx 29&#123;,&#125;09\]
     
     <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-      <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-1">Pomoc Obliczeniowa</span>
+      <span className="font-mono text-[14px] font-bold block mb-1">Pomoc obliczeniowa</span>
       <p className="mb-2 text-base font-semibold">Szacowanie dzielenia i mnożenia dla parametru \(V\):</p>
       <ul className="mb-1 ml-5 list-disc text-base">
         <li className="mb-1.5"><b>Uproszczenie ułamka z potęgami:</b>
@@ -121,20 +127,21 @@ export default function Zadania2() {
 </ol>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">Odpowiedź</span>
   <p className="mb-[11px]">Liczba modów propagujących się w tym światłowodzie wynosi <b>ok. 423</b>.</p>
 </div>
+</Solution>
 </section>
 
 
 <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t2">
 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
   <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">4.6.2</span>
-  <h2 className="text-[20.5px] font-semibold leading-snug">Szerokość impulsu po propagacji na L = 10 km</h2>
-  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
+  <h2 className="text-[20px] font-semibold leading-snug">Szerokość impulsu po propagacji na L = 10 km</h2>
+  
 </div>
 
-<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz szerokość impulsu po propagacji na odległość \(L = 10\ \mathrm&#123;km&#125;\) (poszerzenie impulsu na skutek dyspersji międzymodowej), znając współczynnik załamania rdzenia i płaszcza światłowodu \(n_1 = 1&#123;,&#125;46\), \(n_2 = 1&#123;,&#125;44\).</p>
+<p className="mb-4 font-semibold text-txt border-b border-line pb-3"><b>Zadanie:</b> Wyznacz szerokość impulsu po propagacji na odległość \(L = 10\ \mathrm&#123;km&#125;\) (poszerzenie impulsu na skutek dyspersji międzymodowej), znając współczynnik załamania rdzenia i płaszcza światłowodu \(n_1 = 1&#123;,&#125;46\), \(n_2 = 1&#123;,&#125;44\).</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -142,13 +149,15 @@ export default function Zadania2() {
   <li className="mb-1.5">Współczynniki załamania: \(n_1 = 1&#123;,&#125;46\), \(n_2 = 1&#123;,&#125;44\)</li>
   <li className="mb-1.5">Prędkość światła w próżni: \(c \approx 3 \cdot 10^8\ \mathrm&#123;m/s&#125;\)</li>
 </ul>
+<Solution>
+
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wzory i definicje:</h3>
 <p className="mb-[11px]">Prędkość światła w rdzeniu światłowodu (\(c_1\)):</p>
 \[c_1 = \frac&#123;c&#125;&#123;n_1&#125; \approx \frac&#123;3 \cdot 10^8&#125;&#123;1&#123;,&#125;46&#125; \approx 2&#123;,&#125;055 \cdot 10^8\ \mathrm&#123;m/s&#125;\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-1">Pomoc Obliczeniowa</span>
+  <span className="font-mono text-[14px] font-bold block mb-1">Pomoc obliczeniowa</span>
   <p className="mb-2 text-base font-semibold">Szacowanie prędkości światła w rdzeniu \(c_1\):</p>
   <ul className="mb-1 ml-5 list-disc text-base">
     <li className="mb-1.5">
@@ -164,7 +173,7 @@ export default function Zadania2() {
 \[\Delta = \frac&#123;n_1 - n_2&#125;&#123;n_1&#125; = \frac&#123;1&#123;,&#125;46 - 1&#123;,&#125;44&#125;&#123;1&#123;,&#125;46&#125; \approx 0&#123;,&#125;0137\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-1">Pomoc Obliczeniowa</span>
+  <span className="font-mono text-[14px] font-bold block mb-1">Pomoc obliczeniowa</span>
   <p className="mb-2 text-base font-semibold">Szacowanie względnej różnicy współczynników załamania \(\Delta\):</p>
   <ul className="mb-1 ml-5 list-disc text-base">
     <li className="mb-1.5">
@@ -184,19 +193,19 @@ export default function Zadania2() {
 </div>
 
 <h4>1) Profil skokowy:</h4>
-<div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+<div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
   <span className="tag">(4.6.2a)</span>
   \[\sigma_\tau \approx \frac&#123;L&#125;&#123;c_1&#125;\Delta = \frac&#123;L (n_1 - n_2)&#125;&#123;c&#125;\]
 </div>
 
 <h4>2) Profil gradientowy:</h4>
-<div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+<div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
   <span className="tag">(4.6.2b)</span>
   \[\sigma_\tau \approx \frac&#123;L&#125;&#123;2c_1&#125;\Delta^2 = \frac&#123;L (n_1 - n_2)^2&#125;&#123;2c \cdot n_1&#125;\]
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-1">Pomoc Obliczeniowa</span>
+  <span className="font-mono text-[14px] font-bold block mb-1">Pomoc obliczeniowa</span>
   <p className="mb-2 text-base font-semibold">Sprytne upraszczanie wzorów (klucz do sukcesu):</p>
   <p className="text-base mb-2">Nie podstawiaj zaokrąglonych wartości pośrednich (\(c_1\) i \(\Delta\)) do wzoru. Rozpisz wzór końcowy symbolicznie przed podstawieniem liczb:</p>
   <ul className="mb-1 ml-5 list-disc text-base">
@@ -225,7 +234,7 @@ export default function Zadania2() {
 \[\sigma_\tau \approx \frac&#123;L&#125;&#123;2c_1&#125;\Delta^2 \approx \frac&#123;10\ 000&#125;&#123;2 \cdot 2&#123;,&#125;055 \cdot 10^8&#125; \cdot (0&#123;,&#125;0137)^2 \approx 2&#123;,&#125;433 \cdot 10^&#123;-5&#125; \cdot 0&#123;,&#125;0001877 \approx 4&#123;,&#125;57 \cdot 10^&#123;-9&#125;\ \mathrm&#123;s&#125; = 4&#123;,&#125;57\ \mathrm&#123;ns&#125;\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">⚠️ Korekta jednostki w notatkach studentów</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">⚠️ Korekta jednostki w notatkach studentów</span>
   <p className="mb-[11px]">W studenckich opracowaniach odręcznych dla profilu skokowego pojawia się błędny zapis: <code>0,6 um (mikrometry) albo 600nm</code>. Jest to podwójny błąd:</p>
   <ol>
     <li className="mb-1.5">Dyspersja międzymodowa opisuje <b>poszerzenie czasowe</b> impulsu, więc jej wynik musi być wyrażony w jednostkach czasu: <b>sekundach [s]</b>, a nie długości [m]. Odręczny zapis "nm/um" powstał przez mylne rozwinięcie skrótu "ns" (nanosekundy) jako "nm" (nanometry).</li>
@@ -234,24 +243,27 @@ export default function Zadania2() {
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">Odpowiedź</span>
   <ul className="mb-3 ml-5 list-disc">
     <li className="mb-1.5">Dla światłowodu wielomodowego o <b>profilu skokowym</b> poszerzenie impulsu wynosi <b>ok. 667 ns</b> </li>
     <li className="mb-1.5">Dla światłowodu wielomodowego o <b>profilu gradientowym</b> poszerzenie wynosi <b>ok. 4,57 ns</b> .</li>
     <li className="mb-1.5">W przypadku światłowodu <b>jednomodowego</b> dyspersja międzymodowa nie występuje (\(\sigma_\tau = 0\)).</li>
   </ul>
 </div>
+</Solution>
 </section>
 
 
 <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t3">
 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
   <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">4.6.3</span>
-  <h2 className="text-[20.5px] font-semibold leading-snug">Maksymalna długość łącza optycznego (budżet mocy)</h2>
-  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
+  <h2 className="text-[20px] font-semibold leading-snug">Maksymalna długość łącza optycznego (budżet mocy)</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="font-mono font-bold text-red border border-red/40 bg-red/10 rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">DC</span></span>
 </div>
 
-<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz maksymalną długość łącza optycznego znając moc nadajnika \(P_S\), czułość odbiornika \(P_R\) i współczynnik tłumienia włókna \(\alpha\). Pomiń straty na połączeniach.</p>
+<p className="mb-4 font-semibold text-txt border-b border-line pb-3"><b>Zadanie:</b> Wyznacz maksymalną długość łącza optycznego znając moc nadajnika \(P_S\), czułość odbiornika \(P_R\) i współczynnik tłumienia włókna \(\alpha\). Pomiń straty na połączeniach.</p>
+<Solution>
+
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wyprowadzenie wzoru:</h3>
 <p className="mb-[11px]">Moc na wejściu odbiornika \(P_&#123;\mathrm&#123;odb&#125;&#125;\) po propagacji na odległość \(L\) we włóknie o tłumienności jednostkowej \(\alpha\ \mathrm&#123;[dB/km]&#125;\) przy mocy nadajnika \(P_&#123;\mathrm&#123;nad&#125;&#125;\) wyraża się w skali logarytmicznej jako:</p>
@@ -265,27 +277,30 @@ export default function Zadania2() {
 \[\alpha \cdot L \le P_S - P_R \implies L \le \frac&#123;P_S - P_R&#125;&#123;\alpha&#125;\]
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Odpowiedź</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">Odpowiedź</span>
   <p className="mb-[11px]">Maksymalna długość łącza optycznego wynosi:</p>
-  <div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+  <div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
     \[L_&#123;\mathrm&#123;max&#125;&#125; = \frac&#123;P_S - P_R&#125;&#123;\alpha&#125;\ [\mathrm&#123;km&#125;]\]
   </div>
   <p className="mb-[11px]">Gdzie \(P_S\) to moc nadajnika [dBm], \(P_R\) to czułość odbiornika [dBm], a \(\alpha\) to tłumienność włókna [dB/km].</p>
 </div>
+</Solution>
 </section>
 
 
 <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t4">
 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
   <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">4.6.4</span>
-  <h2 className="text-[20.5px] font-semibold leading-snug">Profil skokowy vs gradientowy: szerokość impulsu i liczba modów</h2>
-  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span> <span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap" style={{ "background": "var(--red)" }}>DC</span></span>
+  <h2 className="text-[20px] font-semibold leading-snug">Profil skokowy vs gradientowy: szerokość impulsu i liczba modów</h2>
+  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="font-mono font-bold text-red border border-red/40 bg-red/10 rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">DC</span></span>
 </div>
 
-<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Jak zmieni się szerokość impulsów i ilość modów propagujących się w światłowodzie: a) jednomodowym, b) wielomodowym, jeżeli zmieni się profil współczynnika załamania ze skokowego na gradientowy? Czy wartości te ulegną zmianie, jeżeli użyjemy nadajnika: a) o innej długości fali, b) o innej mocy? Uzasadnij odpowiedź.</p>
+<p className="mb-4 font-semibold text-txt border-b border-line pb-3"><b>Zadanie:</b> Jak zmieni się szerokość impulsów i ilość modów propagujących się w światłowodzie: a) jednomodowym, b) wielomodowym, jeżeli zmieni się profil współczynnika załamania ze skokowego na gradientowy? Czy wartości te ulegną zmianie, jeżeli użyjemy nadajnika: a) o innej długości fali, b) o innej mocy? Uzasadnij odpowiedź.</p>
+<Solution>
+
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-blue/10 border-[#34465f]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Analiza dla poszczególnych rodzajów światłowodów</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">Analiza dla poszczególnych rodzajów światłowodów</span>
   <h4>1. Światłowód jednomodowy (SMF)</h4>
   <ul className="mb-3 ml-5 list-disc">
     <li className="mb-1.5"><b>Szerokość impulsu:</b> <b>Nie zmieni się</b>. W światłowodzie jednomodowym nie występuje dyspersja międzymodowa (propaguje się tylko jeden mod podstawowy \(HE_&#123;11&#125;\)). Zmiana profilu rdzenia nie wpływa na ten mechanizm.</li>
@@ -305,7 +320,7 @@ export default function Zadania2() {
 </div>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wpływ parametrów nadajnika:</h3>
-<table className="w-full border-collapse my-3 text-[16px]">
+<div className="table-scroll my-3"><table className="w-full border-collapse text-[16px]">
   <tbody><tr>
     <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[13px] text-amber-soft bg-ink2 tracking-wider">Zmienna czynnika zewnętrznego</th>
     <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[13px] text-amber-soft bg-ink2 tracking-wider">Wpływ na szerokość impulsu \(\sigma_\tau\) (dysp. międzymodowa)</th>
@@ -321,27 +336,30 @@ export default function Zadania2() {
     <td className="border border-line px-2.5 py-1.5 text-left"><b>Brak wpływu.</b> Długość fali nie wpływa bezpośrednio na dyspersję międzymodową (nie występuje we wzorze na \(\sigma_\tau\)). *Uwaga: Wpłynie to na dyspersję chromatyczną, ale nie międzymodową.*</td>
     <td className="border border-line px-2.5 py-1.5 text-left"><b>Wpłynie znacząco.</b> Liczba modów zależy od parametru \(V\), w którym \(\lambda\) jest w mianowniku (\(V \propto 1/\lambda\)). Z tego wynika, że \(M \propto 1/\lambda^2\) — <b>wraz ze wzrostem długości fali liczba modów maleje kwadratowo</b>.</td>
   </tr>
-</tbody></table>
+</tbody></table></div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">⚠️ Pułapka Egzaminacyjna (DC)</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">⚠️ Pułapka Egzaminacyjna (DC)</span>
   <p className="mb-[11px]">Trzeba wyraźnie napisać, że pojęcia profilu skokowego i gradientowego <b>dotyczą wyłącznie światłowodów wielomodowych</b>. W jednomodowym zmiana profilu nie zmienia szerokości impulsu (w kontekście dyspersji międzymodowej) ani liczby modów (zawsze wynosi 1).</p>
 </div>
+</Solution>
 </section>
 
 
 <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t5">
 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
   <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">4.6.5</span>
-  <h2 className="text-[20.5px] font-semibold leading-snug">Minimalna moc lasera dla L = 150 km (III okno)</h2>
-  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
+  <h2 className="text-[20px] font-semibold leading-snug">Minimalna moc lasera dla L = 150 km (III okno)</h2>
+  
 </div>
 
-<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Wyznacz minimalną moc lasera, która pozwoli na przesłanie sygnału na odległość \(150\ \mathrm&#123;km&#125;\). Obliczenia wykonaj dla łącza telekomunikacyjnego pracującego w trzecim oknie telekomunikacyjnym (\(\alpha_&#123;SMF&#125; = 0&#123;,&#125;2\ \mathrm&#123;dB/km&#125;\), \(D_&#123;SMF&#125; = 16\ \mathrm&#123;ps/(nm \cdot km)&#125;\)). Do kompensacji dyspersji użyj:
+<p className="mb-4 font-semibold text-txt border-b border-line pb-3"><b>Zadanie:</b> Wyznacz minimalną moc lasera, która pozwoli na przesłanie sygnału na odległość \(150\ \mathrm&#123;km&#125;\). Obliczenia wykonaj dla łącza telekomunikacyjnego pracującego w trzecim oknie telekomunikacyjnym (\(\alpha_&#123;SMF&#125; = 0&#123;,&#125;2\ \mathrm&#123;dB/km&#125;\), \(D_&#123;SMF&#125; = 16\ \mathrm&#123;ps/(nm \cdot km)&#125;\)). Do kompensacji dyspersji użyj:
   <br/>1) światłowodowej siatki Bragga (tłumienie siatki wraz z cyrkulatorem wynosi \(A_&#123;\mathrm&#123;Bragg&#125;&#125; = 1\ \mathrm&#123;dB&#125;\))
   <br/>2) światłowodu DCF (\(D_&#123;DCF&#125; = -38\ \mathrm&#123;ps/(nm \cdot km)&#125;\), \(\alpha_&#123;DCF&#125; = 0&#123;,&#125;235\ \mathrm&#123;dB/km&#125;\))
   <br/>Do obliczeń przyjmij: straty na złączach \(A_c = 0&#123;,&#125;5\ \mathrm&#123;dB&#125;\), straty na spawach \(A_s = 0&#123;,&#125;1\ \mathrm&#123;dB&#125;\), odległość między spawami wynosi \(10\ \mathrm&#123;km&#125;\). Przyjmij czułość odbiornika \(P_R \approx -30\ \mathrm&#123;dBm&#125;\) oraz margines bezpieczeństwa \(P_m = 3\ \mathrm&#123;dB&#125;\).
 </p>
+<Solution>
+
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wspólne parametry łącza:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -388,23 +406,24 @@ export default function Zadania2() {
 <p className="mb-[11px]">Przeliczenie na miliwaty (bez kalkulatora): \(+19&#123;,&#125;84\ \mathrm&#123;dBm&#125; \approx +20\ \mathrm&#123;dBm&#125; = \mathbf&#123;100\ \mathrm&#123;mW&#125;&#125;\) (dokładnie \(10^&#123;1&#123;,&#125;984&#125; \approx 96&#123;,&#125;4\ \mathrm&#123;mW&#125;\)).</p>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Porównanie Wariantów</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">Porównanie Wariantów</span>
   <ul className="mb-3 ml-5 list-disc">
     <li className="mb-1.5"><b>Wariant z siatką Bragga:</b> Wymaga mocy lasera min. <b>+6 dBm (ok. 4 mW)</b>. Jest to bardzo ekonomiczny wariant pod względem budżetu mocy.</li>
     <li className="mb-1.5"><b>Wariant z włóknem DCF:</b> Wymaga mocy lasera aż <b>+19,84 dBm (ok. 96,4 mW)</b> ze względu na tłumienie ponad 63 km kompensatora. Taka moc zbliża się do progu zjawisk nieliniowych (np. FWM), co w praktyce wymagałoby zastosowania wzmacniaczy optycznych (np. EDFA) w środku linii zamiast zwiększania mocy samego lasera nadawczego.</li>
   </ul>
 </div>
+</Solution>
 </section>
 
 
 <section className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-[26px]" id="t6">
 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line pb-3 mb-4">
   <span className="font-mono font-bold text-muted text-[17px] whitespace-nowrap">4.6.6</span>
-  <h2 className="text-[20.5px] font-semibold leading-snug">Minimalna czułość odbiornika dla zadanej liczby fotonów na bit</h2>
-  <span className="font-mono text-[13px] text-muted ml-auto whitespace-nowrap"><span className="t1 font-mono font-bold text-ink bg-amber rounded-md px-[7px] py-px text-[14px] whitespace-nowrap">P1</span></span>
+  <h2 className="text-[20px] font-semibold leading-snug">Minimalna czułość odbiornika dla zadanej liczby fotonów na bit</h2>
+  
 </div>
 
-<p className="mb-4 font-semibold text-txt border-y border-line py-3"><b>Zadanie:</b> Oblicz jaka musi być minimalna czułość odbiornika, aby sygnał został prawidłowo odczytany. Załóż, że liczba fotonów przypadających na jeden bit wynosi: a) 10, b) 100, c) 1000. Przepływność łącza wynosi \(B_0 = 10\ \mathrm&#123;Gb/s&#125;\) (rozważ również wersję dla \(B_0 = 1\ \mathrm&#123;Gb/s&#125;\)). Obliczenia wykonaj dla częstotliwości fali \(f = 193&#123;,&#125;4\ \mathrm&#123;THz&#125;\) (trzecie okno).</p>
+<p className="mb-4 font-semibold text-txt border-b border-line pb-3"><b>Zadanie:</b> Oblicz jaka musi być minimalna czułość odbiornika, aby sygnał został prawidłowo odczytany. Załóż, że liczba fotonów przypadających na jeden bit wynosi: a) 10, b) 100, c) 1000. Przepływność łącza wynosi \(B_0 = 10\ \mathrm&#123;Gb/s&#125;\) (rozważ również wersję dla \(B_0 = 1\ \mathrm&#123;Gb/s&#125;\)). Obliczenia wykonaj dla częstotliwości fali \(f = 193&#123;,&#125;4\ \mathrm&#123;THz&#125;\) (trzecie okno).</p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Dane:</h3>
 <ul className="mb-3 ml-5 list-disc">
@@ -414,22 +433,24 @@ export default function Zadania2() {
     \[E_&#123;\mathrm&#123;fot&#125;&#125; = h \cdot f = 6&#123;,&#125;626 \cdot 10^&#123;-34&#125; \cdot 1&#123;,&#125;934 \cdot 10^&#123;14&#125; \approx 1&#123;,&#125;2815 \cdot 10^&#123;-19&#125;\ \mathrm&#123;J&#125;\]
   </li>
 </ul>
+<Solution>
+
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Wzory:</h3>
 <p className="mb-[11px]">Średnia moc docierająca do odbiornika \(P_&#123;\mathrm&#123;odb&#125;&#125;\) (w watach) dla przepływności \(B_0\) przy średniej liczbie fotonów na bit \(n_0\):</p>
-<div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+<div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
   <span className="tag">(4.6.6a)</span>
   \[P_&#123;\mathrm&#123;odb&#125;&#125; = n_0 \cdot h \cdot f \cdot B_0\ \mathrm&#123;[W]&#125;\]
 </div>
 
 <p className="mb-[11px]">Przeliczenie mocy na jednostki logarytmiczne [dBm]:</p>
-<div className="bg-ink2 border border-line border-l-[3px] border-l-amber rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
+<div className="bg-ink2 border border-amber/30 rounded-lg px-4 py-2.5 my-3 overflow-x-auto">
   <span className="tag">(4.6.6b)</span>
   \[P_R\ \mathrm&#123;[dBm]&#125; = 10 \cdot \log_&#123;10&#125; \left( \frac&#123;P_&#123;\mathrm&#123;odb&#125;&#125;&#125;&#123;10^&#123;-3&#125;&#125; \right)\]
 </div>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-1">Pomoc Obliczeniowa bez kalkulatora (Reguła potęg 10)</span>
+  <span className="font-mono text-[14px] font-bold block mb-1">Pomoc obliczeniowa bez kalkulatora (Reguła potęg 10)</span>
   <p className="mb-2 text-base font-semibold">Jak wyznaczyć czułość odbiornika w [dBm] w pamięci na egzaminie:</p>
   <ul className="mb-1 ml-5 list-disc text-base">
     <li className="mb-1.5"><b>Energia fotonu w przybliżeniu:</b>
@@ -484,9 +505,9 @@ export default function Zadania2() {
 </ol>
 
 <div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-green-dim/10 border-green-dim">
-  <span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Podsumowanie Czułości w decybelach</span>
+  <span className="font-mono text-[14px] font-bold block mb-2">Podsumowanie Czułości w decybelach</span>
   <p className="mb-[11px]">Zestawienie minimalnej czułości odbiornika:</p>
-  <table className="w-full border-collapse my-3 text-[16px]">
+  <div className="table-scroll my-3"><table className="w-full border-collapse text-[16px]">
     <tbody><tr>
       <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[13px] text-amber-soft bg-ink2 tracking-wider">Liczba fotonów na bit (\(n_0\))</th>
       <th className="border border-line px-2.5 py-1.5 text-left font-mono text-[13px] text-amber-soft bg-ink2 tracking-wider">Dla \(B_0 = 10\ \mathrm&#123;Gb/s&#125;\) (Treść zadania)</th>
@@ -507,9 +528,10 @@ export default function Zadania2() {
       <td className="border border-line px-2.5 py-1.5 text-left"><b>-30 dBm</b> (-28,9 dBm)</td>
       <td className="border border-line px-2.5 py-1.5 text-left">-40 dBm (-38,9 dBm)</td>
     </tr>
-  </tbody></table>
+  </tbody></table></div>
   <p className="mb-[11px]">Wniosek: <b>Wyższa szybkość transmisji (przepływność) wymaga czulszych odbiorników</b> (czyli o wyższej dopuszczalnej mocy, czyli mniej ujemnej w dBm), aby zachować tę samą liczbę fotonów na bit i uniknąć błędów.</p>
 </div>
+</Solution>
 </section>
 
 <Footer>FPTiTI · Zadania obliczeniowe cz. 2 · powtórka przed egzaminem · powodzenia! 💪</Footer>
@@ -518,6 +540,6 @@ export default function Zadania2() {
 
 
 
-    </>
+    </SolutionsProvider>
   );
 }

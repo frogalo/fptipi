@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Latex } from '@/components/Latex';
 import type { QuizQuestion } from '@/data/quizQuestions';
 import { ProgressBar, Tier1Badge } from './Badges';
+import { New2027Tag } from '@/components/New2027';
 
 interface FlashcardsProps {
   questions: QuizQuestion[];
@@ -83,7 +84,12 @@ export default function Flashcards({ questions, onMastered, onReview }: Flashcar
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Pola, listy i zakładki obsługują klawisze same; na przyciskach i linkach spacja
+      // ma je aktywować, więc przejmujemy tylko strzałki.
+      const t = e.target instanceof Element ? e.target : null;
+      if (t && t.closest('input, textarea, select, [role="tab"], [role="tablist"], [contenteditable="true"]')) return;
+      if (e.code === 'Space' && t && t.closest('button, a')) return;
       if (e.code === 'Space') setFlipped((f) => !f);
       else if (e.code === 'ArrowRight') go(1);
       else if (e.code === 'ArrowLeft') go(-1);
@@ -122,19 +128,23 @@ export default function Flashcards({ questions, onMastered, onReview }: Flashcar
         className="relative w-full min-h-72 md:min-h-80 cursor-pointer select-none perspective-1000"
         onClick={() => setFlipped((f) => !f)}
       >
+        <p className="sr-only" aria-live="polite">
+          {flipped ? 'Pokazano odpowiedź.' : `Karta ${index + 1} z ${count}: pytanie.`}
+        </p>
         <div
-          className={`w-full h-full min-h-72 md:min-h-80 transition-transform duration-500 transform-style-3d relative grid grid-cols-1 grid-rows-1 rounded-2xl ${
+          className={`w-full h-full min-h-72 md:min-h-80 transition-transform duration-500 motion-reduce:transition-none transform-style-3d relative grid grid-cols-1 grid-rows-1 rounded-2xl ${
             flipped ? 'rotate-y-180' : ''
           }`}
         >
           {/* PRZÓD */}
-          <div className={`${face} border border-line ${flipped ? hidden : visible}`} aria-hidden={flipped}>
+          <div className={`${face} border border-line ${flipped ? hidden : visible}`} inert={flipped}>
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span className="font-mono text-[13px] bg-amber/20 text-amber border border-amber/30 px-2 py-0.5 rounded uppercase font-bold tracking-wider">
+                <span className="font-mono text-[13px] bg-amber/10 text-amber border border-amber/30 px-2 py-0.5 rounded font-bold">
                   {card.categoryLabel}
                 </span>
                 {card.tier === 'tier1' && <Tier1Badge />}
+                {card.isNew2027 && <New2027Tag />}
               </div>
               <Latex
                 content={card.flashcardFront}
@@ -143,16 +153,15 @@ export default function Flashcards({ questions, onMastered, onReview }: Flashcar
               />
               <FlashcardHints key={card.id} card={card} />
             </div>
-            <div className="mt-8 pt-4 border-t border-line/60 flex items-center justify-between text-muted text-sm font-mono">
+            <div className="mt-8 pt-4 border-t border-line/60 text-muted text-sm font-mono">
               <span className="text-amber-soft">Kliknij kartę lub wciśnij spację, aby odsłonić odpowiedź</span>
-              <span>Obróć kartę ↻</span>
             </div>
           </div>
 
           {/* TYŁ */}
           <div
             className={`${face} border border-amber/40 shadow-amber/10 rotate-y-180 ${flipped ? visible : hidden}`}
-            aria-hidden={!flipped}
+            inert={!flipped}
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-line/50">
@@ -181,17 +190,17 @@ export default function Flashcards({ questions, onMastered, onReview }: Flashcar
               className="mt-6 pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-3"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="text-[14px] font-mono text-muted">Jak oceniasz swoją znajomość?</div>
+              <div className="text-[15px] font-mono text-muted">Jak oceniasz swoją znajomość?</div>
               <div className="flex gap-2 w-full sm:w-auto">
                 <button
                   onClick={() => rate(onReview)}
-                  className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-red/15 hover:bg-red/25 text-red border border-red/30 font-mono text-sm font-bold transition-all flex items-center justify-center cursor-pointer"
+                  className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-red/10 hover:bg-red/20 text-red border border-red/40 font-mono text-sm font-bold transition-all flex items-center justify-center cursor-pointer"
                 >
                   Jeszcze powtórzę
                 </button>
                 <button
                   onClick={() => rate(onMastered)}
-                  className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-green/15 hover:bg-green/25 text-green border border-green/30 font-mono text-sm font-bold transition-all flex items-center justify-center cursor-pointer"
+                  className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-green/10 hover:bg-green/20 text-green border border-green/40 font-mono text-sm font-bold transition-all flex items-center justify-center cursor-pointer"
                 >
                   Opanowane
                 </button>
@@ -201,24 +210,26 @@ export default function Flashcards({ questions, onMastered, onReview }: Flashcar
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3 pt-2">
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3 pt-2">
         <button
           onClick={() => go(-1)}
-          className="px-4 py-2.5 rounded-xl border border-line bg-panel hover:bg-ink2 text-txt font-mono text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer"
+          aria-label="Poprzednia fiszka"
+          className="min-h-11 min-w-11 px-3 sm:px-4 py-2.5 rounded-xl border border-line bg-panel hover:bg-ink2 text-txt font-mono text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>←</span> Poprzednia
+          <span aria-hidden="true">←</span> <span className="hidden sm:inline">Poprzednia</span>
         </button>
         <button
           onClick={() => setFlipped((f) => !f)}
-          className="px-5 py-2.5 rounded-xl border border-line bg-panel2 hover:border-amber/60 text-amber font-mono text-sm font-bold transition-all flex items-center justify-center cursor-pointer"
+          className="justify-self-center min-h-11 px-5 py-2.5 rounded-xl border border-line bg-panel2 hover:border-amber/60 text-amber font-mono text-sm font-bold transition-colors flex items-center justify-center cursor-pointer"
         >
           {flipped ? 'Pokaż pytanie' : 'Obróć i sprawdź'}
         </button>
         <button
           onClick={() => go(1)}
-          className="px-4 py-2.5 rounded-xl border border-line bg-panel hover:bg-ink2 text-txt font-mono text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer"
+          aria-label="Następna fiszka"
+          className="min-h-11 min-w-11 px-3 sm:px-4 py-2.5 rounded-xl border border-line bg-panel hover:bg-ink2 text-txt font-mono text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          Następna <span>→</span>
+          <span className="hidden sm:inline">Następna</span> <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>

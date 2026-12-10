@@ -22,7 +22,17 @@ function getInitialTheme(): Theme {
   } catch (e) {
     // ignore localStorage errors
   }
-  return 'dark';
+  // Brak zapisanego wyboru → motyw systemowy
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+function hasSavedTheme(): boolean {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === 'light' || saved === 'dark';
+  } catch {
+    return false;
+  }
 }
 
 function applyThemeToDocument(theme: Theme) {
@@ -44,18 +54,37 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     applyThemeToDocument(theme);
+  }, [theme]);
+
+  // Dopóki użytkownik nie wybrał motywu ręcznie, podążamy za ustawieniem systemu
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: light)');
+    if (!mq) return;
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!hasSavedTheme()) setThemeState(e.matches ? 'light' : 'dark');
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const persist = (next: Theme) => {
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch (e) {
       // ignore
     }
-  }, [theme]);
+  };
 
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setThemeState((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      persist(next);
+      return next;
+    });
   };
 
   const setTheme = (next: Theme) => {
+    persist(next);
     setThemeState(next);
   };
 

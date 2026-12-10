@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { Radio } from 'react-next-loader';
 import { useSearchParams } from 'react-router-dom';
 import Footer from '../components/Footer';
@@ -49,7 +49,8 @@ export default function Egzaminy() {
   const termParam = searchParams.get('term');
   const groupParam = searchParams.get('group');
 
-  const [mathJaxLoading, setMathJaxLoading] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [mathJaxLoading, setMathJaxLoading] = useState(false);
   const [groupData, setGroupData] = useState<any>(null);
   const [loadingData, setLoadingData] = useState(false);
   const [allSolutionsVisible, setAllSolutionsVisible] = useState<boolean>(true);
@@ -62,7 +63,7 @@ export default function Egzaminy() {
     setTaskVisibilityOverrides({});
     if (next) {
       setTimeout(() => {
-        typesetMathJax();
+        typesetMathJax(rootRef.current);
       }, 50);
     }
   };
@@ -157,48 +158,49 @@ export default function Egzaminy() {
 
   useEffect(() => {
     if (loadingData || !groupData) {
-       setMathJaxLoading(false);
-       return;
+      setMathJaxLoading(false);
+      return;
     }
-    setMathJaxLoading(true);
-    let timeoutId: any;
-    const checkMathJax = () => {
-      const w = window as any;
-      if (w.MathJax && w.MathJax.typesetPromise) {
-        w.MathJax.typesetPromise().then(() => {
-          setMathJaxLoading(false);
-          const hash = window.location.hash;
-          if (hash) {
-            const id = hash.replace('#', '');
-            const element = document.getElementById(id);
-            if (element) {
-              setTimeout(() => {
-                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 50);
-            }
-          }
-        }).catch((err: any) => {
-          console.warn('MathJax typesetting error:', err);
-          setMathJaxLoading(false);
-        });
-      } else {
-        timeoutId = setTimeout(checkMathJax, 100);
+    let cancelled = false;
+    typesetMathJax(rootRef.current).then(() => {
+      if (cancelled) return;
+      setMathJaxLoading(false);
+      const hash = window.location.hash;
+      if (hash) {
+        const id = hash.replace('#', '');
+        const element = document.getElementById(id);
+        if (element) {
+          setTimeout(() => {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        }
       }
+    });
+    return () => {
+      cancelled = true;
     };
-    checkMathJax();
-    return () => clearTimeout(timeoutId);
   }, [groupData, loadingData]);
 
   if (mathJaxLoading || loadingData) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-ink z-50">
-        <Radio size="lg" color="var(--color-amber)" speed={0.4} />
+      <div role="status" aria-live="polite" className="fixed inset-0 flex items-center justify-center bg-ink z-50">
+        <Radio
+          size="lg"
+          color="var(--color-amber)"
+          speed={0.4}
+          role="presentation"
+          aria-live="off"
+          aria-busy={false}
+          aria-hidden="true"
+          aria-label="Ładowanie arkusza egzaminacyjnego"
+        />
+        <span className="sr-only">Ładowanie arkusza egzaminacyjnego…</span>
       </div>
     );
   }
 
   return (
-    <div className="max-w-[880px] mx-auto px-4 py-7 pb-20">
+    <div ref={rootRef} className="max-w-[880px] mx-auto px-4 py-7 pb-20">
       <header className="page-header">
         <h1 className="page-title">Archiwum egzaminów</h1>
         <p className="page-lede">Rozwiązania zadań z ubiegłych lat i wskazówki dla studentów.</p>

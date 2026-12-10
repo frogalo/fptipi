@@ -1,17 +1,35 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
+import { New2027Tag } from '../components/New2027';
 
 import { COMPUTATIONAL_TASKS, HUB_LINKS, THEORY_MODULES, examsByYear, sortedYears } from './home/data';
+import { loadProgress } from '../features/nauka/progress';
+
+const MODULES_KEY = 'home_expanded_modules';
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export default function Home() {
-  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({
-    cz1: true,
-    cz2: true,
-    cz3: true,
-    cz4: true,
-    cz5: true,
+  // Domyślnie zwinięte (krótsza strona na telefonie); wybór użytkownika zapamiętujemy
+  const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(MODULES_KEY) || '{}') as Record<string, boolean>;
+    } catch {
+      return {};
+    }
   });
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(MODULES_KEY, JSON.stringify(expandedModules));
+    } catch {
+      /* brak dostępu do storage – stan tylko w pamięci */
+    }
+  }, [expandedModules]);
+
+  const [learning] = useState(loadProgress);
+  const hasProgress = learning.masteredIds.length + learning.reviewIds.length > 0;
 
   const toggleModule = (moduleId: string) => {
     setExpandedModules(prev => ({
@@ -37,7 +55,7 @@ export default function Home() {
 
     const el = document.getElementById(elementId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     }
 
     if (highlightTimeoutRef.current) {
@@ -66,31 +84,36 @@ export default function Home() {
 
       {/* 1. NAGŁÓWEK — krótki, treść zaczyna się zaraz pod nim */}
       <header className="page-header">
-        <h1 className="page-title">Materiały do egzaminu</h1>
-        <p className="page-lede">
-          Fizyczne Podstawy Technologii i&nbsp;Teleinformatyki. Opracowanie według podręcznika A.&nbsp;Szymańskiej: 28&nbsp;pytań teoretycznych, zadania obliczeniowe
-          i&nbsp;arkusze z&nbsp;lat 2017–2026 z&nbsp;rozwiązaniami.
-        </p>
-        <nav aria-label="Na tej stronie" className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 font-mono text-[15px]">
-          <span className="text-muted">Na tej stronie:</span>
-          <a href="#baza-egzaminow" onClick={handleNavClick('archiwum', 'baza-egzaminow')} className="text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Arkusze</a>
-          <a href="#teoria" onClick={handleNavClick('teoria', 'teoria')} className="text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Pytania teoretyczne</a>
-          <a href="#zadania" onClick={handleNavClick('zadania', 'zadania')} className="text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Zadania obliczeniowe</a>
+        <h1 className="page-title">FPTiTI — materiały do egzaminu</h1>
+        <nav aria-label="Na tej stronie" className="flex flex-nowrap sm:flex-wrap items-center gap-x-5 mt-4 font-mono text-[15px] overflow-x-auto [scrollbar-width:none] -mx-4 px-4 sm:mx-0 sm:px-0 whitespace-nowrap">
+          <span className="text-muted py-2.5">Na tej stronie:</span>
+          <a href="#baza-egzaminow" onClick={handleNavClick('archiwum', 'baza-egzaminow')} className="py-2.5 text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Arkusze</a>
+          <a href="#teoria" onClick={handleNavClick('teoria', 'teoria')} className="py-2.5 text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Pytania teoretyczne</a>
+          <a href="#zadania" onClick={handleNavClick('zadania', 'zadania')} className="py-2.5 text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Zadania obliczeniowe</a>
         </nav>
       </header>
 
       {/* 2. WEJŚCIA — jedno główne (fiszki), reszta jako ciche odnośniki */}
-      <section aria-label="Przygotowanie do egzaminu" className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-6 md:gap-10 mb-14 items-start">
+      <section aria-labelledby="start-heading" className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-6 md:gap-10 mb-14 items-start">
+        <h2 id="start-heading" className="sr-only">Przygotowanie do egzaminu</h2>
         {HUB_LINKS.filter((card) => card.primary).map((card) => (
           <Link
             key={card.to}
             to={card.to}
-            className="group rounded-2xl p-6 sm:p-7 flex flex-col gap-2.5 bg-panel border border-amber/50 hover:border-amber transition-colors duration-200 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
+            className="group rounded-2xl p-6 sm:p-7 flex flex-col gap-2.5 bg-panel border border-line hover:border-amber/60 transition-colors duration-200 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
           >
-            <h2 className="text-[24px] sm:text-[26px] font-semibold leading-snug text-txt m-0">{card.title}</h2>
+            <h3 className="text-[22px] font-semibold leading-snug text-txt m-0">{card.title}</h3>
             <p className="text-[18px] leading-relaxed text-muted m-0">{card.desc}</p>
-            <span className="mt-3 font-mono text-[16px] font-bold inline-flex items-center gap-1.5 self-start bg-amber text-ink rounded-lg px-4 py-2.5">
-              {card.action}
+            {hasProgress && (
+              <p className="num font-mono text-[15px] text-txt m-0">
+                Twój postęp: <span className="text-green font-bold">{learning.masteredIds.length}</span> opanowanych
+                {learning.reviewIds.length > 0 && (
+                  <> · <span className="text-red font-bold">{learning.reviewIds.length}</span> do powtórki</>
+                )}
+              </p>
+            )}
+            <span className="mt-3 font-mono text-[16px] font-bold inline-flex items-center gap-1.5 self-start text-amber border border-amber/40 group-hover:border-amber rounded-lg px-4 py-2 transition-colors">
+              {hasProgress ? 'Kontynuuj powtórkę' : card.action}
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
             </span>
           </Link>
@@ -106,9 +129,9 @@ export default function Home() {
                   card.anchor && highlightedSection === card.anchor ? highlightRing : ''
                 }`}
               >
-                <h2 className="text-[19px] font-semibold leading-snug text-txt m-0 group-hover:text-amber transition-colors">
+                <h3 className="text-[18px] font-semibold leading-snug text-txt m-0 group-hover:text-amber transition-colors">
                   {card.title} <span aria-hidden="true" className="font-mono text-[17px] text-muted group-hover:text-amber">&rarr;</span>
-                </h2>
+                </h3>
                 <p className="text-[18px] leading-relaxed text-muted m-0">{card.desc}</p>
               </Link>
             </li>
@@ -234,17 +257,20 @@ export default function Home() {
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-5 border-b border-line">
           <h2 className="section-title">Zadania obliczeniowe</h2>
-          <span className="section-aside">Rozdziały 3, 4 i 5</span>
+          <span className="section-aside">Rozdziały 3, 4 i 5 · moduły 1–2</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {COMPUTATIONAL_TASKS.map((task) => (
             <Link
               key={task.id}
               to={task.route}
               className="group border border-line bg-panel rounded-2xl p-5 sm:p-6 flex flex-col gap-2 no-underline text-txt hover:border-amber/70 transition-colors"
             >
-              <div className="font-mono text-[14px] text-muted">{task.range}</div>
+              <div className="font-mono text-[14px] text-muted flex items-center gap-2">
+                {task.range}
+                {'isNew' in task && task.isNew && <New2027Tag />}
+              </div>
               <h3 className="text-[19px] font-semibold text-txt m-0 leading-snug group-hover:text-amber transition-colors">
                 {task.title}
               </h3>
@@ -258,7 +284,7 @@ export default function Home() {
       </section>
 
       <Footer>
-        Spis treści · Centrum przygotowań do egzaminu FPTiTI (28 pytań, zadania)
+        Strona główna · materiały do egzaminu FPTiTI (28 pytań, zadania obliczeniowe)
       </Footer>
     </div>
   );

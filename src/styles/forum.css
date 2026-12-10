@@ -6,7 +6,7 @@
 .prose-forum h2,
 .prose-forum h3,
 .prose-forum h4 {
-  color: #ffffff;
+  color: var(--color-txt);
   font-weight: 700;
   margin-top: 0.75rem;
   margin-bottom: 0.5rem;
@@ -35,7 +35,7 @@
 }
 
 .prose-forum strong {
-  color: #ffffff;
+  color: var(--color-txt);
   font-weight: 600;
 }
 
@@ -64,10 +64,10 @@
 }
 
 .prose-forum blockquote {
-  border-left: 3px solid var(--color-amber);
-  background: rgba(244, 165, 42, 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-amber) 35%, transparent);
+  background: color-mix(in srgb, var(--color-amber) 8%, transparent);
   padding: 0.6rem 0.95rem;
-  border-radius: 0 0.6rem 0.6rem 0;
+  border-radius: 0.6rem;
   margin: 0.75rem 0;
   font-style: normal;
   color: var(--color-txt);
@@ -76,7 +76,7 @@
 .prose-forum code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: rgba(11, 13, 18, 0.85);
+  background: var(--color-ink2);
   color: var(--color-amber-soft);
   border: 1px solid var(--color-line);
   padding: 0.15rem 0.4rem;
@@ -84,7 +84,7 @@
 }
 
 .prose-forum pre {
-  background: #090b0f;
+  background: var(--color-ink2);
   border: 1px solid var(--color-line);
   border-radius: 0.75rem;
   padding: 0.85rem 1.1rem;

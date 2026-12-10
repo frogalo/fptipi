@@ -1,67 +1,37 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Footer from '../../components/Footer';
+import { VizPageHeader, VizToc } from '../../features/wizualizacje/ui';
+import PlaneWave from '../../features/wizualizacje/fale_em/PlaneWave';
+import Refraction from '../../features/wizualizacje/fale_em/Refraction';
+import Young from '../../features/wizualizacje/fale_em/Young';
+import LineOfSight from '../../features/wizualizacje/fale_em/LineOfSight';
+import LinkBudget from '../../features/wizualizacje/fale_em/LinkBudget';
+import FresnelZone from '../../features/wizualizacje/fale_em/FresnelZone';
+
+const TOC = [
+  { id: 'fala-tem', label: '1 · Fala płaska TEM' },
+  { id: 'snell', label: '2 · Odbicie i załamanie' },
+  { id: 'young', label: '3 · Interferencja Younga' },
+  { id: 'zasieg-los', label: '4 · Zasięg widoczności' },
+  { id: 'bilans', label: '5 · Równanie transmisji' },
+  { id: 'fresnel', label: '6 · Strefy Fresnela' },
+];
 
 export default function WizualizacjeFaleem() {
-
-  useEffect(() => {
-    if (window.MathJax) {
-      window.MathJax.typesetPromise();
-    }
-  }, []);
-
-
-
   return (
-    <>
-      
-
-    <div className="max-w-[880px] mx-auto px-4 pt-6">
-
-    <header className="page-header">
-      <h1 className="page-title">Równania Maxwella i Propagacja</h1>
-      <p className="page-lede">Cztery fundamentalne równania opisujące pole elektromagnetyczne</p>
-    </header>
-
-        <div className="viz-grid">
-            <div className="viz-card">
-                <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Prawo Faradaya</h3>
-                <div className="equation">∇ × E = -∂B/∂t</div>
-                <p className="mb-[11px]">Zmieniające się pole magnetyczne wytwarza wirowe pole elektryczne. To podstawa indukcji elektromagnetycznej.</p>
-            </div>
-
-            <div className="viz-card">
-                <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Prawo Ampera-Maxwella</h3>
-                <div className="equation">∇ × B = μ₀(j + ε₀∂E/∂t)</div>
-                <p className="mb-[11px]">Prąd przewodzenia oraz zmieniające się pole elektryczne (prąd przesunięcia) wytwarzają wirowe pole magnetyczne.</p>
-            </div>
-
-            <div className="viz-card">
-                <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Prawo Gaussa (Elektr.)</h3>
-                <div className="equation">∇ · E = ρ/ε₀</div>
-                <p className="mb-[11px]">Źródłem pola elektrycznego są ładunki. Linie pola wychodzą z ładunków dodatnich, a wchodzą do ujemnych.</p>
-            </div>
-
-            <div className="viz-card">
-                <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Prawo Gaussa (Magn.)</h3>
-                <div className="equation">∇ · B = 0</div>
-                <p className="mb-[11px]">Nie istnieją monopole magnetyczne. Linie pola magnetycznego są zawsze zamkniętymi pętlami.</p>
-            </div>
-        </div>
-
-        <h2 style={{ "marginBottom": "1rem", "color": "var(--green)", "fontFamily": "var(--mono)" }} className="text-[20.5px] font-semibold leading-snug">Propagacja Troposferyczna (LOS)</h2>
-        <div className="wave-container">
-            <p style={{ "textAlign": "center", "color": "var(--muted)", "fontSize": "0.9rem" }} className="mb-[11px]">Fala poruszająca się między nadajnikiem a odbiornikiem. Zasięg ograniczony jest krzywizną Ziemi i strefami Fresnela.</p>
-            <div className="tower left"></div>
-            <div className="wave-path">
-                <div className="wave-dot"></div>
-            </div>
-            <div className="tower right"></div>
-        </div>
-        <Footer>FPTiTI · Wizualizacje interaktywne · Równania Maxwella i Propagacja</Footer>
+    <div className="max-w-[960px] mx-auto px-4 pt-6">
+      <VizPageHeader
+        title="Fale elektromagnetyczne i propagacja"
+        lede="Interaktywne modele do rozdziałów 2–3 podręcznika: fala płaska TEM, zjawiska falowe na granicy ośrodków, interferencja oraz zasięg łącza radiowego w wolnej przestrzeni. Wzory i oznaczenia jak w podręczniku."
+      />
+      <VizToc items={TOC} />
+      <PlaneWave />
+      <Refraction />
+      <Young />
+      <LineOfSight />
+      <LinkBudget />
+      <FresnelZone />
+      <Footer>FPTiTI · Wizualizacje interaktywne · Fale EM i propagacja (rozdz. 2–3)</Footer>
     </div>
-    
-
-
-    </>
   );
 }

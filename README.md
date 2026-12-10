@@ -2,6 +2,8 @@
 
 Materiały egzaminacyjne i wizualizacje fizyczne na podstawie podręcznika A. Szymańskiej (luty 2026). Projekt zawiera wzorcowe odpowiedzi na 28 pytań egzaminacyjnych, ściągę powtórkową, zadania obliczeniowe z rozwiązaniami krok po kroku oraz interaktywne wizualizacje fizyki półprzewodników, techniki światłowodowej i fal elektromagnetycznych.
 
+Od semestru 2027 dołączono dwa moduły uzupełniające (M1: „Łącza światłowodowe – tłumienie i dyspersja”, M2: „Łącza światłowodowe – budżet mocy”). Podręcznik się nie zmienił; treści z modułów są na stronie oznaczone fioletowym znacznikiem **„od 2027”** (komponent `src/components/New2027.tsx`), a ich zadania z rozwiązaniami są na stronie `/zadania/4`.
+
 ## Instalacja i uruchomienie
 
 Wymagania:
@@ -69,7 +71,7 @@ Fizyka/
 ├── node_modules/           # Zależności projektu
 ├── src/                    # Folder źródłowy aplikacji
 │   ├── assets/             # Statyczne zasoby (obrazy, wykresy z podręcznika)
-│   ├── components/         # Globalne komponenty wielokrotnego użytku (np. FloatingNav, SearchOverlay, Footer, MosfetSimulator)
+│   ├── components/         # Globalne komponenty wielokrotnego użytku (np. FloatingNav, SearchOverlay, Footer, New2027)
 │   ├── data/               # Folder z danymi (katalog `exams` z plikami JSON dla arkuszy)
 │   ├── features/           # Moduły funkcjonalne specyficzne dla obszarów aplikacji
 │   │   ├── egzaminy/       # Zadania egzaminacyjne; render/ = parser treści rozwiązań (listy, tabele, ramki)

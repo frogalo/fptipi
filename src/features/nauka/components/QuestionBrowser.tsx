@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Latex } from '@/components/Latex';
 import type { QuizQuestion } from '@/data/quizQuestions';
 import { searchQuestions, type UserProgress } from '../progress';
+import { New2027Tag } from '@/components/New2027';
 
 interface QuestionBrowserProps {
   questions: QuizQuestion[];
@@ -23,8 +24,9 @@ function QuestionItem({ q, index, mastered, review }: { q: QuizQuestion; index: 
                 {q.categoryLabel}
               </span>
               {q.tier === 'tier1' && (
-                <span className="font-mono text-[13px] bg-green/20 text-green px-1.5 py-0.2 rounded font-bold">TIER 1</span>
+                <span className="font-mono text-[13px] bg-green/10 text-green border border-green/40 px-1.5 py-0.5 rounded font-bold">Pewniak</span>
               )}
+              {q.isNew2027 && <New2027Tag />}
               {mastered && <span className="font-mono text-[13px] text-green font-bold">Opanowane</span>}
               {review && <span className="font-mono text-[13px] text-red font-bold">Do powtórki</span>}
             </div>
@@ -89,8 +91,8 @@ export default function QuestionBrowser({ questions, progress }: QuestionBrowser
           aria-label="Szukaj w bazie pytań"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Szukaj pojęcia, wzoru, zjawiska (np. Maxwell, DCF, FWM, BJT, MOSFET, GMR, BER)..."
-          className="w-full bg-panel border border-line rounded-xl px-4 py-3 pl-10 text-[16px] text-txt placeholder:text-muted focus:outline-none focus:border-amber transition-colors font-sans shadow-sm"
+          placeholder="Szukaj pojęcia, wzoru, zjawiska (np. Maxwell, DCF, FWM, BJT, MOSFET, GMR, BER)…"
+          className="w-full bg-panel border border-line rounded-xl px-4 py-3 pl-10 text-[16px] text-txt placeholder:text-muted focus:border-amber transition-colors font-sans shadow-sm"
         />
         <svg
           className="absolute left-3.5 top-3.5 text-muted pointer-events-none"

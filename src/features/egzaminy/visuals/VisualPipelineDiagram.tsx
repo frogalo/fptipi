@@ -88,42 +88,42 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
     switch (type) {
       case 'tx':
         return {
-          cardBg: 'bg-emerald-500/10 hover:bg-emerald-500/15',
-          border: isSelected ? 'border-emerald-400 ring-2 ring-emerald-500/30' : 'border-emerald-500/40',
-          badgeBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-          iconColor: 'text-emerald-400',
+          cardBg: 'bg-green/10 hover:bg-green/15',
+          border: isSelected ? 'border-green ring-2 ring-green/30' : 'border-green/40',
+          badgeBg: 'bg-green/15 text-green border-green/40',
+          iconColor: 'text-green',
         };
       case 'rx':
         return {
-          cardBg: 'bg-amber-500/10 hover:bg-amber-500/15',
-          border: isSelected ? 'border-amber-400 ring-2 ring-amber-500/30' : 'border-amber-500/40',
-          badgeBg: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-          iconColor: 'text-amber-400',
+          cardBg: 'bg-amber/10 hover:bg-amber/15',
+          border: isSelected ? 'border-amber ring-2 ring-amber/30' : 'border-amber/40',
+          badgeBg: 'bg-amber/15 text-amber border-amber/40',
+          iconColor: 'text-amber',
         };
       case 'connector':
         return {
-          cardBg: 'bg-rose-500/10 hover:bg-rose-500/15',
-          border: isSelected ? 'border-rose-400 ring-2 ring-rose-500/30' : 'border-rose-500/40',
-          badgeBg: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
-          iconColor: 'text-rose-400',
+          cardBg: 'bg-red/10 hover:bg-red/15',
+          border: isSelected ? 'border-red ring-2 ring-red/30' : 'border-red/40',
+          badgeBg: 'bg-red/15 text-red border-red/40',
+          iconColor: 'text-red',
         };
       case 'fiber':
         return {
-          cardBg: 'bg-sky-500/10 hover:bg-sky-500/15',
-          border: isSelected ? 'border-sky-400 ring-2 ring-sky-500/30' : 'border-sky-500/40',
-          badgeBg: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
-          iconColor: 'text-sky-400',
+          cardBg: 'bg-blue/10 hover:bg-blue/15',
+          border: isSelected ? 'border-blue ring-2 ring-blue/30' : 'border-blue/40',
+          badgeBg: 'bg-blue/15 text-blue border-blue/40',
+          iconColor: 'text-blue',
         };
       case 'dcf':
         return {
-          cardBg: 'bg-purple-500/10 hover:bg-purple-500/15',
-          border: isSelected ? 'border-purple-400 ring-2 ring-purple-500/30' : 'border-purple-500/40',
-          badgeBg: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-          iconColor: 'text-purple-400',
+          cardBg: 'bg-violet/10 hover:bg-violet/15',
+          border: isSelected ? 'border-violet ring-2 ring-violet/30' : 'border-violet/40',
+          badgeBg: 'bg-violet/15 text-violet border-violet/40',
+          iconColor: 'text-violet',
         };
       default:
         return {
-          cardBg: 'bg-panel hover:bg-panel/80',
+          cardBg: 'bg-panel hover:bg-panel2',
           border: isSelected ? 'border-amber' : 'border-line',
           badgeBg: 'bg-ink2 text-muted border-line',
           iconColor: 'text-muted',
@@ -132,11 +132,11 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
   };
 
   return (
-    <div className="my-3 rounded-xl border border-line/70 bg-[#0d131f] p-2.5 sm:p-3 shadow-md">
+    <div className="viz-root my-3 rounded-xl border border-line/70 bg-panel p-2.5 sm:p-3 shadow-md">
       {/* Optional Title Header (rendered only if explicitly provided and not empty) */}
       {title && (
         <div className="flex items-center gap-2 mb-2 pb-1.5 border-b border-line/50">
-          <span className="flex h-2 w-2 rounded-full bg-amber shadow-[0_0_6px_#f4a52a]" />
+          <span className="flex h-2 w-2 rounded-full bg-amber" />
           <h5 className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-wider text-amber">
             {title}
           </h5>
@@ -153,15 +153,17 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
             return (
               <React.Fragment key={node.id}>
                 {/* Node Card */}
-                <div
+                <button
+                  type="button"
                   onClick={() => setActiveNode(isSelected ? null : idx)}
-                  className={`group relative flex-1 min-w-22.5 flex flex-col justify-between rounded-lg border p-2 transition-all duration-200 cursor-pointer select-none ${style.cardBg} ${style.border} hover:scale-[1.02]`}
+                  aria-pressed={isSelected}
+                  className={`group relative flex-1 min-w-22.5 flex flex-col justify-between rounded-lg border p-2 text-left transition-all duration-200 cursor-pointer select-none ${style.cardBg} ${style.border} hover:scale-[1.02]`}
                   title={`${node.title} ${node.metrics.length ? '(' + node.metrics.join(', ') + ')' : ''} - kliknij po szczegóły`}
                 >
                   {/* Top Badge & Tiny Icon */}
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <span
-                      className={`text-[8.5px] sm:text-[13px] font-mono font-bold tracking-tight px-1.5 py-0.5 rounded border ${style.badgeBg}`}
+                      className={`text-[11px] sm:text-[13px] font-mono font-bold tracking-tight px-1.5 py-0.5 rounded border ${style.badgeBg}`}
                     >
                       {node.badge}
                     </span>
@@ -215,7 +217,7 @@ export default function VisualPipelineDiagram({ raw, title }: VisualPipelineDiag
                       ))}
                     </div>
                   )}
-                </div>
+                </button>
 
                 {/* Compact Arrow Between Nodes */}
                 {idx < nodes.length - 1 && (

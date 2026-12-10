@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import searchData from '@/lib/searchIndex.json';
+import { typesetMathJax } from '@/utils/mathjax';
 
 interface SearchItem {
   type: string;
@@ -34,8 +35,32 @@ function fold(str: string) {
   return out;
 }
 
+/** Indeks ze wstępnie „złożonymi” polami — liczony raz, nie przy każdym naciśnięciu klawisza. */
+let foldedIndex: { item: SearchItem; symbol: string; description: string; title: string; number: string; content: string }[] | null = null;
+function getFoldedIndex() {
+  if (!foldedIndex) {
+    foldedIndex = (searchData as SearchItem[]).map((item) => ({
+      item,
+      symbol: fold(item.symbol || ''),
+      description: fold(item.description || ''),
+      title: fold(item.title || ''),
+      number: fold(item.number || ''),
+      content: fold(item.content || ''),
+    }));
+  }
+  return foldedIndex;
+}
+
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 export default function SearchOverlay({ onClose }: SearchOverlayProps) {
+  const [rawQuery, setRawQuery] = useState('');
   const [query, setQuery] = useState('');
+  // Krótki debounce: wyniki liczymy, gdy użytkownik przestanie pisać
+  useEffect(() => {
+    const t = window.setTimeout(() => setQuery(rawQuery), 80);
+    return () => window.clearTimeout(t);
+  }, [rawQuery]);
   const [results, setResults] = useState<SearchItem[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -66,23 +91,16 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
     const trimmedQuery = fold(query.trim());
     const searchResults: { item: SearchItem; score: number }[] = [];
 
-    (searchData as SearchItem[]).forEach((item) => {
+    getFoldedIndex().forEach(({ item, symbol: symbolText, description: descText, title: titleText, number: numText, content: contentText }) => {
       let score = 0;
       const type = item.type;
 
       // Match rules & scoring
       if (type === 'symbol') {
-        const symbolText = fold(item.symbol || '');
-        const descText = fold(item.description || '');
-
         if (symbolText === trimmedQuery) score += 100;
         else if (symbolText.includes(trimmedQuery)) score += 50;
         else if (descText.includes(trimmedQuery)) score += 20;
       } else {
-        const titleText = fold(item.title || '');
-        const numText = fold(item.number || '');
-        const contentText = fold(item.content || '');
-
         if (titleText.includes(trimmedQuery)) {
           score += 40;
           if (titleText.startsWith(trimmedQuery)) score += 20;
@@ -118,7 +136,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
     if (currentPath === item.route && item.anchor) {
       const element = document.getElementById(item.anchor);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        element.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
       }
     }
   };
@@ -161,10 +179,8 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
 
   // Typeset MathJax when results update
   useEffect(() => {
-    if (window.MathJax && resultsContainerRef.current) {
-      window.MathJax.typesetPromise([resultsContainerRef.current]).catch((err: any) => {
-        console.error('MathJax search typeset failed:', err);
-      });
+    if (resultsContainerRef.current) {
+      typesetMathJax(resultsContainerRef.current);
     }
   }, [results]);
 
@@ -230,9 +246,9 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
             aria-activedescendant={results.length > 0 ? `search-result-${selectedIndex}` : undefined}
             autoComplete="off"
             className="w-full bg-transparent border-none text-txt text-[18px] placeholder:text-muted outline-none font-sans"
-            placeholder="Szukaj wzorów, haseł, pytań lub symboli…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Szukaj wzoru, hasła, pytania…"
+            value={rawQuery}
+            onChange={(e) => setRawQuery(e.target.value)}
           />
           <button
             ref={closeRef}
@@ -250,7 +266,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
           id="search-results"
           role="listbox"
           aria-label="Wyniki wyszukiwania"
-          className="overflow-y-auto flex-1 p-2 flex flex-col gap-1 max-h-[50vh] min-h-[120px] scrollbar-thin scrollbar-thumb-line"
+          className="overflow-y-auto flex-1 p-2 flex flex-col gap-1 max-h-[50dvh] min-h-[120px] scrollbar-thin scrollbar-thumb-line"
         >
           {query.trim() === '' ? (
             <div className="flex flex-col items-center justify-center py-10 text-center text-muted">
@@ -289,13 +305,13 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
                       {/* Badge / Type */}
                       <div className="flex items-center gap-2">
                         {item.type === 'symbol' ? (
-                          <span className="search-result-badge bg-green text-ink">Symbol</span>
+                          <span className="search-result-badge bg-green text-on-accent">Symbol</span>
                         ) : item.type === 'question' ? (
-                          <span className="search-result-badge bg-amber text-ink">Pytanie {item.number}</span>
+                          <span className="search-result-badge bg-amber text-on-accent">Pytanie {item.number}</span>
                         ) : item.type === 'book_addition' ? (
                           <span className="search-result-badge bg-blue/30 border border-blue/40 text-blue font-mono">Podręcznik</span>
                         ) : item.type === 'section' ? (
-                          <span className="search-result-badge bg-violet/30 border border-violet/40 text-violet font-mono">Zadanie {item.number}</span>
+                          <span className="search-result-badge bg-violet/15 border border-violet/40 text-violet font-mono">Zadanie {item.number}</span>
                         ) : item.type === 'exam_task' ? (
                           <span className="search-result-badge bg-amber/30 border border-amber/40 text-amber font-mono">Egzamin</span>
                         ) : (

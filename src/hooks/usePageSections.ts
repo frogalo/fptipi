@@ -7,7 +7,7 @@ export interface PageSection {
   fullLabel: string;
 }
 
-const SECTION_ID_PATTERN = /^(q\d+|qwb|t\d+|task-\d+)$/;
+const SECTION_ID_PATTERN = /^(q\d+|qwb|t\d+|task-\d+[a-z]?)$/;
 
 export const SECTION_LABEL_MAX = 52;
 
@@ -25,18 +25,30 @@ function sectionSortKey(id: string): number {
   return match ? parseInt(match[0], 10) : 0;
 }
 
+/** Etykieta z odnośnika w treści strony (rząd „chipów” spisu), żeby oba spisy mówiły to samo. */
+function labelFromInPageLink(id: string): string | null {
+  const links = document.querySelectorAll<HTMLAnchorElement>(`a[href$="#${CSS.escape(id)}"]`);
+  for (const link of links) {
+    if (link.closest('.floating-nav')) continue;
+    const text = link.textContent?.replace(/\s+/g, ' ').trim();
+    if (text) return text;
+  }
+  return null;
+}
+
 function extractLabel(element: HTMLElement, id: string): { label: string; fullLabel: string } {
+  const explicit = element.dataset.navLabel?.trim();
+  if (explicit) return truncateLabel(explicit);
+
+  const fromLink = labelFromInPageLink(id);
+  if (fromLink) return truncateLabel(fromLink);
+
   if (/^t\d+$/.test(id)) {
     const n = id.slice(1);
     return { label: `Zadanie ${n}`, fullLabel: `Zadanie ${n}` };
   }
 
-  if (/^task-\d+$/.test(id)) {
-    const questionEl = element.querySelector('.whitespace-pre-wrap');
-    const questionText = questionEl?.textContent?.trim();
-    if (questionText) {
-      return truncateLabel(questionText);
-    }
+  if (/^task-\d+[a-z]?$/.test(id)) {
     const n = id.replace('task-', '');
     return { label: `Zadanie ${n}`, fullLabel: `Zadanie ${n}` };
   }

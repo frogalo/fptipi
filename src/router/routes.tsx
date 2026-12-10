@@ -17,8 +17,10 @@ const WizualizacjeTechnikaswiatlowodowa = lazy(() => import('@/pages/wizualizacj
 const Zadania1 = lazy(() => import('@/pages/zadania/Zadania1'));
 const Zadania2 = lazy(() => import('@/pages/zadania/Zadania2'));
 const Zadania3 = lazy(() => import('@/pages/zadania/Zadania3'));
+const Zadania4 = lazy(() => import('@/pages/zadania/Zadania4'));
 const Nauka = lazy(() => import('@/pages/Nauka'));
 const Forum = lazy(() => import('@/pages/Forum'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
 export default function AppRoutes() {
   const location = useLocation();
@@ -43,6 +45,8 @@ export default function AppRoutes() {
         <Route path="/zadania/1" element={<Zadania1 />} />
         <Route path="/zadania/2" element={<Zadania2 />} />
         <Route path="/zadania/3" element={<Zadania3 />} />
+        <Route path="/zadania/4" element={<Zadania4 />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
   );

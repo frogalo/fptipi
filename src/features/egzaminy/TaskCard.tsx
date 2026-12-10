@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Tip } from '@/components/MathBlocks';
 import { renderContent } from './examRenderContent';
@@ -49,6 +49,7 @@ export default function TaskCard({
   onToggleSolution,
 }: TaskCardProps) {
   const [showSolution, setShowSolution] = useState<boolean>(true);
+  const cardRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (isSolutionVisible !== undefined) {
@@ -64,7 +65,7 @@ export default function TaskCard({
     }
     if (next) {
       setTimeout(() => {
-        typesetMathJax();
+        typesetMathJax(cardRef.current);
       }, 50);
     }
   };
@@ -101,6 +102,7 @@ export default function TaskCard({
 
   return (
     <section
+      ref={cardRef}
       id={`task-${task.number}`}
       className="border border-line bg-panel rounded-2xl px-5 sm:px-[26px] py-6 mb-2 scroll-mt-24"
     >
@@ -157,7 +159,7 @@ export default function TaskCard({
             className={`font-mono text-[15px] px-3.5 py-2 rounded-lg border transition-colors flex items-center gap-2 cursor-pointer select-none ${
               showSolution
                 ? 'border-line hover:border-amber/60 text-txt hover:text-amber bg-ink2/50'
-                : 'border-amber bg-amber text-ink font-bold hover:brightness-110'
+                : 'border-amber bg-amber text-on-accent font-bold hover:brightness-110'
             }`}
             aria-expanded={showSolution}
           >
@@ -200,7 +202,7 @@ export default function TaskCard({
                       <figure
                         key={idx}
                         className="text-center bg-white rounded-[10px] p-[14px] border border-line mx-auto w-full"
-                        style={chart.maxWidth ? { maxWidth: chart.maxWidth } : undefined}
+                        style={chart.maxWidth ? { maxWidth: `min(${chart.maxWidth}, 100%)` } : undefined}
                       >
                         <LazyImage
                           src={imageSrc}

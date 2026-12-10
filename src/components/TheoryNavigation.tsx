@@ -177,20 +177,20 @@ export default function TheoryNavigation({ currentRoute }: TheoryNavigationProps
                   <span
                     className={`font-mono text-[13px] font-bold px-1.5 py-0.5 rounded ${
                       isCurrent
-                        ? 'bg-amber text-ink font-semibold'
+                        ? 'bg-amber text-on-accent font-semibold'
                         : 'bg-line/60 text-muted group-hover:text-txt group-hover:bg-line'
                     }`}
                   >
                     {chapter.id === 'sciaga' ? '★ Ściąga' : `cz. ${idx + 1}`}
                   </span>
                   {isCurrent && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse"></span>
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-amber"></span>
                   )}
                 </div>
                 <span className={`text-[14px] font-medium truncate leading-snug ${isCurrent ? 'text-amber-soft font-semibold' : ''}`}>
                   {chapter.shortTitle}
                 </span>
-                <span className="font-mono text-[13px] text-muted/80 mt-0.5 truncate">
+                <span className="font-mono text-[13px] text-muted mt-0.5 truncate">
                   {chapter.range}
                 </span>
               </Link>

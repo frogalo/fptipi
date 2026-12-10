@@ -11,7 +11,7 @@ describe('ForumSection (offline mode)', () => {
 
   it('shows empty state, adds a tip and likes it', async () => {
     render(<ForumSection />);
-    expect(await screen.findByText('Brak wskazówek')).toBeInTheDocument();
+    expect(await screen.findByText('Nie ma jeszcze porad')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Dodaj poradę' }));
     fireEvent.change(screen.getByPlaceholderText(/Skrót myślowy/), { target: { value: 'Moja porada' } });
@@ -34,7 +34,7 @@ describe('ForumSection (offline mode)', () => {
 
   it('adds a comment to a tip', async () => {
     render(<ForumSection />);
-    await screen.findByText('Brak wskazówek');
+    await screen.findByText('Nie ma jeszcze porad');
     fireEvent.click(screen.getByRole('button', { name: 'Dodaj poradę' }));
     fireEvent.change(screen.getByPlaceholderText(/Skrót myślowy/), { target: { value: 'Post' } });
     fireEvent.change(screen.getByLabelText(/Treść/), { target: { value: 'treść' } });

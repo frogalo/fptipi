@@ -25,9 +25,6 @@ export default function Footer({ children }: FooterProps) {
         {/* Sekcja nawigacyjna stopki */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-line/50">
           <div>
-            <div className="font-mono text-sm tracking-[0.16em] uppercase text-amber font-semibold mb-1">
-              FPTiTI · Portal Edukacyjny
-            </div>
             <div className="text-base text-muted">
               Fizyczne Podstawy Technologii i Teleinformatyki
             </div>
@@ -80,7 +77,7 @@ export default function Footer({ children }: FooterProps) {
               to="/forum"
               className="text-amber-soft hover:text-amber transition-colors no-underline inline-block py-2.5"
             >
-              Forum & Wskazówki
+              Forum porad
             </Link>
           </nav>
         </div>
@@ -88,26 +85,26 @@ export default function Footer({ children }: FooterProps) {
         {/* Dolny pasek: Informacja o podręczniku, jeden przycisk powrotu na górę i link do GitHuba */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm font-mono text-muted text-center sm:text-left">
           <div>
-            Opracowanie według podręcznika dr hab. inż. Anny Szymańskiej (luty 2026).
+            Opracowanie według podręcznika dr inż. Agnieszki Szymańskiej (luty 2026) oraz modułów uzupełniających 1–2 (od 2027).
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-5">
             <button
               onClick={scrollToTop}
               className="text-amber hover:text-amber-soft hover:underline transition-colors cursor-pointer flex items-center gap-1"
             >
-              <span>↑</span>
+              <span aria-hidden="true">↑</span>
               <span>Powrót na początek</span>
             </button>
             <span className="text-line opacity-50 hidden sm:inline">·</span>
             <div className="opacity-90">
-              Znalazłeś błąd?{' '}
+              Widzisz błąd?{' '}
               <a
-                href="https://github.com/frogalo/fptipi"
+                href="https://github.com/frogalo/fptipi/issues/new"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-amber hover:underline hover:text-amber-soft transition-colors font-semibold"
               >
-                Utwórz Pull Request
+                Zgłoś go na GitHubie
               </a>
             </div>
           </div>

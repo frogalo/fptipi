@@ -9,7 +9,7 @@ interface TipFormProps {
 }
 
 const INPUT =
-  'w-full bg-ink border border-line rounded-xl px-3.5 py-2.5 text-base sm:text-[17px] text-txt placeholder:text-muted focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber transition-colors';
+  'w-full bg-ink border border-line rounded-xl px-3.5 py-2.5 text-base sm:text-[17px] text-txt placeholder:text-muted focus:border-amber focus:ring-1 focus:ring-amber transition-colors';
 
 function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: string }) {
   return (
@@ -96,7 +96,7 @@ export default function TipForm({ onSubmit, onClose }: TipFormProps) {
                 type="text"
                 required
                 maxLength={LIMITS.title}
-                placeholder="np. Skrót myślowy do zadania z wykresu oka i reguły Carsona..."
+                placeholder="np. Skrót myślowy do zadania z wykresu oczkowego i reguły Carsona…"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className={INPUT}
@@ -132,10 +132,10 @@ export default function TipForm({ onSubmit, onClose }: TipFormProps) {
                 rows={6}
                 required
                 maxLength={LIMITS.tipContent}
-                placeholder="Opisz swoje spostrzeżenie, sposób na zapamiętanie wzoru lub pułapkę egzaminacyjną..."
+                placeholder="Opisz swoje spostrzeżenie, sposób na zapamiętanie wzoru lub pułapkę egzaminacyjną…"
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                className="w-full bg-ink border border-line rounded-b-xl px-4 py-3 text-base sm:text-[17px] text-txt placeholder:text-muted leading-relaxed focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber transition-colors"
+                className="w-full bg-ink border border-line rounded-b-xl px-4 py-3 text-base sm:text-[17px] text-txt placeholder:text-muted leading-relaxed focus:border-amber focus:ring-1 focus:ring-amber transition-colors"
               />
             </div>
           ) : (
@@ -172,7 +172,7 @@ export default function TipForm({ onSubmit, onClose }: TipFormProps) {
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className="px-5 py-2.5 rounded-xl font-mono text-[16px] font-bold bg-amber text-ink hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl font-mono text-[16px] font-bold bg-amber text-on-accent hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
                 {submitting ? 'Zapisywanie…' : 'Opublikuj poradę'}
               </button>

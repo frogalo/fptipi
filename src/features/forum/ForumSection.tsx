@@ -26,7 +26,7 @@ export default function ForumSection({ initialLimit }: ForumSectionProps) {
     <section id="forum-porady" className="scroll-mt-8 mb-14">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pt-2 pb-6 mb-6">
         <div>
-          <h1 className="page-title">Wskazówki egzaminacyjne</h1>
+          <h1 className="page-title">Porady egzaminacyjne</h1>
           <p className="page-lede">
             Sprawdzone rady od studentów: pułapki na egzaminie, kluczowe wzory i sposoby rozwiązywania zadań.
             Głosuj na najbardziej pomocne.
@@ -37,7 +37,7 @@ export default function ForumSection({ initialLimit }: ForumSectionProps) {
           <button
             onClick={() => setIsFormOpen((v) => !v)}
             aria-expanded={isFormOpen}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[16px] font-bold bg-amber text-ink hover:brightness-110 transition-[filter] duration-150 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[16px] font-bold bg-amber text-on-accent hover:brightness-110 transition-[filter] duration-150 cursor-pointer"
           >
             <PlusIcon className={`w-4 h-4 transition-transform duration-300 ${isFormOpen ? 'rotate-45' : ''}`} />
             <span>{isFormOpen ? 'Zamknij formularz' : 'Dodaj poradę'}</span>
@@ -83,16 +83,16 @@ export default function ForumSection({ initialLimit }: ForumSectionProps) {
         </p>
       ) : visibleTips.length === 0 && error ? null : visibleTips.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line p-10 text-center">
-          <h4 className="text-[19px] font-semibold text-txt mb-1">Brak wskazówek</h4>
+          <h2 className="text-[19px] font-semibold text-txt mb-1">Nie ma jeszcze porad</h2>
           <p className="text-[17px] text-muted mb-4 max-w-md mx-auto">
-            Bądź pierwszą osobą, która podzieli się wskazówką lub sprawdzonym rozwiązaniem!
+            Podziel się pierwszą poradą albo sprawdzonym sposobem na zadanie.
           </p>
           <button
             onClick={() => {
               setQuery('');
               setIsFormOpen(true);
             }}
-            className="font-mono text-[15px] px-4 py-2 rounded-xl bg-amber text-ink font-bold hover:brightness-110 cursor-pointer"
+            className="font-mono text-[15px] px-4 py-2 rounded-xl bg-amber text-on-accent font-bold hover:brightness-110 cursor-pointer"
           >
             Dodaj pierwszą poradę
           </button>

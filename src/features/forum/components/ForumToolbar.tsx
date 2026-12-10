@@ -23,7 +23,7 @@ export default function ForumToolbar({ query, onQueryChange, sortBy, onSortChang
           placeholder="Szukaj porad"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
-          className="w-full bg-panel border border-line rounded-xl pl-9 pr-3.5 py-2.5 text-base sm:text-[17px] text-txt placeholder:text-muted focus:border-amber focus:outline-none focus:ring-1 focus:ring-amber transition-all"
+          className="w-full bg-panel border border-line rounded-xl pl-9 pr-3.5 py-2.5 text-base sm:text-[17px] text-txt placeholder:text-muted focus:border-amber focus:ring-1 focus:ring-amber transition-all"
         />
         <SearchIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
       </div>

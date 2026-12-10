@@ -1,65 +1,56 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Footer from '../../components/Footer';
+import ReachVsBitrate from '../../features/wizualizacje/ReachVsBitrate';
+import { VizPageHeader, VizToc } from '../../features/wizualizacje/ui';
+import TotalInternalReflection from '../../features/wizualizacje/swiatlowody/TotalInternalReflection';
+import ModeCount from '../../features/wizualizacje/swiatlowody/ModeCount';
+import ModalDispersion from '../../features/wizualizacje/swiatlowody/ModalDispersion';
+import ChromaticDispersion from '../../features/wizualizacje/swiatlowody/ChromaticDispersion';
+import DispersionCompensation from '../../features/wizualizacje/swiatlowody/DispersionCompensation';
+import PowerBudget from '../../features/wizualizacje/swiatlowody/PowerBudget';
+import Modulation from '../../features/wizualizacje/swiatlowody/Modulation';
+import EyeDiagram from '../../features/wizualizacje/swiatlowody/EyeDiagram';
+import FourWaveMixing from '../../features/wizualizacje/swiatlowody/FourWaveMixing';
+
+const TOC = [
+  { id: 'odbicie', label: 'Kąt graniczny' },
+  { id: 'mody', label: 'Parametr V i mody' },
+  { id: 'dyspersja-modowa', label: 'Dyspersja modowa' },
+  { id: 'dyspersja-chromatyczna', label: 'Dyspersja chromatyczna' },
+  { id: 'kompensacja', label: 'Kompensacja DCF' },
+  { id: 'budzet', label: 'Budżet mocy' },
+  { id: 'zasieg', label: 'Zasięg a przepływność' },
+  { id: 'modulacja', label: 'Modulacje' },
+  { id: 'oko', label: 'Wykres oczkowy' },
+  { id: 'fwm', label: 'DWDM i FWM' },
+];
 
 export default function WizualizacjeTechnikaswiatlowodowa() {
-
-  useEffect(() => {
-    if (window.MathJax) {
-      window.MathJax.typesetPromise();
-    }
-  }, []);
-
-
-
   return (
-    <>
-      
-<div className="max-w-[880px] mx-auto px-4 pt-6" style={{ "maxWidth": "960px" }}>
+    <div className="max-w-[960px] mx-auto px-4 pt-6">
+      <VizPageHeader
+        title="Technika światłowodowa"
+        lede={
+          <>
+            Interaktywne modele z rozdziałów 4–5 podręcznika: prowadzenie światła i mody, tłumienie, dyspersja i jej kompensacja, budżet mocy łącza oraz
+            modulacja, wykres oczkowy i multipleksacja DWDM z mieszaniem czterofalowym.
+          </>
+        }
+      />
+      <VizToc items={TOC} />
 
-<header className="page-header">
-  <h1 className="page-title">Dyspersja Modowa</h1>
-  <p className="page-lede">Porównanie propagacji impulsu w światłowodzie wielomodowym</p>
-</header>
+      <TotalInternalReflection />
+      <ModeCount />
+      <ModalDispersion />
+      <ChromaticDispersion />
+      <DispersionCompensation />
+      <PowerBudget />
+      <ReachVsBitrate />
+      <Modulation />
+      <EyeDiagram />
+      <FourWaveMixing />
 
-    <p className="viz-intro mb-[11px]">
-        Porównanie propagacji impulsu w światłowodzie wielomodowym o profilu <strong>skokowym</strong> oraz <strong>gradientowym</strong>. <br/>
-        W profilu skokowym mod biegnący zygzakiem ma dłuższą drogę i zostaje w tyle (silne rozmycie impulsu). <br/>
-        W profilu gradientowym mod odbijający się przyspiesza przy krawędziach (mniejszy współczynnik załamania), dzięki czemu oba mody docierają na metę niemal równocześnie!
-    </p>
-
-    
-    <div className="fiber-container">
-        <div className="fiber-title">
-            <span>Profil Skokowy (Step-Index)</span>
-            <span style={{ "color": "var(--red)" }}>Znaczne opóźnienie = Duża dyspersja</span>
-        </div>
-        <div className="fiber">
-            <div className="pulse step-straight"></div>
-            <div className="pulse slow step-bounce"></div>
-        </div>
+      <Footer>FPTiTI · Wizualizacje interaktywne · Technika światłowodowa (rozdz. 4–5)</Footer>
     </div>
-
-    
-    <div className="fiber-container">
-        <div className="fiber-title">
-            <span>Profil Gradientowy (Graded-Index)</span>
-            <span style={{ "color": "var(--green)" }}>Czasy wyrównane = Mała dyspersja</span>
-        </div>
-        <div className="fiber graded">
-            <div className="pulse grad-straight"></div>
-            <div className="pulse slow grad-curve"></div>
-        </div>
-    </div>
-
-    <div className="viz-legend">
-        <div className="viz-legend-item"><div className="viz-dot" style={{ "background": "var(--pulse-color)", "boxShadow": "0 0 10px var(--pulse-color)" }}></div> Mod Osiowy (Krótka trasa)</div>
-        <div className="viz-legend-item"><div className="viz-dot" style={{ "background": "var(--pulse-slow)", "boxShadow": "0 0 10px var(--pulse-slow)" }}></div> Mod Wyższego Rzędu (Długa trasa)</div>
-    </div>
-    <Footer>FPTiTI · Wizualizacje interaktywne · Dyspersja Modowa</Footer>
-</div>
-    
-
-
-    </>
   );
 }

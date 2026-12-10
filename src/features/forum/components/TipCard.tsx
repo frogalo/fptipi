@@ -47,12 +47,12 @@ export default function TipCard({
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-2">
             {tip.is_pinned && (
-              <span className="inline-flex items-center gap-1 font-mono font-bold text-[13px] uppercase px-2 py-0.5 rounded-md bg-amber text-ink tracking-wider">
+              <span className="inline-flex items-center gap-1 font-mono font-bold text-[13px] uppercase px-2 py-0.5 rounded-md bg-amber text-on-accent tracking-wider">
                 ⭐ Przypięte
               </span>
             )}
             <span className="font-mono text-sm text-muted">{tip.author}</span>
-            <span className="font-mono text-sm text-muted/60">• {formatDate(tip.created_at)}</span>
+            <span className="font-mono text-sm text-muted">• {formatDate(tip.created_at)}</span>
           </div>
 
           <h3 className="text-base sm:text-lg font-bold text-txt mb-3 leading-snug">{tip.title}</h3>
@@ -70,14 +70,14 @@ export default function TipCard({
             title={liked ? 'Cofnij polubienie' : 'Pomocna wskazówka! Polub ten wpis'}
             className={`flex flex-col items-center justify-center w-12 sm:w-14 py-2 sm:py-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
               liked
-                ? 'bg-amber text-ink border-amber font-bold'
+                ? 'bg-amber text-on-accent border-amber font-bold'
                 : 'bg-ink border-line text-muted hover:border-amber hover:text-amber'
             }`}
           >
-            <HeartIcon filled={liked} className={`w-5 h-5 transition-transform duration-200 ${liked ? 'scale-110 text-ink' : ''}`} />
+            <HeartIcon filled={liked} className={`w-5 h-5 transition-transform duration-200 ${liked ? 'scale-110 text-on-accent' : ''}`} />
             <span className="font-mono text-sm mt-1 font-bold">{tip.likes}</span>
           </button>
-          <span className="font-mono text-[13px] text-muted/70 mt-1 uppercase tracking-wider">
+          <span className="font-mono text-[13px] text-muted mt-1 uppercase tracking-wider">
             {liked ? 'Lubisz' : 'Głos'}
           </span>
         </div>

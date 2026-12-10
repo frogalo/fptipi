@@ -54,7 +54,7 @@ describe('Nauka page', () => {
 
   it('browse mode searches questions', () => {
     renderPage();
-    fireEvent.click(screen.getByRole('tab', { name: /Baza Pytań/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /Baza pytań/ }));
     fireEvent.change(screen.getByLabelText('Szukaj w bazie pytań'), { target: { value: 'zzzz-brak' } });
     const counter = screen.getByText(/Znaleziono:/);
     expect(within(counter).getByText('0')).toBeInTheDocument();

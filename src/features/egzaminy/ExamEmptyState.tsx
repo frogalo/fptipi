@@ -30,20 +30,17 @@ export default function ExamEmptyState({
         <line x1="12" y1="8" x2="12" y2="12"></line>
         <line x1="12" y1="16" x2="12.01" y2="16"></line>
       </svg>
-      <h3 className="text-txt font-semibold text-lg mb-1">
-        Brak danych dla wybranego terminu
-      </h3>
+      <h3 className="text-txt font-semibold text-lg mb-1">Nie mamy tego arkusza</h3>
       <p className="text-[16px] max-w-[420px] mx-auto text-muted-more">
-        Brak arkusza i rozwiązań w bazie dla roku <strong>{selectedYear}</strong>, sesji{' '}
-        <strong>{termNameMap[selectedTerm] || 'Nieznanej'}</strong>,{' '}
-        <strong>Grupy {selectedGroup}</strong>.
+        Brak arkusza dla terminu <strong>{selectedYear}</strong> · <strong>{termNameMap[selectedTerm] || selectedTerm}</strong> ·{' '}
+        <strong>grupa {selectedGroup}</strong>. Wybierz inny termin lub grupę powyżej.
       </p>
       <div className="mt-5 flex justify-center gap-3">
         <button
           onClick={onShowDefault}
-          className="font-mono text-[13px] bg-amber text-ink px-4 py-2 rounded-lg font-semibold hover:bg-amber-soft transition-colors cursor-pointer border-none"
+          className="font-mono text-[15px] min-h-11 bg-amber text-on-accent px-4 py-2 rounded-lg font-semibold hover:bg-amber-soft transition-colors cursor-pointer border-none"
         >
-          Pokaż egzamin z 2026 (Lato 1, Grupa B)
+          Pokaż najnowszy arkusz
         </button>
       </div>
     </div>

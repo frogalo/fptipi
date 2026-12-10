@@ -19,11 +19,11 @@ export default function CommentSection({ tipId, onCountChange }: CommentSectionP
       {loading ? (
         <div className="py-4 text-center">
           <Spinner className="w-5 h-5 mb-1" />
-          <div className="font-mono text-sm text-muted">Ładowanie komentarzy...</div>
+          <div className="font-mono text-sm text-muted">Ładowanie komentarzy…</div>
         </div>
       ) : comments.length === 0 ? (
         <div className="py-3 px-4 rounded-xl bg-ink/40 border border-line/50 text-center font-mono text-sm text-muted">
-          Brak komentarzy pod tym postem. Bądź pierwszą osobą, która go skomentuje!
+          Nie ma jeszcze komentarzy. Napisz pierwszy.
         </div>
       ) : (
         <div className="space-y-2.5">

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import Footer from '@/components/Footer';
 import { QUIZ_QUESTIONS } from '@/data/quizQuestions';
 import Flashcards from '@/features/nauka/components/Flashcards';
-import ModeTabs from '@/features/nauka/components/ModeTabs';
+import ModeTabs, { NAUKA_PANEL_ID } from '@/features/nauka/components/ModeTabs';
 import ProgressStats from '@/features/nauka/components/ProgressStats';
 import QuestionBrowser from '@/features/nauka/components/QuestionBrowser';
 import QuestionFilters from '@/features/nauka/components/QuestionFilters';
@@ -53,16 +53,12 @@ export default function Nauka() {
     restartSession();
   };
 
-  const handleResetProgress = () => {
-    if (window.confirm('Czy na pewno chcesz zresetować statystyki nauki i historię odpowiedzi?')) {
-      learning.resetAll();
-    }
-  };
+  const handleResetProgress = () => learning.resetAll();
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-6">
       <header className="page-header">
-        <h1 className="page-title">Fiszki i quiz ABCD</h1>
+        <h1 className="page-title">Fiszki i test ABCD</h1>
         <p className="page-lede">
           Powtórka przed egzaminem na podstawie podręcznika i analizy 18 arkuszy z lat 2017–2026. Obejmuje wyłącznie
           pojęcia, wzory, wykresy i zadania obliczeniowe, które realnie pojawiają się na egzaminach.
@@ -106,6 +102,7 @@ export default function Nauka() {
         />
       </div>
 
+      <div id={NAUKA_PANEL_ID} role="tabpanel" aria-labelledby={`nauka-tab-${mode}`}>
       {questions.length === 0 && (
         <div className="border border-line bg-panel rounded-2xl p-12 text-center my-8">
           <h3 className="text-xl font-bold text-txt">Brak pytań spełniających wybrane kryteria</h3>
@@ -114,7 +111,7 @@ export default function Nauka() {
           </p>
           <button
             onClick={resetFilters}
-            className="mt-4 px-4 py-2 bg-amber text-ink rounded-lg font-mono text-sm font-bold hover:brightness-110 transition-all cursor-pointer"
+            className="mt-4 px-4 py-2 bg-amber text-on-accent rounded-lg font-mono text-sm font-bold hover:brightness-110 transition-all cursor-pointer"
           >
             Resetuj filtry
           </button>
@@ -149,6 +146,7 @@ export default function Nauka() {
       )}
 
       {mode === 'browse' && <QuestionBrowser questions={questions} progress={progress} />}
+      </div>
 
       <div className="mt-12">
         <Footer />

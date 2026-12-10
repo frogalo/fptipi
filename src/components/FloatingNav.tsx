@@ -33,15 +33,16 @@ const MoonIcon = () => (
 );
 
 import { useTheme } from '@/context/ThemeContext';
+import { New2027Tag } from './New2027';
 
-const MENU_GROUPS: { title: string; links: { to: string; label: string }[] }[] = [
+const MENU_GROUPS: { title: string; links: { to: string; label: string; isNew?: boolean }[] }[] = [
   {
     title: 'Nauka',
     links: [
       { to: '/nauka', label: 'Fiszki i test ABCD' },
-      { to: '/teoria/sciaga', label: 'Ściąga (28 pytań)' },
+      { to: '/teoria/sciaga', label: 'Ściąga egzaminacyjna' },
       { to: '/egzaminy', label: 'Arkusze egzaminacyjne' },
-      { to: '/forum', label: 'Forum i wskazówki' },
+      { to: '/forum', label: 'Forum porad' },
     ],
   },
   {
@@ -60,11 +61,17 @@ const MENU_GROUPS: { title: string; links: { to: string; label: string }[] }[] =
       { to: '/zadania/1', label: 'Rozdz. 3 · Fale i propagacja' },
       { to: '/zadania/2', label: 'Rozdz. 4 · Światłowody' },
       { to: '/zadania/3', label: 'Rozdz. 5 · Modulacja' },
+      { to: '/zadania/4', label: 'Moduły 1–2 · Łącza', isNew: true },
     ],
   },
   {
-    title: 'Symulacje',
-    links: [{ to: '/wizualizacje/fale_em', label: 'Modele i aplety' }],
+    title: 'Wizualizacje',
+    links: [
+      { to: '/wizualizacje/fale_em', label: 'Fale EM i propagacja' },
+      { to: '/wizualizacje/technika_swiatlowodowa', label: 'Technika światłowodowa' },
+      { to: '/wizualizacje/elementy_polprzewodnikowe', label: 'Półprzewodniki i tranzystory' },
+      { to: '/wizualizacje/nosniki_danych', label: 'Nośniki danych' },
+    ],
   },
 ];
 
@@ -73,6 +80,7 @@ export default function FloatingNav() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const sections = usePageSections();
   const sectionIds = useMemo(() => sections.map((s) => s.id), [sections]);
@@ -101,6 +109,10 @@ export default function FloatingNav() {
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        // Fokus wraca na przycisk menu, zamiast zostać na ukrytym linku
+        if (navRef.current?.querySelector('.floating-nav-menu')?.contains(document.activeElement)) {
+          menuButtonRef.current?.focus();
+        }
         setIsOpen(false);
         return;
       }
@@ -137,56 +149,64 @@ export default function FloatingNav() {
           <Link
             to="/"
             className="floating-nav-toggle flex items-center justify-center"
-            aria-label="Spis treści"
-            title="Spis treści"
+            aria-label="Start – strona główna"
+            title="Strona główna"
           >
             <HomeIcon />
+            <span className="floating-nav-label" aria-hidden="true">Start</span>
           </Link>
 
           <button
             className="floating-nav-toggle flex items-center justify-center"
             onClick={() => setIsSearchOpen(true)}
-            aria-label="Szukaj (/)"
+            aria-label="Szukaj (skrót /)"
             title="Wyszukiwarka (/ lub Ctrl+K)"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
+            <span className="floating-nav-label" aria-hidden="true">Szukaj</span>
           </button>
 
           <button
             className="floating-nav-toggle flex items-center justify-center"
             onClick={toggleTheme}
-            aria-label={theme === 'light' ? 'Włącz tryb ciemny' : 'Włącz tryb jasny'}
+            aria-label={theme === 'light' ? 'Motyw: włącz tryb ciemny' : 'Motyw: włącz tryb jasny'}
             title={theme === 'light' ? 'Przełącz na tryb ciemny' : 'Przełącz na tryb jasny'}
           >
             {theme === 'light' ? <MoonIcon /> : <SunIcon />}
+            <span className="floating-nav-label" aria-hidden="true">Motyw</span>
           </button>
 
           <button
+            ref={menuButtonRef}
             className={`floating-nav-toggle ${isOpen ? 'active' : ''}`}
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Menu"
+            aria-label={isOpen ? 'Menu – zamknij' : 'Menu – otwórz'}
             aria-expanded={isOpen}
-            title="Skróty nawigacji"
+            aria-controls="floating-nav-menu"
+            title="Menu nawigacji"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
+            <span className="floating-nav-label" aria-hidden="true">Menu</span>
           </button>
         </div>
 
         {sections.length > 0 && (
-          <div className="hidden md:flex flex-col items-end gap-1.5 w-full pointer-events-auto">
+          <div className="hidden navdesk:flex flex-col items-end gap-1.5 w-full pointer-events-auto">
             <button
               type="button"
               onClick={toggleSectionsCollapsed}
               className={`group flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-line/80 bg-panel/95 hover:bg-ink2 hover:border-amber/50 text-txt text-[14px] font-mono shadow-md backdrop-blur-md transition-all cursor-pointer select-none ${
                 isSectionsCollapsed ? 'w-auto' : 'w-full'
               }`}
+              aria-expanded={!isSectionsCollapsed}
+              aria-controls="floating-sections-list"
               title={isSectionsCollapsed ? 'Rozwiń spis sekcji' : 'Zwiń spis sekcji'}
             >
               <div className="flex items-center gap-1.5">
@@ -200,7 +220,7 @@ export default function FloatingNav() {
             </button>
 
             {!isSectionsCollapsed && (
-              <nav className="floating-nav-sections animate-fadeIn" aria-label="Sekcje na tej stronie">
+              <nav id="floating-sections-list" className="floating-nav-sections" aria-label="Sekcje na tej stronie">
                 {sections.map((section) => (
                   <a
                     key={section.id}
@@ -216,7 +236,22 @@ export default function FloatingNav() {
           </div>
         )}
 
-        <nav className={`floating-nav-menu ${isOpen ? 'open' : ''}`} aria-label="Skróty nawigacji" aria-hidden={!isOpen}>
+        <nav id="floating-nav-menu" className={`floating-nav-menu ${isOpen ? 'open' : ''}`} aria-label="Menu nawigacji" inert={!isOpen}>
+          {sections.length > 0 && (
+            <div className="navdesk:hidden">
+              <div className="floating-nav-group">Na tej stronie</div>
+              {sections.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className={`floating-nav-link floating-nav-link-section${activeSectionId === section.id ? ' current' : ''}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {section.label}
+                </a>
+              ))}
+            </div>
+          )}
           {MENU_GROUPS.map((group) => (
             <React.Fragment key={group.title}>
               <div className="floating-nav-group">{group.title}</div>
@@ -224,12 +259,12 @@ export default function FloatingNav() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  tabIndex={isOpen ? 0 : -1}
                   className={`floating-nav-link${pathname === link.to ? ' current' : ''}`}
                   aria-current={pathname === link.to ? 'page' : undefined}
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
+                  {link.isNew && <New2027Tag className="ml-2" />}
                 </Link>
               ))}
             </React.Fragment>

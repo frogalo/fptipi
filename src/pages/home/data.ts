@@ -78,7 +78,7 @@ export const THEORY_MODULES: TheoryPart[] = [
     },
     connectedViz: {
       route: "/wizualizacje/fale_em",
-      label: "Symulacja: Fale EM i horyzont radiowy"
+      label: "Wizualizacja: fale EM i horyzont radiowy"
     },
     questions: [
       { num: 1, id: "q1", title: "Równania Maxwella w postaci różniczkowej i całkowej oraz wnioski fizyczne, które z nich wynikają." },
@@ -103,7 +103,7 @@ export const THEORY_MODULES: TheoryPart[] = [
     },
     connectedViz: {
       route: "/wizualizacje/technika_swiatlowodowa",
-      label: "Symulacja: Dyspersja modowa we włóknach"
+      label: "Wizualizacja: dyspersja modowa we włóknach"
     },
     questions: [
       { num: 7, id: "q7", title: "Warunki propagacji we włóknach światłowodowych i warunki brzegowe pola elektromagnetycznego." },
@@ -111,7 +111,7 @@ export const THEORY_MODULES: TheoryPart[] = [
       { num: 9, id: "q9", title: "Tłumienie we włóknach światłowodowych (absorpcja, rozpraszanie Rayleigha, straty na zgięciach)." },
       { num: 10, id: "q10", title: "Dyspersja we włóknach światłowodowych (modowa, chromatyczna materiałowa i falowodowa, polaryzacyjna PMD)." },
       { num: 11, id: "q11", title: "Kompensacja dyspersji w łączach światłowodowych (włókna DCF, siatki Bragga FBG)." },
-      { num: 12, id: "q12", title: "Budżet łącza telekomunikacyjnego (Power Budget): omówienie wszystkich zmiennych i marginesu." }
+      { num: 12, id: "q12", title: "Budżet mocy łącza telekomunikacyjnego: omówienie wszystkich zmiennych i marginesu." }
     ]
   },
   {
@@ -120,14 +120,14 @@ export const THEORY_MODULES: TheoryPart[] = [
     partNum: "Część 3",
     route: "/teoria/modulacja",
     title: "Modulacja sygnałów i multipleksacja",
-    desc: "Kryteria pomiaru jakości modulacji, wykres oka, współczynniki BER i SNR, techniki multipleksacji TDM/FDM/WDM oraz zjawisko mieszania czterofalowego (FWM).",
+    desc: "Kryteria pomiaru jakości modulacji, wykres oczkowy, współczynniki BER i SNR, techniki multipleksacji TDM/FDM/WDM oraz zjawisko mieszania czterofalowego (FWM).",
     range: "pytania 13–15",
     connectedTask: {
       route: "/zadania/3",
       label: "Zadania: Rozdział 5 (zad. 5.5.1–5.5.5)"
     },
     questions: [
-      { num: 13, id: "q13", title: "Wymień i opisz sposoby mierzenia jakości zastosowanej modulacji (BER, SNR/OSNR, wykres oka, EVM)." },
+      { num: 13, id: "q13", title: "Wymień i opisz sposoby mierzenia jakości zastosowanej modulacji (BER, SNR/OSNR, wykres oczkowy, EVM)." },
       { num: 14, id: "q14", title: "Co to jest multipleksacja i jakie są jej zastosowania (TDM, FDM, WDM, DWDM)." },
       { num: 15, id: "q15", title: "Omów zjawisko mieszania czterofalowego (FWM) w łączach optycznych i metody jego ograniczania." }
     ]
@@ -142,7 +142,7 @@ export const THEORY_MODULES: TheoryPart[] = [
     range: "pytania 16–20",
     connectedViz: {
       route: "/wizualizacje/elementy_polprzewodnikowe",
-      label: "Symulacja: Pasma złącza p-n i tranzystor MOSFET"
+      label: "Wizualizacja: pasma złącza p–n i tranzystor MOSFET"
     },
     questions: [
       { num: 16, id: "q16", title: "Półprzewodniki samoistne i domieszkowane (typu n i typu p): struktura pasmowa i domieszki." },
@@ -162,7 +162,7 @@ export const THEORY_MODULES: TheoryPart[] = [
     range: "pytania 21–28",
     connectedViz: {
       route: "/wizualizacje/nosniki_danych",
-      label: "Symulacja: Pamięci magnetyczne (HDD/GMR) i optyczne (CD-RW)"
+      label: "Wizualizacja: pamięci magnetyczne (HDD/GMR) i optyczne (CD-RW)"
     },
     questions: [
       { num: 21, id: "q21", title: "Wymień i opisz podstawowe parametry pamięci półprzewodnikowych (czas dostępu, gęstość, ulotność, cykle zapisu)." },
@@ -192,7 +192,7 @@ export const COMPUTATIONAL_TASKS = [
     route: "/zadania/2",
     title: "Rozdział 4 — Technika światłowodowa",
     range: "zad. 4.6.1 – 4.6.6",
-    desc: "Wyznaczanie apertury numerycznej (NA), znormalizowanej częstotliwości V, liczby modów prowadzonych, dyspersji chromatycznej i bilansu mocy łącza optycznego."
+    desc: "Wyznaczanie apertury numerycznej (NA), znormalizowanej częstotliwości V, liczby modów prowadzonych, dyspersji chromatycznej i budżetu mocy łącza optycznego."
   },
   {
     id: "zad3",
@@ -201,6 +201,15 @@ export const COMPUTATIONAL_TASKS = [
     title: "Rozdział 5 — Modulacja i multipleksacja",
     range: "zad. 5.5.1 – 5.5.5",
     desc: "Wyznaczanie widma i pasma sygnału zmodulowanego AM/FM (reguła Carsona), głębokości modulacji, przepustowości Shannona oraz parametrów nieliniowości FWM."
+  },
+  {
+    id: "zad4",
+    badge: "zad. 4",
+    route: "/zadania/4",
+    title: "Moduły 1–2 — Tłumienie, dyspersja i budżet mocy",
+    range: "11 zadań z modułów uzupełniających",
+    desc: "Liczba modów a okno i średnica rdzenia, krzywa dyspersji LEAF, dobór DCF/DCM, iloczyn B₀L, odległość między wzmacniaczami EDFA i minimalne wzmocnienie.",
+    isNew: true
   }
 ];
 
@@ -209,8 +218,8 @@ export const HUB_LINKS: { to: string; title: string; desc: string; action: strin
   {
     to: '/nauka',
     title: 'Fiszki i test ABCD',
-    desc: 'Powtórka pojęć i zadań z podręcznika powtarzających się na egzaminach (2017–2026) z quizem ABCD.',
-    action: 'Uruchom test',
+    desc: 'Fiszki i test ABCD z pojęć i zadań, które wracają na egzaminach 2017–2026.',
+    action: 'Zacznij powtórkę',
     primary: true,
   },
   {
@@ -222,7 +231,7 @@ export const HUB_LINKS: { to: string; title: string; desc: string; action: strin
   },
   {
     to: '/forum',
-    title: 'Wskazówki i porady',
+    title: 'Forum porad',
     desc: 'Sprawdzone taktyki, pułapki egzaminacyjne i dyskusja studentów.',
     action: 'Otwórz forum',
   },

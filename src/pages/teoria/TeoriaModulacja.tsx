@@ -5,18 +5,18 @@ import modulacja_cyfrowa_ask_fsk_psk from '../../assets/modulacja_cyfrowa_ask_fs
 import modulacja_klasyfikacja_technik_multipleksacji_wdm from '../../assets/modulacja_klasyfikacja_technik_multipleksacji_wdm.webp';
 import modulacja_podzial_trzeciego_okna_telekomunikacyjnego from '../../assets/modulacja_podzial_trzeciego_okna_telekomunikacyjnego.webp';
 import modulacja_mieszanie_czterofalowe_fwm from '../../assets/modulacja_mieszanie_czterofalowe_fwm.webp';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { PageHeader, QuestionSection, BlockFormula } from '../../components/TheoryComponents';
 import { Concept, Formula, Symbol, Explanation, Conclusion, BookAddition } from '../../components/MathBlocks';
 import Footer from '../../components/Footer';
 import TheoryNavigation from '../../components/TheoryNavigation';
+import { typesetMathJax } from '@/utils/mathjax';
 
 export default function Teoria13() {
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.MathJax) {
-      window.MathJax.typesetPromise();
-    }
+    typesetMathJax(rootRef.current);
   }, []);
 
 
@@ -39,7 +39,7 @@ export default function Teoria13() {
 
 
 
-<div className="max-w-[880px] mx-auto px-4 pt-6">
+<div ref={rootRef} className="max-w-[880px] mx-auto px-4 pt-6">
 
 <PageHeader
   subtitle="FPTiTI · wzorcowe odpowiedzi egzaminacyjne · część 3 / 5"
@@ -47,7 +47,7 @@ export default function Teoria13() {
   description="Treść wiernie wg podręcznika A. Szymańskiej (luty 2026), rozdz. 5 · rysunki oryginalne z podręcznika · numeracja pytań wg rozdz. 10"
 />
 
-<nav className="flex flex-wrap gap-2 my-[18px] mb-[30px]">
+<nav className="toc-chips navdesk:hidden my-[18px] mb-[30px]" aria-label="Spis treści strony">
   <a href="#q13" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">13 · Jakość modulacji (BER, oczko, Γ)</a>
   <a href="#q14" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">14 · Multipleksacja i zastosowania</a>
   <a href="#q15" className="font-mono text-[15px] text-txt no-underline border border-line bg-panel px-3 py-2 rounded-full hover:border-amber hover:text-amber transition-colors">15 · Mieszanie czterofalowe</a>
@@ -74,13 +74,13 @@ export default function Teoria13() {
 <Symbol symbol={String.raw`p_0`} desc="prawdopodobieństwo błędnego odebrania zera (odczytanego jako jedynka)" />
 <Symbol symbol={String.raw`p_1`} desc="prawdopodobieństwo błędnego odebrania jedynki (odczytanej jako zero)" />
 <p className="mb-[11px]"><b>Inna definicja</b> przedstawia współczynnik BER jako <b>stosunek błędnie przetransmitowanych bitów do wszystkich bitów, które wzięły udział w transmisji</b>. Maksymalna dopuszczalna wartość współczynnika BER nie jest taka sama dla wszystkich łącz — jej wartość określają specjalne normy, gdzie opisano parametry poszczególnych standardów. Wartość współczynnika <b>BER &lt; 10⁻¹² jest zgodna z zaleceniami zawartymi w normach ITU-T G.987.1</b> i oznacza, że transmisja może być uznana za poprawną, gdy nastąpi zaledwie jedno przekłamanie na jeden miliard przetransmitowanych bitów.</p>
-<div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]"><span className="font-mono text-[13px] tracking-[0.14em] uppercase block mb-2">Drobna nieścisłość w podręczniku</span>
+<div className="rounded-[10px] px-4 py-[14px] my-[14px] border bg-red/10 border-[#7d3a3a]"><span className="font-mono text-[14px] font-bold block mb-2">Drobna nieścisłość w podręczniku</span>
 <p className="mb-[11px]">Podręcznik pisze „jedno przekłamanie na jeden miliard bitów", ale 10⁻¹² to formalnie jedno przekłamanie na <b>bilion</b> (10¹²) bitów. Na egzaminie najbezpieczniej podać wzór i wartość BER&nbsp;&lt;&nbsp;10⁻¹² — liczba mówi sama za siebie.</p>
 </div>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">② Wykres oczkowy</h3>
 <p className="mb-[11px]">Przedstawia on <b>nałożone na siebie wszystkie dopuszczalne (w danej sieci) kombinacje transmitowanych bitów</b> (zer i jedynek), które tworzą charakterystyczny wykres przypominający oko.</p>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_wykres_oczkowy_parametry} alt="Wykres oczkowy"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.4. Wykres oczkowy.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_wykres_oczkowy_parametry} width={795} height={355} alt="Wykres oczkowy"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.4. Wykres oczkowy.</figcaption></figure>
 <p className="mb-[11px]"><b>Charakterystyczne wielkości opisujące wykres oczkowy:</b></p>
 <ul className="mb-3 ml-5 list-disc">
 <li className="mb-1.5"><b>szerokość wykresu oczkowego</b> — określa przedział czasowy, w którym podczas próbkowania nie występuje niebezpieczeństwo błędnego odczytu danych;</li>
@@ -103,7 +103,7 @@ export default function Teoria13() {
 <li className="mb-1.5"><b>współczynnik ekstynkcji</b> {String.raw`\(EX\)`} — obrazuje stosunek średniej wartości poziomu wysokiego sygnału do średniej wartości poziomu niskiego sygnału.</li>
 </ul>
 <p className="mb-[11px]">Analizując wyżej opisane parametry możemy dokładnie określić poprawność działania łącza:</p>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_wykresy_oczkowe_przyklady_lacza} alt="Przykładowe wykresy oczkowe"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.5. Przykładowe wykresy oczkowe dla łącz telekomunikacyjnych.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_wykresy_oczkowe_przyklady_lacza} width={680} height={338} alt="Przykładowe wykresy oczkowe"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.5. Przykładowe wykresy oczkowe dla łącz telekomunikacyjnych.</figcaption></figure>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">③ Efektywność widmowa</h3>
 <p className="mb-[11px]">Efektywność widmowa {String.raw`\(\Gamma\)`} określa <b>ilość informacji w bit/s, jaka może zostać przesłana na jednostkę pasma wyrażoną w Hz</b>:</p>
@@ -114,8 +114,8 @@ export default function Teoria13() {
 
 <BookAddition title="Kontekst do „kombinacji pytań” — czym jest modulacja (str. 36–38)">
 <p className="mb-[11px]"><b>Modulacja to zmiana parametrów jednego sygnału (fali) przez inny sygnał (falę).</b> Fala, która podlega zmianom, nazywa się <b>falą nośną</b>, natomiast ta, która na nią oddziałuje — <b>falą informacyjną</b>. Celem modulacji jest <b>dopasowanie sygnału zmodulowanego do parametrów toru transmisyjnego</b>. Fala zmodulowana jest końcowym efektem procesu modulacji fali nośnej przez falę modulującą i jest przesyłana od nadajnika do odbiornika. Zmodulowany sygnał jest <b>bardziej odporny na zakłócenia, przesłuchy</b>, a ponadto w tym samym paśmie można przesłać wiele informacji równocześnie.</p>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_analogowa_am_fm_pm} alt="Modulacja analogowa"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.1. Modulacja sygnału analogowego: a) fala nośna, b) sygnał analogowy, c) sygnał zmodulowany.</figcaption></figure>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_cyfrowa_ask_fsk_psk} alt="Modulacja cyfrowa"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.2. Modulacja sygnału cyfrowego: a) fala nośna, b) sygnał cyfrowy, c) sygnał zmodulowany.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_analogowa_am_fm_pm} width={835} height={73} alt="Modulacja analogowa"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.1. Modulacja sygnału analogowego: a) fala nośna, b) sygnał analogowy, c) sygnał zmodulowany.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_cyfrowa_ask_fsk_psk} width={775} height={75} alt="Modulacja cyfrowa"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.2. Modulacja sygnału cyfrowego: a) fala nośna, b) sygnał cyfrowy, c) sygnał zmodulowany.</figcaption></figure>
 <p className="mb-[11px]">Systemy modulacji dzielimy na trzy grupy: <b>analogowe, impulsowe i cyfrowe</b>. Do analogowych zaliczamy <b>modulację amplitudy</b> (kodowanie sygnału informacyjnego w chwilowych zmianach amplitudy sygnału nośnego; współczynnik głębokości modulacji {String.raw`\(m=\frac{M}{C}\)`}, gdzie M — amplituda sygnału modulującego, C — amplituda sygnału nośnego; sygnał składa się z fali nośnej oraz <b>wstęgi górnej</b> (F+f) i <b>wstęgi dolnej</b> (F−f)) oraz <b>modulację kąta</b>: <b>modulację częstotliwości FM</b> i <b>modulację fazy PM</b> (amplituda stała, modulowany jest kąt). <b>Dla modulacji PM dewiacja częstotliwości jest proporcjonalna do częstotliwości, natomiast dla modulacji FM dewiacja jest niezależna od częstotliwości.</b> Poza modulacjami prostymi występują modulacje mieszane, np. AM-PM. Dobór typu modulacji jest uzależniony przede wszystkim od odporności na szum i zakłócenia wykorzystywanego kanału transmisyjnego.</p>
 <p className="mb-[11px]">W telekomunikacji optycznej, gdy źródłem mocy jest laser, rozróżniamy: <b>modulację bezpośrednią</b> (poprzez zmianę warunków zasilania lasera) i <b>modulację zewnętrzną</b> (odbywa się poza laserem — sygnał jest transmitowany przez modulator i zmienia swoje parametry). Z punktu widzenia tego, co modulujemy w optycznej fali nośnej: <b>modulacja pola</b> i <b>modulacja mocy</b>.</p>
 </BookAddition>
@@ -140,7 +140,7 @@ export default function Teoria13() {
 <li className="mb-1.5"><b>CDMA</b> (ang. Code Division Multiple Access) — zastosowanie kodowania transmitowanych sygnałów.</li>
 <li className="mb-1.5"><b>WDM</b> (ang. Wavelenght-Division Multiplexing) — w łączach światłowodowych, gdy odstęp między nośnymi jest duży (GHz). Gdy częstotliwości nośne zbliżają się do siebie — <b>DWDM</b> (ang. Dense Wavelenght-Division Multiplexing). Zmniejszając odstęp dochodzimy do zwielokrotnienia <b>DFDM</b> (ang. Dense Frequency-Division Multiplexing).</li>
 </ul>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_klasyfikacja_technik_multipleksacji_wdm} alt="Klasyfikacja technik multipleksacji"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.6. Klasyfikacja technik multipleksacji w zależności od odstępu między nośnymi.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_klasyfikacja_technik_multipleksacji_wdm} width={525} height={190} alt="Klasyfikacja technik multipleksacji"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.6. Klasyfikacja technik multipleksacji w zależności od odstępu między nośnymi.</figcaption></figure>
 <p className="mb-[11px]">Zwielokrotnienie w domenie długości fali i częstotliwości fali związane jest zależnością:</p>
 <BlockFormula tag="(5.4.1)" tex={String.raw`\lambda\nu=\frac{c}{n}`} />
 <Symbol symbol={String.raw`\lambda`} desc="długość fali świetlnej w próżni" />
@@ -150,7 +150,7 @@ export default function Teoria13() {
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">DWDM — podział trzeciego okna</h3>
 <p className="mb-[11px]">W telekomunikacji <b>trzecie okno transmisyjne zostało podzielone na potrzeby techniki DWDM na częstotliwości nośne począwszy od 193,1&nbsp;THz, w prawo i lewo co 200&nbsp;GHz, 100&nbsp;GHz, 50&nbsp;GHz czy 25&nbsp;GHz</b> — tzw. odstęp międzykanałowy.</p>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_podzial_trzeciego_okna_telekomunikacyjnego} alt="Podział trzeciego okna"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.7. Podział trzeciego okna na częstotliwości nośne.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_podzial_trzeciego_okna_telekomunikacyjnego} width={715} height={180} alt="Podział trzeciego okna"/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.7. Podział trzeciego okna na częstotliwości nośne.</figcaption></figure>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Ograniczenia — przesłuchy</h3>
 <p className="mb-[11px]"><b>Im mniejsza jest odległość między kanałami, tym więcej dodatkowych kanałów może być przesyłanych w łączu.</b> Niestety zmniejszanie tej odległości powoduje <b>nasilenie się zjawisk nieliniowych, głównie mieszania czterofalowego — FWM</b> (ang. Four Wave Mixing). W wyniku czego w łączu pojawiają się <b>przesłuchy między kanałami</b>. Moc całkowita w kanale jest definiowana następująco:</p>
@@ -184,7 +184,7 @@ export default function Teoria13() {
 <Symbol symbol={String.raw`L`} desc="liczba powstałych fal wtórnych (produktów nieliniowych FWM)" />
 <Symbol symbol={String.raw`N`} desc="liczba transmitowanych fal podstawowych (kanałów)" />
 <p className="mb-[11px]">Dla dwóch fal o bliskich częstotliwościach {String.raw`\(f_1\)`} i {String.raw`\(f_2\)`} w wyniku mieszania powstają dodatkowo <b>dwie składowe o częstotliwościach {String.raw`\(2f_1-f_2\)`} i {String.raw`\(2f_2-f_1\)`}</b>:</p>
-<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_mieszanie_czterofalowe_fwm} alt="Mieszanie czterofalowe" style={{ "maxWidth": "280px" }}/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.8. Mieszanie czterofalowe dla dwóch częstotliwości f₁ i f₂.</figcaption></figure>
+<figure className="my-4 mx-auto text-center bg-white rounded-[10px] p-[14px] border border-line max-w-[680px]"><img loading="lazy" decoding="async" src={modulacja_mieszanie_czterofalowe_fwm} width={215} height={121} alt="Mieszanie czterofalowe" style={{ maxWidth: "min(280px, 100%)" }}/><figcaption className="font-mono text-[13px] text-[#555] mt-2 ">Rysunek 5.8. Mieszanie czterofalowe dla dwóch częstotliwości f₁ i f₂.</figcaption></figure>
 <p className="mb-[11px]">W tym przypadku łatwo jest odfiltrować nieużyteczne sygnały. Jednak przypadek, kiedy mamy do czynienia tylko z dwoma częstotliwościami, jest daleki od rzeczywistości. <b>Fale podstawowe, jak i wtórne rozchodzą się w tym samym kierunku, a moc fal wtórnych rośnie kosztem fal podstawowych.</b> Ponadto w zależności od tego, czy odległość między kanałami jest równa czy nie, fale te będą się częściowo pokrywały lub nie, co w efekcie końcowym będzie miało wpływ na jakość otrzymanego sygnału. Część fal podstawowych będzie miała mniejszą moc i dodatkowo powstaną nowe fale. <b>W efekcie pojawi się tłumienie i przesłuchy.</b></p>
 
 <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Jak eliminować FWM</h3>

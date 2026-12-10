@@ -20,7 +20,7 @@ export default function CommentItem({ comment, liked, liking, onLike }: CommentI
           {comment.author}
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[13px] text-muted/60">{formatDate(comment.created_at)}</span>
+          <span className="font-mono text-[13px] text-muted">{formatDate(comment.created_at)}</span>
           <button
             type="button"
             onClick={onLike}
@@ -29,7 +29,7 @@ export default function CommentItem({ comment, liked, liking, onLike }: CommentI
             title={liked ? 'Cofnij polubienie komentarza' : 'Polub ten komentarz'}
             className={`flex items-center gap-1 px-2 py-0.5 rounded-md border font-mono text-[14px] transition-all cursor-pointer ${
               liked
-                ? 'bg-amber text-ink border-amber font-bold shadow-xs'
+                ? 'bg-amber text-on-accent border-amber font-bold shadow-xs'
                 : 'bg-panel/60 border-line text-muted hover:text-txt hover:border-amber/50'
             }`}
           >

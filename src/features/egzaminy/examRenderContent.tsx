@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderCallout } from './render/callout';
 import { extractPipeline, isDisplayFormula, isTableRow, parseTableRow, renderInline } from './render/inline';
 import { renderList, type ListItem, type ListRootItem, type ListState } from './render/list';
@@ -77,6 +77,8 @@ export function renderContent(text: string): ReactNode {
     else list.items.push(item);
   };
 
+  // Podtytuł „…:” jest o poziom niżej niż ostatni nagłówek (domyślnie h4 pod h3 karty zadania)
+  let subLevel: 4 | 5 = 4;
   text.split('\n').forEach((line, lineIdx) => {
     const trimmed = line.trim();
     const k = `line-${lineIdx}`;
@@ -133,6 +135,7 @@ export function renderContent(text: string): ReactNode {
 
     if (trimmed.startsWith('## ')) {
       flushAll(k);
+      subLevel = 4;
       elements.push(
         <div key={`h2-${lineIdx}`} className="mt-7 mb-3.5 pt-1">
           <div className="bg-ink2/60 px-3.5 py-2 rounded-lg">
@@ -147,6 +150,7 @@ export function renderContent(text: string): ReactNode {
 
     if (trimmed.startsWith('### ')) {
       flushAll(k);
+      subLevel = 5;
       elements.push(
         <h4
           key={`h3-${lineIdx}`}
@@ -188,9 +192,11 @@ export function renderContent(text: string): ReactNode {
     ) {
       flushAll(k);
       elements.push(
-        <h5 key={`subh-${lineIdx}`} className="text-[16px] font-semibold text-txt mt-3.5 mb-1.5 font-sans">
-          {renderInline(trimmed)}
-        </h5>
+        createElement(
+          `h${subLevel}`,
+          { key: `subh-${lineIdx}`, className: 'text-[16px] font-semibold text-txt mt-3.5 mb-1.5 font-sans' },
+          renderInline(trimmed)
+        )
       );
       return;
     }

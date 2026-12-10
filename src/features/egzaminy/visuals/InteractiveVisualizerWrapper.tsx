@@ -1,4 +1,72 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+
+export interface VisualizerTabOption<T extends string> {
+  id: T;
+  label: string;
+  panelId?: string;
+  tabId?: string;
+}
+
+/** Wzorzec ARIA tabs zgodny z ModeTabs: roving tabIndex + strzałki ←/→, Home/End. */
+export function VisualizerTabs<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: readonly VisualizerTabOption<T>[];
+  onChange: (next: T) => void;
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const current = options.findIndex((o) => o.id === value);
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (current + 1) % options.length;
+    else if (e.key === 'ArrowLeft') next = (current - 1 + options.length) % options.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = options.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    onChange(options[next].id);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div
+      role="tablist"
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      className="flex items-center gap-1.5 p-1 rounded-xl bg-ink/80 border border-line"
+    >
+      {options.map((opt, idx) => {
+        const selected = value === opt.id;
+        return (
+          <button
+            key={opt.id}
+            ref={(el) => {
+              refs.current[idx] = el;
+            }}
+            type="button"
+            role="tab"
+            id={opt.tabId}
+            aria-selected={selected}
+            aria-controls={opt.panelId}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(opt.id)}
+            className={`font-mono text-[14px] px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              selected ? 'bg-amber text-on-accent font-bold shadow-sm' : 'text-muted hover:text-txt'
+            }`}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 interface InteractiveVisualizerWrapperProps {
   title: string;
@@ -31,14 +99,14 @@ export default function InteractiveVisualizerWrapper({
         );
       case 'eye':
         return (
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-cyan-400">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-blue">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
         );
       case 'pipeline':
         return (
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-emerald-400">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-green">
             <rect x="3" y="3" width="6" height="6" rx="1"></rect>
             <rect x="15" y="15" width="6" height="6" rx="1"></rect>
             <path d="M9 6h6a3 3 0 0 1 3 3v6"></path>
@@ -46,7 +114,7 @@ export default function InteractiveVisualizerWrapper({
         );
       case 'wave':
         return (
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-purple-400">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-violet">
             <path d="M2 12s3-7 7-7 5 14 8 14 5-7 5-7"></path>
           </svg>
         );
@@ -63,7 +131,7 @@ export default function InteractiveVisualizerWrapper({
   };
 
   return (
-    <div className="my-5 rounded-2xl border border-line/80 bg-linear-to-b from-panel via-ink2/90 to-panel/80 overflow-hidden shadow-lg transition-all">
+    <div className="viz-root my-5 rounded-2xl border border-line/80 bg-linear-to-b from-panel via-ink2/90 to-panel/80 overflow-hidden shadow-lg transition-all">
       {/* Toggle Banner / Header */}
       <div
         onClick={() => setIsOpen(prev => !prev)}
@@ -92,7 +160,7 @@ export default function InteractiveVisualizerWrapper({
                 {badge}
               </span>
               <span className={`font-mono text-[13px] px-2 py-0.5 rounded-md border ${
-                isOpen ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : 'bg-muted/10 text-muted border-line/50'
+                isOpen ? 'bg-green/15 text-green border-green/35' : 'bg-ink2 text-muted border-line'
               }`}>
                 {isOpen ? 'Włączony' : 'Domyślnie wyłączony'}
               </span>
@@ -119,7 +187,7 @@ export default function InteractiveVisualizerWrapper({
             className={`font-mono text-[14px] px-3.5 py-1.5 rounded-xl border font-bold flex items-center gap-2 transition-all cursor-pointer ${
               isOpen
                 ? 'bg-ink border-line text-muted hover:text-txt hover:border-amber/50'
-                : 'bg-amber text-ink border-amber shadow-[0_2px_10px_rgba(244,165,42,0.25)] hover:brightness-110'
+                : 'bg-amber text-on-accent border-amber shadow-[0_2px_10px_rgba(244,165,42,0.25)] hover:brightness-110'
             }`}
           >
             {isOpen ? (

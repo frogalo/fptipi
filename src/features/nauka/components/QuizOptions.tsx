@@ -19,12 +19,12 @@ function optionStyles(state: { eliminated: boolean; submitted: boolean; correct:
       letter: 'bg-ink2/30 border-line/20 text-muted/30',
     };
   if (state.submitted && state.correct)
-    return { button: 'border-green bg-green/10 text-txt ring-1 ring-green', letter: 'bg-green text-ink font-bold' };
+    return { button: 'border-green bg-green/10 text-txt ring-1 ring-green', letter: 'bg-green text-on-accent font-bold' };
   if (state.submitted && state.selected)
-    return { button: 'border-red bg-red/10 text-txt ring-1 ring-red', letter: 'bg-red text-ink font-bold' };
-  if (state.submitted) return { button: 'border-line/40 bg-panel/30 text-muted opacity-60', letter: 'bg-ink border-line text-muted' };
+    return { button: 'border-red bg-red/10 text-txt ring-1 ring-red', letter: 'bg-red text-on-accent font-bold' };
+  if (state.submitted) return { button: 'border-line/60 bg-ink2/40 text-muted', letter: 'bg-ink border-line text-muted' };
   if (state.selected)
-    return { button: 'border-amber bg-amber/10 text-txt ring-1 ring-amber', letter: 'bg-amber text-ink font-bold' };
+    return { button: 'border-amber bg-amber/10 text-txt ring-1 ring-amber', letter: 'bg-amber text-on-accent font-bold' };
   return {
     button: 'border-line bg-panel2/60 hover:bg-ink2 hover:border-amber/40 text-txt',
     letter: 'bg-ink border-line text-muted',

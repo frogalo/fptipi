@@ -28,6 +28,10 @@ export default function LazyImage({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setModalOpen(false);
+      } else if (e.key === 'Tab') {
+        // Jedyny fokusowalny element podglądu to „Zamknij” — fokus nie ucieka pod nakładkę
+        e.preventDefault();
+        closeRef.current?.focus();
       }
     };
 
@@ -36,8 +40,12 @@ export default function LazyImage({
     window.addEventListener('keydown', handleKeyDown);
     closeRef.current?.focus();
     const trigger = triggerRef.current;
+    // Treść strony pod podglądem jest nieaktywna dla czytników i klawiatury
+    const root = document.getElementById('root');
+    root?.setAttribute('inert', '');
 
     return () => {
+      root?.removeAttribute('inert');
       document.body.style.overflow = originalOverflow;
       window.removeEventListener('keydown', handleKeyDown);
       trigger?.focus();
@@ -73,8 +81,17 @@ export default function LazyImage({
         title={zoomable ? 'Kliknij, aby powiększyć' : undefined}
       >
         {!loaded && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Radio size="sm" color="var(--color-amber)" speed={0.4} />
+          <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+            <Radio
+              size="sm"
+              color="var(--color-amber)"
+              speed={0.4}
+              role="presentation"
+              aria-live="off"
+              aria-busy={false}
+              aria-hidden="true"
+              aria-label="Ładowanie rysunku"
+            />
           </div>
         )}
         <img

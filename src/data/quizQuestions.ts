@@ -3,6 +3,8 @@ export interface QuizQuestion {
   category: 'fale_em' | 'swiatlowody' | 'modulacja' | 'polprzewodniki' | 'pamieci' | 'zadania_wzory';
   categoryLabel: string;
   tier: 'tier1' | 'tier2';
+  /** Pytanie z modułów uzupełniających (od semestru 2027). */
+  isNew2027?: boolean;
   question: string;
   options: [string, string, string, string];
   correctIndex: number; // 0..3
@@ -1620,5 +1622,159 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     tip: 'R₁ ≈ 2,49 m, R₂ = √2·R₁ ≈ 3,52 m.',
     relatedRoute: '/egzaminy?year=2018&term=Z1&group=B'
+  }
+  ,
+  // =========================================================================
+  // 7. OD 2027 — MODUŁY UZUPEŁNIAJĄCE (tłumienie i dyspersja, budżet mocy)
+  // =========================================================================
+  {
+    id: 'm2027-pmd',
+    category: 'swiatlowody',
+    categoryLabel: 'Światłowody i budżet mocy',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Jak opóźnienie wywołane dyspersją polaryzacyjną (PMD) zależy od długości włókna \\(L\\)?',
+    options: [
+      'Rośnie liniowo: \\(\\Delta\\tau = D_P L\\)',
+      'Rośnie jak pierwiastek: \\(\\Delta\\tau = D_P\\sqrt{L}\\)',
+      'Rośnie kwadratowo: \\(\\Delta\\tau = D_P L^2\\)',
+      'Nie zależy od długości'
+    ],
+    correctIndex: 1,
+    explanation: 'PMD ma charakter statystyczny (raz się sumuje, raz niweluje), więc rośnie jak \\(\\sqrt{L}\\), a \\(D_P = 0{,}1\\ldots1\\ \\mathrm{ps/\\sqrt{km}}\\).',
+    flashcardFront: 'PMD — wzór i typowa wartość \\(D_P\\):',
+    flashcardBack: [
+      '\\(\\Delta\\tau = D_P\\sqrt{L}\\), \\(D_P = 0{,}1\\ldots1\\ \\mathrm{ps/\\sqrt{km}}\\).',
+      'Przyczyna: asymetria włókna (produkcja, naprężenia) → dwa mody \\(HE_{11}\\) mają różne \\(\\beta\\).'
+    ],
+    tips: ['Efekt ma charakter statystyczny.', 'Jednostka zawiera \\(\\sqrt{\\mathrm{km}}\\).', 'Dyspersja chromatyczna rośnie liniowo, PMD wolniej.'],
+    tip: 'Δτ = D_P·√L.',
+    relatedRoute: '/teoria/swiatlowody#q10'
+  },
+  {
+    id: 'm2027-fbg-vs-dcf',
+    category: 'swiatlowody',
+    categoryLabel: 'Światłowody i budżet mocy',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Która cecha dotyczy kompensacji siatką Bragga, a NIE światłowodem DCF?',
+    options: [
+      'Kompensuje jednocześnie wiele kanałów WDM',
+      'Ma duże tłumienie, rosnące z długością kompensowanego odcinka',
+      'Jest elementem odbiciowym, wymaga cyrkulatora, a jedna siatka kompensuje jeden laser',
+      'Jest sprzedawana na metry'
+    ],
+    correctIndex: 2,
+    explanation: 'Siatka Bragga odbija zadaną długość fali, więc potrzebny jest cyrkulator trzyportowy (≤ 1 dB). Razem tracą ≤ 1,5 dB, ale każdy laser wymaga osobnej siatki.',
+    flashcardFront: 'Siatka Bragga vs DCF — wady i zalety:',
+    flashcardBack: [
+      'FBG: małe straty (≤ 1,5 dB z cyrkulatorem), ale 1 siatka = 1 kanał, nie da się przestroić.',
+      'DCF: wiele kanałów naraz, łatwa rozbudowa, ale duże tłumienie.'
+    ],
+    tips: ['Siatka działa „w odbiciu”.', 'Potrzebny jest element 1→2→3.', 'Myśl o dołączaniu kolejnych laserów.'],
+    tip: 'FBG = odbicie + cyrkulator + 1 kanał.',
+    relatedRoute: '/teoria/swiatlowody#q11'
+  },
+  {
+    id: 'm2027-ideal-receiver',
+    category: 'swiatlowody',
+    categoryLabel: 'Światłowody i budżet mocy',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Ile średnio fotonów na bit potrzebuje odbiornik idealny, aby uzyskać \\(BER < 10^{-9}\\)?',
+    options: ['1', '10', '200–1000', '6000'],
+    correctIndex: 1,
+    explanation: 'Z rozkładu Poissona \\(BER = \\tfrac{1}{2}e^{-2\\bar n}\\), więc \\(\\bar n \\approx 10\\). Rzeczywiste odbiorniki (szumy) potrzebują 125–6000 fotonów/bit.',
+    flashcardFront: 'Odbiornik idealny — skąd 10 fotonów/bit?',
+    flashcardBack: [
+      'Poisson: \\(P_1(0)=e^{-n_a}\\), \\(BER=\\tfrac{1}{2}e^{-2\\bar n}<10^{-9}\\Rightarrow\\bar n\\approx 10\\).',
+      'Czułość: \\(P_R = \\bar n\\,hf\\,B_0\\).'
+    ],
+    tips: ['Liczba fotonów ma rozkład Poissona.', 'Błąd = zero fotonów przy nadanej „1”.', '\\(\\ln(5\\cdot10^8)\\approx 20\\).'],
+    tip: '10 fotonów/bit (idealnie).',
+    relatedRoute: '/teoria/swiatlowody#q12'
+  },
+  {
+    id: 'm2027-reach-bitrate',
+    category: 'swiatlowody',
+    categoryLabel: 'Światłowody i budżet mocy',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Jak zasięg łącza \\(L\\) zależy od przepływności \\(B_0\\) dla dużych \\(B_0\\)?',
+    options: [
+      'Maleje logarytmicznie (ogranicza tłumienie)',
+      'Jest odwrotnie proporcjonalny do \\(B_0\\) (ogranicza dyspersja)',
+      'Nie zależy od \\(B_0\\)',
+      'Rośnie z \\(B_0\\)'
+    ],
+    correctIndex: 1,
+    explanation: 'Dla małych \\(B_0\\) zasięg ogranicza tłumienie: \\(L = L_0 - \\tfrac{10}{\\alpha}\\log B_0\\). Dla dużych dominuje dyspersja: \\(B_0L = \\mathrm{const}\\), czyli \\(L\\propto 1/B_0\\).',
+    flashcardFront: 'Zasięg łącza a przepływność — dwa reżimy:',
+    flashcardBack: [
+      'Małe \\(B_0\\): tłumienie, \\(L = L_0 - \\frac{10}{\\alpha}\\log B_0\\) (10× \\(B_0\\) → −10/α km).',
+      'Duże \\(B_0\\): dyspersja, \\(\\sigma_\\tau \\le \\frac{1}{4B_0}\\Rightarrow B_0L=\\mathrm{const}\\).'
+    ],
+    tips: ['Są dwa kryteria: mocy i szerokości impulsu.', 'Przy dużych prędkościach impulsy są krótkie.', 'Iloczyn \\(B_0L\\) jest stały.'],
+    tip: 'Duże B₀ → L ∝ 1/B₀.',
+    relatedRoute: '/teoria/swiatlowody#q12'
+  },
+  {
+    id: 'm2027-b0l-smf',
+    category: 'zadania_wzory',
+    categoryLabel: 'Zadania i wzory egzaminacyjne',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Iloczyn \\(B_0L\\) dla SMF przy 1550 nm (\\(D = 18\\ \\mathrm{ps/(km\\cdot nm)}\\), \\(\\sigma_\\lambda = 1\\ \\mathrm{nm}\\)) wynosi ok.:',
+    options: ['7,5 Mb/s·km', '1,1 Gb/s·km', '14 Gb/s·km', '250 Gb/s·km'],
+    correctIndex: 2,
+    explanation: '\\(B_0L = \\frac{1}{4|D|\\sigma_\\lambda} = \\frac{1}{4\\cdot 18\\cdot 10^{-12}}\\approx 1{,}4\\cdot10^{10}\\ \\mathrm{b/s\\cdot km}\\). 7,5 Mb/s·km to MMF skokowy, 1,1 Gb/s·km to MMF gradientowy, a 250 Gb/s·km to SMF przy 1300 nm.',
+    flashcardFront: 'Iloczyny \\(B_0L\\) z Modułu 2:',
+    flashcardBack: [
+      'MMF skok.: \\(c/(2(n_1-n_2))\\) = 7,5 Mb/s·km; grad.: \\(cn_1/(n_1-n_2)^2\\) = 1,1 Gb/s·km.',
+      'SMF: \\(1/(4|D|\\sigma_\\lambda)\\): 250 (1300 nm), 14 (1550 nm), 63 Gb/s·km (LEAF).'
+    ],
+    tips: ['Kryterium: \\(\\sigma_\\tau \\le 1/(4B_0)\\).', '\\(1/(4\\cdot 18)\\approx 0{,}014\\).', 'ps → \\(10^{-12}\\).'],
+    tip: '≈ 14 Gb/s·km.',
+    relatedRoute: '/zadania/4#t7'
+  },
+  {
+    id: 'm2027-dcf38-length',
+    category: 'zadania_wzory',
+    categoryLabel: 'Zadania i wzory egzaminacyjne',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Ile km włókna DCF38 (\\(D = -38\\)) skompensuje 100 km włókna LEAF (\\(D = 4\\ \\mathrm{ps/(km\\cdot nm)}\\))?',
+    options: ['ok. 3,8 km', 'ok. 10,5 km', 'ok. 38 km', 'ok. 100 km'],
+    correctIndex: 1,
+    explanation: '\\(L_{DCF} = -\\frac{L_{SMF}D_{SMF}}{D_{DCF}} = \\frac{100\\cdot 4}{38}\\approx 10{,}5\\ \\mathrm{km}\\).',
+    flashcardFront: 'Długość DCF — wzór:',
+    flashcardBack: ['\\(L_{SMF}D_{SMF} + L_{DCF}D_{DCF} = 0\\)', 'LEAF 100 km + DCF38 → ok. 10,5 km.'],
+    tips: ['Suma dyspersji ma wynieść zero.', '\\(100\\cdot 4 = 400\\ \\mathrm{ps/nm}\\).', '\\(400/38\\approx 10{,}5\\).'],
+    tip: '≈ 10,5 km.',
+    relatedRoute: '/zadania/4#t5'
+  },
+  {
+    id: 'm2027-amp-spacing',
+    category: 'zadania_wzory',
+    categoryLabel: 'Zadania i wzory egzaminacyjne',
+    tier: 'tier2',
+    isNew2027: true,
+    question: 'Dlaczego z siatką Bragga odległość między wzmacniaczami EDFA wychodzi większa niż z DCF (Moduł 2: ok. 117 km vs ok. 111 km)?',
+    options: [
+      'Siatka Bragga wzmacnia sygnał',
+      'Siatka ma stałe, małe straty (≤ 1,5 dB), a tłumienie DCF rośnie z długością kompensowanego odcinka',
+      'DCF zwiększa dyspersję',
+      'Siatka Bragga nie wymaga złączy'
+    ],
+    correctIndex: 1,
+    explanation: 'W bilansie \\(G \\ge P_C + \\alpha_{SMF}L + \\alpha_{DCF}L_{DCF} + P_m\\) człon DCF rośnie z \\(L\\) (\\(L_{DCF}\\propto L\\)), a siatka wnosi stałe ok. 1 dB.',
+    flashcardFront: 'Bilans segmentu EDFA–EDFA:',
+    flashcardBack: [
+      '\\(G\\ge P_C+\\alpha_{SMF}L_{SMF}+\\alpha_{DCF}L_{DCF}+P_m\\)',
+      '\\(P_C=(L/L_s-1)A_s+mA_{zl}\\); EDFA co 30–120 km, regeneratory 3R co 50–600 km.'
+    ],
+    tips: ['Porównaj człony bilansu.', '\\(L_{DCF}\\) zależy od \\(L_{SMF}\\).', 'Siatka + cyrkulator ≈ 1–1,5 dB.'],
+    tip: 'Straty FBG są stałe, straty DCF rosną z L.',
+    relatedRoute: '/zadania/4#t10'
   }
 ];

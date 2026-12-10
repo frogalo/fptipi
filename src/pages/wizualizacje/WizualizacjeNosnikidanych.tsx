@@ -1,68 +1,39 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import Footer from '../../components/Footer';
+import { VizPageHeader, VizToc } from '../../features/wizualizacje/ui';
+import PitsAndLands from '../../features/wizualizacje/nosniki/PitsAndLands';
+import SpotAndDensity from '../../features/wizualizacje/nosniki/SpotAndDensity';
+import PhaseChange from '../../features/wizualizacje/nosniki/PhaseChange';
+import MagnetoOptic from '../../features/wizualizacje/nosniki/MagnetoOptic';
+import Hysteresis from '../../features/wizualizacje/nosniki/Hysteresis';
+import MagneticRecording from '../../features/wizualizacje/nosniki/MagneticRecording';
+
+const TOC = [
+  { id: 'pity', label: 'Pity i landy' },
+  { id: 'cd-dvd', label: 'CD / DVD / Blu-ray' },
+  { id: 'cd-rw', label: 'CD-RW' },
+  { id: 'cd-mo', label: 'CD-MO' },
+  { id: 'histereza', label: 'Pętla histerezy' },
+  { id: 'glowica-gmr', label: 'Zapis i głowica GMR' },
+];
 
 export default function WizualizacjeNosnikidanych() {
-
-  useEffect(() => {
-    if (window.MathJax) {
-      window.MathJax.typesetPromise();
-    }
-  }, []);
-
-
-
   return (
-    <>
-      
-<div className="max-w-[880px] mx-auto px-4 pt-6" style={{ "maxWidth": "1100px" }}>
+    <div className="max-w-[960px] mx-auto px-4 pt-6">
+      <VizPageHeader
+        title="Nośniki danych — pamięć optyczna i magnetyczna"
+        lede="Interaktywne modele zapisu i odczytu: interferencja na pitach, plamka lasera CD/DVD, przemiana fazowa CD-RW, zapis magnetooptyczny, histereza i głowica GMR (podręcznik, rozdz. 8–9)."
+      />
+      <VizToc items={TOC} />
 
-<header className="page-header">
-  <h1 className="page-title">Nośniki Danych — pamięć optyczna i magnetyczna</h1>
-  <p className="page-lede">Interaktywne diagramy zapisu i odczytu danych</p>
-</header>
+      <PitsAndLands />
+      <SpotAndDensity />
+      <PhaseChange />
+      <MagnetoOptic />
+      <Hysteresis />
+      <MagneticRecording />
 
-<div className="data-grid">
-    
-    <div className="data-panel">
-        <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Pamięć Optyczna (CD-RW)</h3>
-        <div className="cd-disk">
-            <div className="cd-hole"></div>
-        </div>
-
-        <p className="desc mb-[11px]">Zmiana struktury z krystalicznej (Land) na amorficzną (Pit). Laser zmienia fazę stopu. Przejście oznacza "1", brak zmiany "0".</p>
-
-        <div className="phase-track">
-            <div className="bit land">LAND</div>
-            <div className="bit pit">PIT</div>
-            <div className="bit pit">PIT</div>
-            <div className="bit land">LAND</div>
-            <div className="bit land">LAND</div>
-        </div>
+      <Footer>FPTiTI · Wizualizacje interaktywne · Nośniki danych (rozdz. 8–9)</Footer>
     </div>
-
-    
-    <div className="data-panel">
-        <h3 className="text-base text-amber-soft font-semibold mt-5 mb-2 font-mono tracking-wide">Pamięć Magnetyczna (HDD)</h3>
-        <p className="desc mb-[11px]" style={{ "marginBottom": "2rem" }}>Zapis przez zmianę polaryzacji domen magnetycznych (Temperatura Curie + pole głowicy). <br/><strong style={{ "color": "var(--amber)" }}>Najedź myszką na domenę, aby zmienić jej polaryzację!</strong></p>
-
-        <div className="hdd-surface">
-            <div className="head"></div>
-            
-            <div className="domain" style={{ "transform": "rotate(180deg)" }}><span>S</span><span>N</span></div>
-            <div className="domain"><span>N</span><span>S</span></div>
-            <div className="domain"><span>N</span><span>S</span></div>
-            <div className="domain" style={{ "transform": "rotate(180deg)" }}><span>S</span><span>N</span></div>
-            <div className="domain"><span>N</span><span>S</span></div>
-        </div>
-
-        <p className="desc mb-[11px]" style={{ "marginTop": "3rem" }}>Odczyt realizowany jest m.in. przez głowice wykorzystujące efekt <strong>Gigantycznej Magnetorezystancji (GMR)</strong> - opór elektryczny głowicy zależy od kierunku namagnesowania mijanej domeny.</p>
-    </div>
-</div>
-<Footer>FPTiTI · Wizualizacje interaktywne · Pamięć Optyczna i Magnetyczna</Footer>
-</div>
-    
-
-
-    </>
   );
 }

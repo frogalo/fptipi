@@ -11,8 +11,16 @@ import React from 'react';
 
 export function BlockHeader({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-10 mb-3 font-mono text-[15px] tracking-[0.16em] uppercase text-amber border-b border-line pb-1.5">
-      {children}
+    <h2 className="mt-10 mb-3 border-b border-line pb-2 font-serif text-[22px] sm:text-[24px] font-semibold leading-snug text-txt">
+      {typeof children === 'string' && children.includes(' · ') ? (
+        <>
+          <span className="font-mono text-[0.8em] font-bold text-amber">{children.split(' · ')[0]}</span>
+          <span aria-hidden="true" className="text-muted"> · </span>
+          {children.split(' · ').slice(1).join(' · ')}
+        </>
+      ) : (
+        children
+      )}
     </h2>
   );
 }
@@ -31,7 +39,7 @@ export function Card({ id, title, tier1, children }: CardProps) {
     <section className="border border-line bg-panel rounded-xl px-5 py-4">
       <h3 className="flex items-baseline gap-2.5 mb-3">
         <span
-          className={`font-mono font-bold text-ink rounded-md px-[7px] py-px text-[15px] whitespace-nowrap ${tier1 ? 'bg-green' : 'bg-amber'}`}
+          className={`font-mono font-bold text-on-accent rounded-md px-[7px] py-px text-[15px] whitespace-nowrap ${tier1 ? 'bg-green' : 'bg-amber'}`}
         >
           {id}
         </span>
@@ -61,8 +69,8 @@ export function Note({ term, children }: { term?: React.ReactNode; children?: Re
 /** Jedna, wspólna ramka „zapamiętaj” (kluczowy fakt, pułapka, ostrzeżenie). */
 export function Key({ children, label = 'Zapamiętaj' }: { children: React.ReactNode; label?: string }) {
   return (
-    <div className="my-3 rounded-r-lg border-l-[3px] border-amber bg-amber/10 px-3.5 py-2 text-[17px] leading-relaxed text-txt">
-      <span className="block font-mono text-[12px] uppercase tracking-[0.14em] text-amber mb-0.5">{label}</span>
+    <div className="my-3 rounded-lg border border-amber/35 bg-amber/10 px-3.5 py-2 text-[17px] leading-relaxed text-txt">
+      <span className="block font-mono text-[13px] font-bold text-amber mb-0.5">{label}</span>
       {children}
     </div>
   );

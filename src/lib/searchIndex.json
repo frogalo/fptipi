@@ -3588,5 +3588,187 @@
     "anchor": "task-3",
     "pageTitle": "Egzamin 2026 (Lato 1) — Grupa A1",
     "category": "Egzaminy"
+  },
+  {
+    "type": "page",
+    "title": "Moduły uzupełniające: tłumienie, dyspersja i budżet mocy (od 2027)",
+    "subtitle": "FPTiTI · zadania obliczeniowe · część 4",
+    "description": "Zadania z modułów 1–2 dr inż. A. Szymańskiej z rozwiązaniami krok po kroku",
+    "route": "/zadania/4",
+    "anchor": "",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Liczba modów a okno telekomunikacyjne (1300 nm vs 1550 nm)",
+    "number": "M1 · P1",
+    "content": "M1 · P1 Liczba modów a okno telekomunikacyjne (1300 nm vs 1550 nm) od 2027 stosunek liczby modów (1550/1300)^2 = 1,42; SMF dla III okna przy 1300 nm przestaje być jednomodowy",
+    "route": "/zadania/4",
+    "anchor": "t1",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Liczba modów: profil skokowy vs gradientowy, rdzeń 50 µm i 62,5 µm",
+    "number": "M1 · Z1",
+    "content": "M1 · Z1 Liczba modów: profil skokowy vs gradientowy, rdzeń 50 µm i 62,5 µm od 2027 V^2/2 i V^2/4; n1 = 1,46, n2 = 1,45; 212/106 i 332/166 modów",
+    "route": "/zadania/4",
+    "anchor": "t2",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "O ile poszerzy się impuls pomiędzy 50 km a 100 km?",
+    "number": "M1 · Z2",
+    "content": "M1 · Z2 O ile poszerzy się impuls pomiędzy 50 km a 100 km? od 2027 dyspersja modowa; 3,33 µs (skokowy), 22,8 ns (gradientowy)",
+    "route": "/zadania/4",
+    "anchor": "t3",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Współczynnik dyspersji LEAF dla dowolnej długości fali",
+    "number": "M1 · P2 + Z4",
+    "content": "M1 · P2 + Z4 Współczynnik dyspersji LEAF dla dowolnej długości fali od 2027 interpolacja D(λ); D(1565) = 5,2 ps/(km·nm); NZDSF",
+    "route": "/zadania/4",
+    "anchor": "t4",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Długość światłowodu DCF38 kompensującego 100 km włókna LEAF",
+    "number": "M1 · P3",
+    "content": "M1 · P3 Długość światłowodu DCF38 kompensującego 100 km włókna LEAF od 2027 L_DCF = 10,5 km; kompensacja dyspersji DCF",
+    "route": "/zadania/4",
+    "anchor": "t5",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Dobór gotowego modułu kompensującego DCM",
+    "number": "M1 · Z5",
+    "content": "M1 · Z5 Dobór gotowego modułu kompensującego DCM od 2027 moduł −340 ps/nm; DCM; niedokompensowanie",
+    "route": "/zadania/4",
+    "anchor": "t6",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Iloczyn przepływności i długości B₀L dla różnych włókien",
+    "number": "M2 · 4.2",
+    "content": "M2 · 4.2 Iloczyn przepływności i długości B₀L dla różnych włókien od 2027 B0L 7,5 Mb/s·km, 1,1 Gb/s·km, 250, 14, 63 Gb/s·km; kryterium σ ≤ 1/(4B0)",
+    "route": "/zadania/4",
+    "anchor": "t7",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "B₀L dla włókna skokowego o małej różnicy współczynników",
+    "number": "M2 · Z1",
+    "content": "M2 · Z1 B₀L dla włókna skokowego o małej różnicy współczynników od 2027 n1 = 1,4585, n2 = 1,45; 17,6 Mb/s·km",
+    "route": "/zadania/4",
+    "anchor": "t8",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Szerokość widmowa impulsu przy 10 Gb/s (III okno)",
+    "number": "M2 · 4.2",
+    "content": "M2 · 4.2 Szerokość widmowa impulsu przy 10 Gb/s (III okno) od 2027 σλ = λ²B0/(2c) = 0,04 nm; chirp; laser DFB",
+    "route": "/zadania/4",
+    "anchor": "t9",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Maksymalna odległość między wzmacniaczami EDFA (DCF vs siatka Bragga)",
+    "number": "M2 · P1/P2",
+    "content": "M2 · P1/P2 Maksymalna odległość między wzmacniaczami EDFA (DCF vs siatka Bragga) od 2027 bilans segmentu; 109–111 km DCF, 117 km siatka Bragga; spawy, złącza",
+    "route": "/zadania/4",
+    "anchor": "t10",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "section",
+    "title": "Minimalne wzmocnienie wzmacniacza dla odcinka 150 km",
+    "number": "M2 · Z",
+    "content": "M2 · Z Minimalne wzmocnienie wzmacniacza dla odcinka 150 km od 2027 G_min 36,9 dB (siatka Bragga), 39,6 dB (DCF)",
+    "route": "/zadania/4",
+    "anchor": "t11",
+    "pageTitle": "Zadania4",
+    "category": "Zadania"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: Prędkość fazowa, grupowa i wpływ okna na liczbę modów",
+    "content": "v_f = ω/β, v_g = dω/dβ; liczba modów maleje z długością fali; domieszki GeO2, P2O5, B2O3",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q8",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: PMD ilościowo",
+    "content": "Δτ = D_P √L, D_P = 0,1–1 ps/√km; charakter statystyczny; asymetria włókna",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q10",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: Kontrolowanie dyspersji: włókna NZDSF i krzywa D(λ)",
+    "content": "NZDSF ITU-T G.655, DSF, dispersion flattened, LEAF, SMF-28e+, Vascade, NZD+ NZD−",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q10",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: Siatki Bragga, moduły DCM i porównanie metod",
+    "content": "siatka Bragga, cyrkulator, etalon Fabry–Perot, DCF38, moduły DCM −340 ps/nm co 20 km, OptSim",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q11",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: Skąd 10 fotonów na bit (odbiornik idealny)",
+    "content": "rozkład Poissona, BER = ½e^(−2n), odbiornik z szumami, prąd progowy",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q12",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: Zasięg łącza a przepływność: tłumienie kontra dyspersja",
+    "content": "L = L0 − (10/α) log B0; B0L; σ ≤ 1/(4B0); chirp; laser DFB",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q12",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
+  },
+  {
+    "type": "book_addition",
+    "title": "Od 2027: Projekt łącza jednokanałowego: odległość między wzmacniaczami",
+    "content": "EDFA co 30–120 km, regeneratory 3R, topologie sieci gwiazda pierścień mesh, prowadzenie kabli",
+    "route": "/teoria/swiatlowody",
+    "anchor": "q12",
+    "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
+    "category": "Teoria"
   }
 ]
