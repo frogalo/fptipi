@@ -7,7 +7,7 @@ export interface PageSection {
   fullLabel: string;
 }
 
-const SECTION_ID_PATTERN = /^(q\d+|qwb|t\d+|task-\d+[a-z]?)$/;
+const SECTION_ID_PATTERN = /^(q\d+|qwb|t\d+|task-\d+[a-z]?|p\d+)$/;
 
 export const SECTION_LABEL_MAX = 52;
 
@@ -80,7 +80,8 @@ function scanSections(): PageSection[] {
       if (id.startsWith('q')) return 0;
       if (id.startsWith('t')) return 1;
       if (id.startsWith('task-')) return 2;
-      return 3;
+      if (id.startsWith('p')) return 3;
+      return 4;
     };
     const prefixDiff = prefixOrder(a.id) - prefixOrder(b.id);
     if (prefixDiff !== 0) return prefixDiff;

@@ -42,6 +42,7 @@ const MENU_GROUPS: { title: string; links: { to: string; label: string; isNew?: 
       { to: '/nauka', label: 'Fiszki i test ABCD' },
       { to: '/teoria/sciaga', label: 'Ściąga egzaminacyjna' },
       { to: '/egzaminy', label: 'Arkusze egzaminacyjne' },
+      { to: '/projekt', label: 'Pomoc przy projekcie' },
       { to: '/forum', label: 'Forum porad' },
     ],
   },

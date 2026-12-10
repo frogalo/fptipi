@@ -3770,5 +3770,41 @@
     "anchor": "q12",
     "pageTitle": "Pytania 7–12: Transmisja światłowodowa (+ warunki brzegowe)",
     "category": "Teoria"
+  },
+  {
+    "type": "page",
+    "title": "Pomoc przy projekcie: łącze światłowodowe na czynniki pierwsze",
+    "subtitle": "Przewodnik po projekcie zaliczeniowym FPTiTI",
+    "description": "Rozbiór 14-stronicowego projektu wzorcowego (Korycin–Grajewo, SMF-28, FBG vs DCF, PIN 25%) na małe sekcje, interaktywne podpowiedzi, pułapki, kalkulator kontrolny, wykresy i checklista oddania.",
+    "route": "/projekt",
+    "anchor": "",
+    "category": "Projekt"
+  },
+  {
+    "type": "book_addition",
+    "title": "Projekt: Wyznaczenie trasy (tory, drogi krajowe, SIDUSIS, warianty odrzucone)",
+    "content": "Wyznaczenie trasy światłowodowej, Korycin Grajewo, SIDUSIS, OpenRailwayMap, Geoportal, drogi krajowe DK, unikanie dróg wojewódzkich i linii energetycznych, zapas technologiczny kabla, sieć RAN MAN WAN.",
+    "route": "/projekt",
+    "anchor": "p5",
+    "pageTitle": "Pomoc przy projekcie: łącze światłowodowe na czynniki pierwsze",
+    "category": "Projekt"
+  },
+  {
+    "type": "book_addition",
+    "title": "Projekt: Pułapka złącz w kartach FBG vs DCF, spawy i dobór laserów",
+    "content": "Spawy ceil(L/Ls)-1 vs floor, 3 złącza dla DCM FBG (without connectors) vs 1 złącze dla DCF DCM (including connectors), Typical vs Max Insertion Loss, czułość PIN 6000 fotonów/bit i sprawność 25%, dobór laserów SWLD NY55D, odrzucenie LD-1310P-BP.",
+    "route": "/projekt",
+    "anchor": "p7",
+    "pageTitle": "Pomoc przy projekcie: łącze światłowodowe na czynniki pierwsze",
+    "category": "Projekt"
+  },
+  {
+    "type": "book_addition",
+    "title": "Projekt: Kalkulator sprawdzający budżet łącza, brakujące wykresy i checklista",
+    "content": "Interaktywny sprawdzian obliczeń budżetu mocy dla 1 Gb/s, 5 Gb/s, 10 Gb/s, wzór wykresów PS (FBG vs DCF) i profilu mocy P(x), dokumentacja projektu LaTeX Word, checklista przed oddaniem.",
+    "route": "/projekt",
+    "anchor": "p12",
+    "pageTitle": "Pomoc przy projekcie: łącze światłowodowe na czynniki pierwsze",
+    "category": "Projekt"
   }
 ]

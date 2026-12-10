@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import FloatingNav from '@/components/FloatingNav';
+import GridShaderBackground from '@/components/GridShaderBackground';
 import AppRoutes from '@/router/routes';
 import { ThemeProvider } from '@/context/ThemeContext';
 
@@ -48,8 +49,9 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter basename={basename}>
         <a href="#main" className="skip-link">Przejdź do treści</a>
+        <GridShaderBackground />
         <ScrollManager />
-        <main id="main" tabIndex={-1} className="outline-none">
+        <main id="main" tabIndex={-1} className="relative z-10 outline-none">
           <AppRoutes />
         </main>
         <FloatingNav />

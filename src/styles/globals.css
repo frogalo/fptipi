@@ -27,11 +27,9 @@
   --text-h3: 20px;
   --text-h2: 24px;
 
-  --font-mono: 'Space Mono', ui-monospace, monospace;
-  --font-serif: 'Newsreader', Georgia, serif;
-  /* Jedna rodzina do czytania: treść, nagłówki i UI używają Newsreadera;
-     Space Mono zostaje tylko dla etykiet, numerów i danych. */
-  --font-sans: 'Newsreader', Georgia, serif;
+  --font-mono: 'Coda', system-ui, sans-serif;
+  --font-serif: 'Coda', system-ui, sans-serif;
+  --font-sans: 'Coda', system-ui, sans-serif;
 }
 
 /* Desktopowy układ nawigacji (pigułka u góry + boczny spis sekcji) dopiero
@@ -160,11 +158,21 @@
     }
   }
   body {
-    @apply bg-ink text-txt font-serif leading-relaxed antialiased;
-    font-size: 18px;
+    @apply bg-ink text-txt font-sans leading-relaxed antialiased;
+    font-size: 16px;
     /* Spokojne tło: bez siatki, tylko delikatna poświata u góry strony */
     background-image: radial-gradient(ellipse 90% 520px at 50% -120px, rgba(127,180,255,.07), transparent 75%);
     background-repeat: no-repeat;
+  }
+  b, strong {
+    font-weight: 600;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  code, pre, kbd, samp, button, input, select, textarea {
+    font-family: var(--font-sans);
   }
 
   /* Wzory nigdy nie poszerzają strony: długie przewijają się we własnym pudełku */
@@ -231,16 +239,16 @@ html.light .search-overlay-backdrop,
     @apply mb-8 pt-2 pb-6 border-b border-line;
   }
   .page-title {
-    @apply font-serif font-semibold text-txt mt-0 mb-2 leading-[1.15] tracking-[-0.01em];
-    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    @apply font-sans font-semibold text-txt mt-0 mb-2 leading-[1.18] tracking-normal;
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.15rem);
     text-wrap: balance;
   }
   .page-lede {
-    @apply text-muted text-[17px] sm:text-[18px] leading-relaxed max-w-[62ch] m-0;
+    @apply text-muted text-[15px] sm:text-[16px] leading-relaxed max-w-[62ch] m-0;
     text-wrap: pretty;
   }
   .section-title {
-    @apply font-serif font-semibold text-txt text-[22px] sm:text-[24px] leading-snug m-0;
+    @apply font-sans font-semibold text-txt text-[20px] sm:text-[22px] leading-snug m-0;
   }
   .section-aside {
     @apply font-mono text-[14px] text-muted;

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Formula, Symbol, Concept } from '@/components/MathBlocks';
 import { BlockHeader, Card, Notes, Note, Key, Table, m } from './ui';
 
@@ -154,14 +155,52 @@ export default function Blok6() {
 
         <Card id="P" title="Projekt — szybkie fakty (pyt. 30)">
           <Notes>
-            <Note term="Łącze">Tarnów–Nowy Sącz, 89 km, λ = 1550 nm (3. okno), włókno SMF TeraLight + kompensacja DCF38 vs FDCF-050; budżety mocy dla 1/5/10 Gbit/s.</Note>
-            <Note term="Margines projektowy">3–6 dB.</Note>
-            <Note term="SMF vs DCF">SMF: niskie α, dodatnie D; DCF: wysokie α, ujemne D; DCF jako „puszka” — nie wlicza się do długości łącza.</Note>
-            <Note term="Moc lasera">standardowo 10–20 mW (do 100 mW); większa moc → dłuższe łącze, ale silniejsze zjawiska nieliniowe (FWM).</Note>
+            <Note term="Założenia i trasa">
+              topologia punkt–punkt (bez wzmacniaczy), III okno (1550&nbsp;nm), 1/5/10&nbsp;Gb/s; trasa wzdłuż kolei, autostrad lub dróg krajowych (unikać DW i linii energetycznych), długość do 1&nbsp;km.
+            </Note>
+            <Note term="Czułość PIN i sprawność">
+              fotodioda PIN: n₀ = 6000&nbsp;fot./bit (w starszym wariancie 200–1000), η = 25% lub 50% (realnie 50–80%); wzrost B₀ 5× / 10× podnosi P_R i P_S o +7&nbsp;dB / +10&nbsp;dB.
+            </Note>
+            <Note term="Lasery i rzeczywistość">
+              najpierw pasmo 1550&nbsp;nm (odpada LD-1310P-BP — II okno), potem najmniejsza moc ≥ P_S,min (SWLD 10&nbsp;mW, NY55D 40–100&nbsp;mW); margines typowo 3–6&nbsp;dB. Moce 40–80&nbsp;mW wzbudzają zjawiska nieliniowe (SBS, FWM) — w praktyce stosuje się lasery kilku mW i EDFA.
+            </Note>
           </Notes>
+
+          <Table
+            head={['Włókno SMF', 'Kompensacja (liczba złącz w Pc)']}
+            rows={[
+              [
+                'SMF-28 (0,18 dB/km · D = 18)',
+                'DCM FBG (<3,5 dB, 3 złącza) vs DCF DCM (9,3 dB, 1 złącze) — FBG ~3,6× niższa moc',
+              ],
+              [
+                'TeraLight (0,25 dB/km · D = 5,5–10)',
+                'moduł FDCF (1 złącze) vs włókno DCF38 (D = −38, 3 złącza)',
+              ],
+            ]}
+          />
+
           <Key label="Umieć policzyć przy tablicy">
-            {m`f = c/\lambda = 3\cdot10^8 / 1{,}55\cdot10^{-6} \approx 1{,}94\cdot10^{14}\,\mathrm{Hz}`} (≈ 194 THz)
+            <div className="flex flex-col gap-2 mt-1.5">
+              <div className="overflow-x-auto overflow-y-hidden whitespace-nowrap">
+                {m`f = \frac{c}{\lambda} \approx 1{,}935\cdot10^{14}\,\mathrm{Hz}`}
+                <span className="text-muted text-[15px] ml-2">(kanał C34: 193,4&nbsp;THz)</span>
+              </div>
+              <div className="overflow-x-auto overflow-y-hidden whitespace-nowrap">
+                {m`P_R[\mathrm{dBm}] = 10\log_{10}\!\left(\frac{n_0 h f B_0}{\eta \cdot 10^{-3}}\right)`}
+              </div>
+              <div className="overflow-x-auto overflow-y-hidden whitespace-nowrap">
+                {m`n_s = \left\lceil \frac{L}{L_s} \right\rceil - 1`}
+                <span className="text-muted text-[15px] ml-2">(liczba spawów na trasie)</span>
+              </div>
+            </div>
           </Key>
+
+          <div className="mt-2.5 pt-2 border-t border-line/60">
+            <Link to="/projekt" className="font-mono text-[13px] text-amber no-underline hover:underline underline-offset-4">
+              Zobacz pełną analizę projektów (20/20 i 15/20 pkt) + generator .xlsx &rarr;
+            </Link>
+          </div>
         </Card>
 
       </div>

@@ -214,7 +214,7 @@ export const COMPUTATIONAL_TASKS = [
 ];
 
 
-export const HUB_LINKS: { to: string; title: string; desc: string; action: string; anchor?: string; primary?: boolean }[] = [
+export const HUB_LINKS: { to: string; title: string; desc: string; action: string; anchor?: string; primary?: boolean; isNew?: boolean }[] = [
   {
     to: '/nauka',
     title: 'Fiszki i test ABCD',
@@ -228,6 +228,14 @@ export const HUB_LINKS: { to: string; title: string; desc: string; action: strin
     title: 'Ściąga egzaminacyjna',
     desc: 'Najważniejsze tezy każdego z 28 pytań zebrane na jednej stronie.',
     action: 'Otwórz ściągę',
+  },
+  {
+    to: '/projekt',
+    anchor: 'projekt',
+    title: 'Pomoc przy projekcie',
+    desc: 'Rozbiórka wzorcowego projektu łącza światłowodowego na sekcje, podpowiedzi, pułapki i sprawdzian obliczeń.',
+    action: 'Otwórz poradnik',
+    isNew: true,
   },
   {
     to: '/forum',

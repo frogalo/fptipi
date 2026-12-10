@@ -84,7 +84,7 @@ export default function Home() {
 
       {/* 1. NAGŁÓWEK — krótki, treść zaczyna się zaraz pod nim */}
       <header className="page-header">
-        <h1 className="page-title">FPTiTI — materiały do egzaminu</h1>
+        <h1 className="page-title">FPTiTI — materiały do nauki</h1>
         <nav aria-label="Na tej stronie" className="flex flex-nowrap sm:flex-wrap items-center gap-x-5 mt-4 font-mono text-[15px] overflow-x-auto [scrollbar-width:none] -mx-4 px-4 sm:mx-0 sm:px-0 whitespace-nowrap">
           <span className="text-muted py-2.5">Na tej stronie:</span>
           <a href="#baza-egzaminow" onClick={handleNavClick('archiwum', 'baza-egzaminow')} className="py-2.5 text-txt underline decoration-line underline-offset-4 hover:text-amber hover:decoration-amber transition-colors">Arkusze</a>
@@ -93,9 +93,9 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* 2. WEJŚCIA — jedno główne (fiszki), reszta jako ciche odnośniki */}
-      <section aria-labelledby="start-heading" className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-6 md:gap-10 mb-14 items-start">
-        <h2 id="start-heading" className="sr-only">Przygotowanie do egzaminu</h2>
+      {/* 2. WEJŚCIA — jedno główne (fiszki), reszta jako zwięzłe odnośniki */}
+      <section aria-labelledby="start-heading" className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-6 md:gap-10 mb-14 items-center">
+        <h2 id="start-heading" className="sr-only">Materiały i narzędzia do nauki</h2>
         {HUB_LINKS.filter((card) => card.primary).map((card) => (
           <Link
             key={card.to}
@@ -103,7 +103,6 @@ export default function Home() {
             className="group rounded-2xl p-6 sm:p-7 flex flex-col gap-2.5 bg-panel border border-line hover:border-amber/60 transition-colors duration-200 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
           >
             <h3 className="text-[22px] font-semibold leading-snug text-txt m-0">{card.title}</h3>
-            <p className="text-[18px] leading-relaxed text-muted m-0">{card.desc}</p>
             {hasProgress && (
               <p className="num font-mono text-[15px] text-txt m-0">
                 Twój postęp: <span className="text-green font-bold">{learning.masteredIds.length}</span> opanowanych
@@ -112,27 +111,43 @@ export default function Home() {
                 )}
               </p>
             )}
-            <span className="mt-3 font-mono text-[16px] font-bold inline-flex items-center gap-1.5 self-start text-amber border border-amber/40 group-hover:border-amber rounded-lg px-4 py-2 transition-colors">
+            <span className="mt-2 font-mono text-[16px] font-bold inline-flex items-center gap-1.5 self-start text-amber border border-amber/40 group-hover:border-amber rounded-lg px-4 py-2 transition-colors">
               {hasProgress ? 'Kontynuuj powtórkę' : card.action}
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
             </span>
           </Link>
         ))}
 
-        <ul className="list-none m-0 p-0 flex flex-col">
+        <ul className="list-none m-0 p-0 flex flex-col gap-1">
           {HUB_LINKS.filter((card) => !card.primary).map((card) => (
-            <li key={card.to} className="border-b border-line last:border-b-0">
+            <li key={card.to} className={card.isNew ? '' : 'border-b border-line last:border-b-0'}>
               <Link
                 to={card.to}
                 id={card.anchor}
-                className={`group flex flex-col gap-1 py-4 first:pt-1 no-underline scroll-mt-10 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber ${
-                  card.anchor && highlightedSection === card.anchor ? highlightRing : ''
-                }`}
+                className={`group flex items-center justify-between gap-3 no-underline scroll-mt-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber transition-colors ${
+                  card.isNew
+                    ? 'my-1 px-3.5 py-3 rounded-xl bg-amber/[0.08] border border-amber/35 hover:border-amber/75'
+                    : 'py-3.5 rounded-lg'
+                } ${card.anchor && highlightedSection === card.anchor ? highlightRing : ''}`}
               >
-                <h3 className="text-[18px] font-semibold leading-snug text-txt m-0 group-hover:text-amber transition-colors">
-                  {card.title} <span aria-hidden="true" className="font-mono text-[17px] text-muted group-hover:text-amber">&rarr;</span>
-                </h3>
-                <p className="text-[18px] leading-relaxed text-muted m-0">{card.desc}</p>
+                <span className="flex flex-wrap items-center gap-2.5 min-w-0">
+                  <h3 className="text-[18px] font-semibold leading-snug text-txt m-0 group-hover:text-amber transition-colors">
+                    {card.title}
+                  </h3>
+                  {card.isNew && (
+                    <span className="font-mono text-[12px] font-bold leading-none text-amber border border-amber/50 bg-amber/15 rounded-full px-2 py-1 whitespace-nowrap">
+                      Nowość!
+                    </span>
+                  )}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`font-mono text-[17px] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 ${
+                    card.isNew ? 'text-amber' : 'text-muted group-hover:text-amber'
+                  }`}
+                >
+                  &rarr;
+                </span>
               </Link>
             </li>
           ))}
@@ -284,7 +299,7 @@ export default function Home() {
       </section>
 
       <Footer>
-        Strona główna · materiały do egzaminu FPTiTI (28 pytań, zadania obliczeniowe)
+        Strona główna · materiały FPTiTI (egzamin, projekt, 28 pytań, zadania obliczeniowe)
       </Footer>
     </div>
   );
